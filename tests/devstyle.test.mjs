@@ -697,6 +697,102 @@ test("Google Fonts work on sites with a strict Content-Security-Policy, without 
     assert.deepEqual(cspErrors, []);
 });
 
+// ---------------------------------------------------------------
+// v2.3 features
+// ---------------------------------------------------------------
+
+const computed = (selector, prop) =>
+    page
+        .locator(selector)
+        .first()
+        .evaluate((el, p) => getComputedStyle(el)[p], prop);
+
+test(":hover edits apply only on hover, can be previewed, undone and exported", async () => {
+    await freshPage();
+    await select("#cta");
+    await openCategory("appearance");
+
+    // Normal state first.
+    await page.locator('#devstyle-panel [data-color-text="backgroundColor"]').fill("#2563eb");
+
+    // Then :hover.
+    await page.locator('[data-edit-state="hover"]').click();
+    assert.match(await page.locator("#devstyle-state-note").innerText(), /:hover only/);
+    await openCategory("appearance");
+    await page.locator('#devstyle-panel [data-color-text="backgroundColor"]').fill("#1d4ed8");
+
+    // The inline (normal) value is unchanged; the hover rule is previewed.
+    assert.equal(await inline("#cta", "background-color"), "rgb(37, 99, 235)");
+    assert.equal(await computed("#cta", "backgroundColor"), "rgb(29, 78, 216)");
+
+    // Back to Normal: preview off, normal look again.
+    await page.locator('[data-edit-state="normal"]').click();
+    assert.equal(await computed("#cta", "backgroundColor"), "rgb(37, 99, 235)");
+    assert.ok(
+        await page
+            .locator('[data-edit-state="hover"]')
+            .evaluate((el) => el.classList.contains("has-changes")),
+    );
+
+    // A real hover shows it.
+    await page.locator("#cta").hover();
+    assert.equal(await computed("#cta", "backgroundColor"), "rgb(29, 78, 216)");
+    await page.mouse.move(5, 700);
+
+    // CSS export has both rules.
+    await page.locator("#devstyle-copy").click();
+    const css = await clipboard();
+    assert.match(css, /#cta \{\n {4}background-color: #2563eb;\n\}/);
+    assert.match(css, /#cta:hover \{\n {4}background-color: #1d4ed8;\n\}/);
+
+    // Tailwind uses the hover: variant.
+    await page.locator('[data-export-format="tailwind"]').click();
+    await page.locator("#devstyle-copy").click();
+    assert.equal(await clipboard(), "bg-blue-600 hover:bg-blue-700");
+    await page.locator('[data-export-format="css"]').click();
+
+    // The Changes list shows the state; undo removes the hover edit.
+    await openCategory("changes");
+    assert.match(await page.locator("#devstyle-changes-list").innerText(), /:hover/);
+    await page.locator('[data-reset-state="hover"]').click();
+    await page.locator("#cta").hover();
+    assert.equal(await computed("#cta", "backgroundColor"), "rgb(37, 99, 235)");
+    await page.locator("#devstyle-undo").click();
+    await page.locator("#cta").hover();
+    assert.equal(await computed("#cta", "backgroundColor"), "rgb(29, 78, 216)");
+    await page.mouse.move(5, 700);
+});
+
+test(":focus edits, state resets on a new element, and states are saved", async () => {
+    await freshPage();
+    await select("#pageInput");
+    await page.locator('[data-edit-state="focus"]').click();
+    await openCategory("border");
+    await page.locator('#devstyle-panel [data-color-text="borderColor"]').fill("#22c55e");
+
+    await page.locator("#pageInput").focus();
+    assert.equal(await computed("#pageInput", "borderTopColor"), "rgb(34, 197, 94)");
+
+    // Picking another element starts in Normal.
+    await page.locator(".devstyle-brand").click();
+    await page.keyboard.press("h");
+    await page.locator("#title").click();
+    await page.locator("#devstyle-panel").waitFor();
+    assert.equal(
+        await page.locator('[data-edit-state="normal"]').getAttribute("aria-pressed"),
+        "true",
+    );
+
+    // Saved and re-applied after reload.
+    await page.waitForTimeout(700);
+    await freshPage({ keepStorage: true });
+    await startInspector(worker, page);
+    await page.locator('#devstyle-saved-banner [data-saved-action="apply"]').click();
+    await page.keyboard.press("Escape");
+    await page.locator("#pageInput").focus();
+    assert.equal(await computed("#pageInput", "borderTopColor"), "rgb(34, 197, 94)");
+});
+
 test("no errors were thrown by the page or DevStyle", async () => {
     await page.waitForTimeout(300);
     assert.deepEqual(errors, []);

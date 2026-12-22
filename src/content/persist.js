@@ -36,6 +36,14 @@ async function saveChanges() {
                 { value, priority },
             ]),
         ),
+        // { hover: { prop: { value, priority } } }
+        states: getChangedStateProperties(element).reduce(
+            (states, { state, prop, value, priority }) => {
+                (states[state] ||= {})[prop] = { value, priority };
+                return states;
+            },
+            {},
+        ),
     }));
 
     const key = getPageStorageKey();
@@ -94,6 +102,14 @@ function reapplySavedChanges(saved) {
         for (const [prop, value] of Object.entries(entry.styles)) {
             list.push({ element, prop, value });
         }
+
+        for (const [state, props] of Object.entries(entry.states || {})) {
+            if (!EDIT_STATES.includes(state)) continue;
+
+            for (const [prop, value] of Object.entries(props)) {
+                list.push({ element, prop, state, value });
+            }
+        }
     }
 
     const applied = applyInlineValues(list, { rememberOriginals: true });
@@ -131,7 +147,13 @@ async function offerSavedChanges() {
     }
 
     const count = saved.entries.reduce(
-        (total, entry) => total + Object.keys(entry.styles).length,
+        (total, entry) =>
+            total +
+            Object.keys(entry.styles).length +
+            Object.values(entry.states || {}).reduce(
+                (n, props) => n + Object.keys(props).length,
+                0,
+            ),
         0,
     );
 

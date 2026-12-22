@@ -45,6 +45,19 @@ function writeInline(element, prop, { value, priority }) {
     }
 }
 
+// A change targets inline styles (state: null) or a state rule.
+function readStyle(element, prop, state = null) {
+    return state ? readState(element, state, prop) : readInline(element, prop);
+}
+
+function writeStyle(element, prop, value, state = null) {
+    if (state) {
+        writeState(element, state, prop, value);
+    } else {
+        writeInline(element, prop, value);
+    }
+}
+
 function rememberOriginal(element, prop) {
     if (!originalStyles.has(element)) {
         originalStyles.set(element, new Map());
@@ -68,6 +81,9 @@ function applyStyle(element, styles, mergeKey = null) {
 
     const changes = [];
 
+    // While a state (:hover...) is selected, edits go to its rule.
+    const state = editingState;
+
     for (const [property, value] of Object.entries(styles)) {
         if (value === null || value === undefined) {
             continue;
@@ -75,18 +91,31 @@ function applyStyle(element, styles, mergeKey = null) {
 
         const prop = toKebabCase(property);
 
-        rememberOriginal(element, prop);
+        let before;
+        let after;
 
-        const before = readInline(element, prop);
+        if (state) {
+            if (!isValidStateValue(prop, String(value))) {
+                continue;
+            }
 
-        element.style.setProperty(prop, String(value));
+            before = readState(element, state, prop);
+            writeState(element, state, prop, { value: String(value), priority: "" });
+            after = readState(element, state, prop);
+        } else {
+            rememberOriginal(element, prop);
 
-        // Invalid values are ignored by the browser, so read
-        // back what was actually applied.
-        const after = readInline(element, prop);
+            before = readInline(element, prop);
+
+            element.style.setProperty(prop, String(value));
+
+            // Invalid values are ignored by the browser, so read
+            // back what was actually applied.
+            after = readInline(element, prop);
+        }
 
         if (before.value !== after.value || before.priority !== after.priority) {
-            changes.push({ element, prop, before, after });
+            changes.push({ element, prop, state, before, after });
         }
     }
 
@@ -112,7 +141,10 @@ function recordHistory(changes, mergeKey) {
     if (canMerge) {
         for (const change of changes) {
             const existing = last.changes.find(
-                (c) => c.element === change.element && c.prop === change.prop,
+                (c) =>
+                    c.element === change.element &&
+                    c.prop === change.prop &&
+                    c.state === change.state,
             );
 
             if (existing) {
@@ -139,20 +171,20 @@ function recordHistory(changes, mergeKey) {
 function applyInlineValues(list, { rememberOriginals = false } = {}) {
     const changes = [];
 
-    for (const { element, prop, value } of list) {
-        if (rememberOriginals) {
+    for (const { element, prop, value, state = null } of list) {
+        if (rememberOriginals && !state) {
             rememberOriginal(element, prop);
         }
 
-        const before = readInline(element, prop);
+        const before = readStyle(element, prop, state);
 
         if (before.value === value.value && before.priority === value.priority) {
             continue;
         }
 
-        writeInline(element, prop, value);
+        writeStyle(element, prop, value, state);
 
-        changes.push({ element, prop, before, after: readInline(element, prop) });
+        changes.push({ element, prop, state, before, after: readStyle(element, prop, state) });
     }
 
     if (changes.length) {
@@ -176,7 +208,7 @@ function undoChange() {
     }
 
     for (const change of [...entry.changes].reverse()) {
-        writeInline(change.element, change.prop, change.before);
+        writeStyle(change.element, change.prop, change.before, change.state);
     }
 
     redoStack.push(entry);
@@ -195,7 +227,7 @@ function redoChange() {
     }
 
     for (const change of entry.changes) {
-        writeInline(change.element, change.prop, change.after);
+        writeStyle(change.element, change.prop, change.after, change.state);
     }
 
     // Never merge new edits into a redone entry.
@@ -209,7 +241,9 @@ function redoChange() {
 }
 
 function afterHistoryJump(entry, label) {
-    const props = [...new Set(entry.changes.map((c) => c.prop))];
+    const props = [
+        ...new Set(entry.changes.map((c) => (c.state ? `${c.prop}:${c.state}` : c.prop))),
+    ];
 
     refreshEditor();
 
@@ -220,28 +254,43 @@ function afterHistoryJump(entry, label) {
 // RESET
 // =====================================================
 
-function resetProperty(element, prop) {
-    const original = originalStyles.get(element)?.get(prop);
+const EMPTY_STYLE = { value: "", priority: "" };
+
+function resetProperty(element, prop, state = null) {
+    const original = state ? EMPTY_STYLE : originalStyles.get(element)?.get(prop);
 
     if (!original) {
         return;
     }
 
-    if (applyInlineValues([{ element, prop, value: original }])) {
+    if (applyInlineValues([{ element, prop, state, value: original }])) {
         refreshEditor();
-        setStatus(`Reset ${prop}`);
+        setStatus(`Reset ${state ? `:${state} ` : ""}${prop}`);
     }
 }
 
-function resetElement(element) {
-    const originals = originalStyles.get(element);
+// Everything that would put an element back to how the page had it.
+function getResetList(element) {
+    const list = [...(originalStyles.get(element) || [])].map(([prop, value]) => ({
+        element,
+        prop,
+        value,
+    }));
 
-    if (!originals) {
+    for (const { state, prop } of getChangedStateProperties(element)) {
+        list.push({ element, prop, state, value: EMPTY_STYLE });
+    }
+
+    return list;
+}
+
+function resetElement(element) {
+    const list = getResetList(element);
+
+    if (!list.length) {
         setStatus("This element has no changes");
         return;
     }
-
-    const list = [...originals].map(([prop, value]) => ({ element, prop, value }));
 
     const count = applyInlineValues(list);
 
@@ -251,17 +300,11 @@ function resetElement(element) {
 }
 
 function resetAllChanges() {
-    const list = [];
+    const elements = new Set([...originalStyles.keys(), ...stateStyles.keys()]);
 
-    for (const [element, originals] of originalStyles) {
-        if (!element.isConnected) {
-            continue;
-        }
-
-        for (const [prop, value] of originals) {
-            list.push({ element, prop, value });
-        }
-    }
+    const list = [...elements]
+        .filter((element) => element.isConnected)
+        .flatMap((element) => getResetList(element));
 
     const count = applyInlineValues(list);
 
@@ -296,8 +339,18 @@ function getChangedProperties(element) {
     return changed;
 }
 
+// Every element with inline or state changes.
 function getChangedElements() {
-    return [...originalStyles.keys()].filter((element) => getChangedProperties(element).length > 0);
+    const elements = new Set([...originalStyles.keys(), ...stateStyles.keys()]);
+
+    return [...elements].filter(
+        (element) =>
+            getChangedProperties(element).length || getChangedStateProperties(element).length,
+    );
+}
+
+function countChanges(element) {
+    return getChangedProperties(element).length + getChangedStateProperties(element).length;
 }
 
 // =====================================================
@@ -342,7 +395,10 @@ function renderChangesCategory() {
 }
 
 function renderChangesList(element) {
-    const changed = getChangedProperties(element);
+    const changed = [
+        ...getChangedProperties(element).map((change) => ({ ...change, state: null })),
+        ...getChangedStateProperties(element).map((change) => ({ ...change, original: "" })),
+    ];
 
     const otherElements = getChangedElements().filter((el) => el !== element);
 
@@ -351,9 +407,11 @@ function renderChangesList(element) {
     if (changed.length) {
         html += changed
             .map(
-                ({ prop, value, original }) => `
+                ({ prop, value, original, state }) => `
                     <div class="devstyle-change-row">
-                        <code class="devstyle-change-prop">${escapeHTML(prop)}</code>
+                        <code class="devstyle-change-prop">${escapeHTML(prop)}${
+                            state ? `<span class="devstyle-change-state">:${state}</span>` : ""
+                        }</code>
                         <span class="devstyle-change-values">
                             <span class="devstyle-change-old">${escapeHTML(original || "—")}</span>
                             →
@@ -363,7 +421,8 @@ function renderChangesList(element) {
                             type="button"
                             class="devstyle-change-reset"
                             data-reset-property="${escapeAttribute(prop)}"
-                            title="Reset ${escapeAttribute(prop)}"
+                            data-reset-state="${state || ""}"
+                            title="Reset ${state ? `:${state} ` : ""}${escapeAttribute(prop)}"
                         >↺</button>
                     </div>
                 `,
@@ -381,7 +440,7 @@ function renderChangesList(element) {
                 (el, index) => `
                     <button type="button" class="devstyle-changed-element" data-select-changed="${index}">
                         <span>${getElementName(el)}</span>
-                        <span>${getChangedProperties(el).length}</span>
+                        <span>${countChanges(el)}</span>
                     </button>
                 `,
             )
@@ -408,7 +467,7 @@ function updateChangeUI() {
         return;
     }
 
-    const changedCount = getChangedProperties(selectedElement).length;
+    const changedCount = countChanges(selectedElement);
 
     const totalElements = getChangedElements().length;
 
@@ -438,6 +497,8 @@ function updateChangeUI() {
 
     updateContrast();
 
+    updateStateBar(selectedElement);
+
     const list = uiById("devstyle-changes-list");
 
     if (!list) {
@@ -450,7 +511,11 @@ function updateChangeUI() {
 
     list.querySelectorAll("[data-reset-property]").forEach((button) => {
         button.addEventListener("click", () => {
-            resetProperty(selectedElement, button.dataset.resetProperty);
+            resetProperty(
+                selectedElement,
+                button.dataset.resetProperty,
+                button.dataset.resetState || null,
+            );
         });
     });
 

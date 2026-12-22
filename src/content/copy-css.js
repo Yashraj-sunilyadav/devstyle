@@ -136,19 +136,50 @@ function buildExport(element, format, withContext) {
     return buildCSSRule(element);
 }
 
-function buildTailwindExport(element, withContext) {
-    const changed = getChangedProperties(element);
-    const classes = toTailwindClasses(changed);
+// Browsers store colors as rgb(); exports read better as hex.
+// Only exact solid rgb() colors are converted.
+function prettyValue(value) {
+    return String(value).replace(
+        /rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(?:,\s*1(?:\.0+)?\s*)?\)/g,
+        (match) => colorToHex(parseColor(match)),
+    );
+}
 
-    if (!classes) {
+// { hover: [declarations], focus: [...], ... } for an element.
+function groupStateChanges(element) {
+    const groups = {};
+
+    for (const change of getChangedStateProperties(element)) {
+        (groups[change.state] ||= []).push(change);
+    }
+
+    return groups;
+}
+
+function buildTailwindExport(element, withContext) {
+    const classes = [toTailwindClasses(getChangedProperties(element))];
+
+    // State edits become variants: hover:bg-blue-700
+    for (const [state, declarations] of Object.entries(groupStateChanges(element))) {
+        const stateClasses = toTailwindClasses(declarations)
+            .split(" ")
+            .filter(Boolean)
+            .map((className) => `${state}:${className}`);
+
+        classes.push(stateClasses.join(" "));
+    }
+
+    const output = classes.filter(Boolean).join(" ");
+
+    if (!output) {
         return "";
     }
 
     if (!withContext) {
-        return classes;
+        return output;
     }
 
-    return `/* ${getUniqueSelector(element)} */\n${classes}`;
+    return `/* ${getUniqueSelector(element)} */\n${output}`;
 }
 
 const REACT_UNITLESS = new Set([
@@ -179,48 +210,76 @@ function toReactValue(prop, value) {
 
 function buildReactExport(element, withContext) {
     const changed = getChangedProperties(element).filter(({ value }) => value);
+    const states = groupStateChanges(element);
 
-    if (!changed.length) {
+    if (!changed.length && !Object.keys(states).length) {
         return "";
     }
 
-    const lines = changed.map(({ prop, value, priority }) => {
-        const note = priority ? " // was !important (not supported inline)" : "";
-        return `    ${toReactKey(prop)}: ${toReactValue(prop, value)},${note}`;
-    });
+    const parts = [];
 
-    const body = ["style={{", ...lines, "}}"].join("\n");
+    if (changed.length) {
+        const lines = changed.map(({ prop, value, priority }) => {
+            const note = priority ? " // was !important (not supported inline)" : "";
+            return `    ${toReactKey(prop)}: ${toReactValue(prop, prettyValue(value))},${note}`;
+        });
+
+        parts.push(["style={{", ...lines, "}}"].join("\n"));
+    }
+
+    // Inline styles can't target states, so point to the CSS.
+    for (const [state, declarations] of Object.entries(states)) {
+        const css = declarations
+            .map(({ prop, value }) => `${prop}: ${prettyValue(value)};`)
+            .join(" ");
+        parts.push(`// :${state} can't be an inline style. Add to your CSS: ${css}`);
+    }
+
+    const body = parts.join("\n");
 
     return withContext ? `// ${getUniqueSelector(element)}\n${body}` : body;
 }
 
 function buildCSSRule(element) {
     const changed = getChangedProperties(element);
+    const states = groupStateChanges(element);
 
-    if (!changed.length) {
+    if (!changed.length && !Object.keys(states).length) {
         return "";
     }
 
-    const declarations = [];
-    const removed = [];
+    const selector = getUniqueSelector(element);
+    const label = getElementLabel(element).replace(/\*\//g, "* /");
+    const lines = [`/* DevStyle: ${label} */`];
 
-    for (const { prop, value, priority, original } of changed) {
-        if (value) {
-            declarations.push(`    ${prop}: ${value}${priority ? " !important" : ""};`);
-        } else {
-            removed.push(`    /* removed ${prop} (was ${original}) */`);
+    if (changed.length) {
+        const declarations = [];
+        const removed = [];
+
+        for (const { prop, value, priority, original } of changed) {
+            if (value) {
+                declarations.push(
+                    `    ${prop}: ${prettyValue(value)}${priority ? " !important" : ""};`,
+                );
+            } else {
+                removed.push(`    /* removed ${prop} (was ${original}) */`);
+            }
         }
+
+        lines.push(`${selector} {`, ...declarations, ...removed, "}");
     }
 
-    const label = getElementLabel(element).replace(/\*\//g, "* /");
+    for (const [state, declarations] of Object.entries(states)) {
+        if (changed.length) lines.push("");
 
-    return [
-        `/* DevStyle: ${label} */`,
-        `${getUniqueSelector(element)} {`,
-        ...declarations,
-        ...removed,
-        "}",
-    ].join("\n");
+        lines.push(
+            `${selector}:${state} {`,
+            ...declarations.map(({ prop, value }) => `    ${prop}: ${prettyValue(value)};`),
+            "}",
+        );
+    }
+
+    return lines.join("\n");
 }
 
 function getElementLabel(element) {

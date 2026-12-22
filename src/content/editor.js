@@ -95,6 +95,8 @@ function showEditor(element) {
         </header>
 
 
+        ${renderStateBar()}
+
         <div
             class="devstyle-search-wrap"
             id="devstyle-search-wrap"

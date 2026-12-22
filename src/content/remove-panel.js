@@ -86,6 +86,10 @@ function removePanel() {
 
     panel._devstyleResizeObserver?.disconnect();
 
+    // Stop showing the forced :hover look once the panel closes.
+    // (showEditor puts it back when it re-renders.)
+    clearForcedState();
+
     panel.remove();
 
     panel = null;

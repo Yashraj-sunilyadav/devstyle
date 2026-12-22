@@ -364,7 +364,10 @@ function getGoogleFontsInChanges(elements) {
     const fonts = new Map();
 
     for (const element of elements) {
-        for (const { prop, value } of getChangedProperties(element)) {
+        for (const { prop, value } of [
+            ...getChangedProperties(element),
+            ...getChangedStateProperties(element),
+        ]) {
             if (prop !== "font-family" || !value) continue;
 
             const font = getGoogleFont(getPrimaryFamily(value));

@@ -2932,3 +2932,83 @@
     font-size: 10px;
     text-align: center;
 }
+
+/* =====================================================
+   STATE BAR (Normal / :hover / :focus / :active)
+===================================================== */
+
+.devstyle-state-bar {
+    display: flex;
+    gap: 2px;
+    margin: 10px 10px 0;
+    padding: 2px;
+    border-radius: 8px;
+    background: #27272a;
+}
+
+.devstyle-state-bar button {
+    position: relative;
+    flex: 1;
+    height: 26px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #a1a1aa;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.devstyle-state-bar button:hover {
+    color: #ffffff;
+}
+
+.devstyle-state-bar button.is-active {
+    background: #3f3f46;
+    color: #ffffff;
+}
+
+/* A dot marks states that have changes on this element. */
+.devstyle-state-dot {
+    display: none;
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #3b82f6;
+}
+
+.devstyle-state-bar button.has-changes .devstyle-state-dot {
+    display: block;
+}
+
+.devstyle-state-note {
+    margin: 6px 10px 0;
+    padding: 6px 8px;
+    border-radius: 6px;
+    background: #172554;
+    color: #bfdbfe;
+    font-size: 10px;
+    line-height: 1.4;
+}
+
+.devstyle-state-note[hidden] {
+    display: none;
+}
+
+/* Blue outline while editing a state, so it's clear edits
+   don't go to the normal look. */
+#devstyle-panel.devstyle-editing-state {
+    border-color: #2563eb;
+}
+
+.devstyle-change-state {
+    margin-left: 3px;
+    padding: 0 4px;
+    border-radius: 4px;
+    background: #172554;
+    color: #93c5fd;
+}

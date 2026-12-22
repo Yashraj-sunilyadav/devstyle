@@ -13,13 +13,18 @@ function setupPanel(element) {
 
     setupMinimize();
 
-    uiById("devstyle-close").addEventListener("click", removePanel);
+    uiById("devstyle-close").addEventListener("click", () => {
+        resetEditingState();
+        removePanel();
+    });
 
     uiById("devstyle-copy").addEventListener("click", () => {
         copyChangedCSS(element);
     });
 
     uiById("devstyle-copy-all").addEventListener("click", copyAllChangedCSS);
+
+    setupStateBar(element);
 
     setupHistoryControls(element);
 

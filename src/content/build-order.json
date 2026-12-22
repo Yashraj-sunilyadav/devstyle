@@ -1,6 +1,7 @@
 [
     "state.js",
     "changes.js",
+    "states.js",
     "tailwind.js",
     "color.js",
     "color-tools.js",
