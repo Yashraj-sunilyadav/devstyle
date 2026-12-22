@@ -3,7 +3,8 @@
 ## 2.2.0
 
 ### Added
-- **Font picker.** Font Family is now a searchable list: fonts the page uses, 80 popular Google Fonts and system fonts, each previewed in its own font (one small request using Google's `text=` subsetting). Search by name or type (`serif`, `mono`, `display`, `script`), use any custom name, keyboard navigation. Picking a Google Font loads it with all its weights; Copy CSS adds the `@import`, and the field has Copy `<link>` / Copy `@import` buttons. Warns when a site's CSP blocks Google Fonts. Saved changes reload their fonts.
+- **Font picker.** Font Family is now a searchable list of fonts the page uses, the full Google Fonts catalog (~1,900 families, popular ones first) and system fonts, each previewed in its own font. Previews load only for visible rows, 20 per small request using Google's `text=` subsetting. Search by name or type (`serif`, `mono`, `display`, `script`), with names that start with the search ranked first; keyboard navigation. Picking a Google Font loads it with the weights Google actually serves; Copy CSS adds the `@import`, and the field has Copy `<link>` / Copy `@import` buttons. A typed name that isn't in the list is checked with Google and loaded if it exists. Warns when a site's CSP blocks Google Fonts. Saved changes reload their fonts.
+- `npm run update-fonts` regenerates the Google Fonts list (`scripts/update-google-fonts.mjs`).
 - **Tailwind and React export.** A CSS / Tailwind / React toggle above Copy. Tailwind uses named classes when a value matches the default theme (`w-64`, `text-red-500`, `rounded-lg`) and exact arbitrary values otherwise. React gives a `style={{}}` object with unitless numbers where React expects them. The choice is remembered.
 - **Saved changes.** Edits are saved per page in `chrome.storage.local`. Starting DevStyle on that page later offers Re-apply / Not now / Delete. Re-applied changes are one undo step.
 - **Eyedropper** on every color field (Chrome's EyeDropper API).

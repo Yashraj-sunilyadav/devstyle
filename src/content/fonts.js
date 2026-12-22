@@ -10,101 +10,110 @@
 // @import line.
 // =====================================================
 
-// "Name|category|weights"
-// weights: "a..b" = variable font range, "w;w;w" = static weights,
-// "" = regular (400) only. Only weights Google Fonts serves are
-// listed, because asking for a missing weight makes the request fail.
-const GOOGLE_FONTS_SOURCE = `
-Inter|sans|100..900
-Roboto|sans|100..900
-Open Sans|sans|300..800
-Poppins|sans|100;200;300;400;500;600;700;800;900
-Montserrat|sans|100..900
-Lato|sans|100;300;400;700;900
-Raleway|sans|100..900
-Nunito|sans|200..1000
-Work Sans|sans|100..900
-DM Sans|sans|100..1000
-Manrope|sans|200..800
-Plus Jakarta Sans|sans|200..800
-Outfit|sans|100..900
-Rubik|sans|300..900
-Mulish|sans|200..1000
-Figtree|sans|300..900
-Urbanist|sans|100..900
-Lexend|sans|100..900
-Sora|sans|100..800
-Space Grotesk|sans|300..700
-Karla|sans|200..800
-Source Sans 3|sans|200..900
-Noto Sans|sans|100..900
-Heebo|sans|100..900
-Archivo|sans|100..900
-Libre Franklin|sans|100..900
-Josefin Sans|sans|100..700
-Quicksand|sans|300..700
-Cabin|sans|400..700
-Exo 2|sans|100..900
-Assistant|sans|200..800
-IBM Plex Sans|sans|100;200;300;400;500;600;700
-Ubuntu|sans|300;400;500;700
-PT Sans|sans|400;700
-Barlow|sans|100;200;300;400;500;600;700;800;900
-Titillium Web|sans|200;300;400;600;700;900
-Mukta|sans|200;300;400;500;600;700;800
-Hind|sans|300;400;500;600;700
-Kanit|sans|100;200;300;400;500;600;700;800;900
-Oswald|display|200..700
-Bebas Neue|display|
-Anton|display|
-Teko|display|300..700
-Righteous|display|
-Comfortaa|display|300..700
-Abril Fatface|display|
-Lobster|display|
-Cinzel|display|400..900
-Playfair Display|serif|400..900
-Lora|serif|400..700
-Merriweather|serif|300;400;700;900
-Roboto Slab|serif|100..900
-EB Garamond|serif|400..800
-Libre Baskerville|serif|400;700
-Crimson Text|serif|400;600;700
-Cormorant Garamond|serif|300;400;500;600;700
-Source Serif 4|serif|200..900
-Noto Serif|serif|100..900
-Bitter|serif|100..900
-Fraunces|serif|100..900
-Alegreya|serif|400..900
-Domine|serif|400..700
-Arvo|serif|400;700
-Zilla Slab|serif|300;400;500;600;700
-IBM Plex Serif|serif|100;200;300;400;500;600;700
-JetBrains Mono|mono|100..800
-Fira Code|mono|300..700
-Roboto Mono|mono|100..700
-Source Code Pro|mono|200..900
-Inconsolata|mono|200..900
-Space Mono|mono|400;700
-IBM Plex Mono|mono|100;200;300;400;500;600;700
-Dancing Script|handwriting|400..700
-Caveat|handwriting|400..700
-Pacifico|handwriting|
-Satisfy|handwriting|
-Great Vibes|handwriting|
-Permanent Marker|handwriting|
-Indie Flower|handwriting|
-Shadows Into Light|handwriting|
-`;
+// Shown first, in this order, when the search box is empty.
+// The full catalog (google-fonts-data.js) follows alphabetically.
+const POPULAR_FONTS = [
+    "Inter",
+    "Roboto",
+    "Open Sans",
+    "Poppins",
+    "Montserrat",
+    "Lato",
+    "Raleway",
+    "Nunito",
+    "Work Sans",
+    "DM Sans",
+    "Manrope",
+    "Plus Jakarta Sans",
+    "Outfit",
+    "Rubik",
+    "Mulish",
+    "Figtree",
+    "Urbanist",
+    "Lexend",
+    "Sora",
+    "Space Grotesk",
+    "Karla",
+    "Source Sans 3",
+    "Noto Sans",
+    "Heebo",
+    "Archivo",
+    "Libre Franklin",
+    "Josefin Sans",
+    "Quicksand",
+    "Cabin",
+    "Exo 2",
+    "Assistant",
+    "IBM Plex Sans",
+    "Ubuntu",
+    "PT Sans",
+    "Barlow",
+    "Titillium Web",
+    "Mukta",
+    "Hind",
+    "Kanit",
+    "Oswald",
+    "Bebas Neue",
+    "Anton",
+    "Teko",
+    "Righteous",
+    "Comfortaa",
+    "Abril Fatface",
+    "Lobster",
+    "Cinzel",
+    "Playfair Display",
+    "Lora",
+    "Merriweather",
+    "Roboto Slab",
+    "EB Garamond",
+    "Libre Baskerville",
+    "Crimson Text",
+    "Cormorant Garamond",
+    "Source Serif 4",
+    "Noto Serif",
+    "Bitter",
+    "Fraunces",
+    "Alegreya",
+    "Domine",
+    "Arvo",
+    "Zilla Slab",
+    "IBM Plex Serif",
+    "JetBrains Mono",
+    "Fira Code",
+    "Roboto Mono",
+    "Source Code Pro",
+    "Inconsolata",
+    "Space Mono",
+    "IBM Plex Mono",
+    "Dancing Script",
+    "Caveat",
+    "Pacifico",
+    "Satisfy",
+    "Great Vibes",
+    "Permanent Marker",
+    "Indie Flower",
+    "Shadows Into Light",
+];
 
-const GOOGLE_FONTS = GOOGLE_FONTS_SOURCE.trim()
-    .split("\n")
-    .map((line) => {
+const GOOGLE_FONT_BY_NAME = new Map(
+    GOOGLE_FONTS_DATA.split("\n").map((line) => {
         const [name, category, weights] = line.split("|");
-        return { name, category, weights };
-    });
+        return [name.toLowerCase(), { name, category, weights }];
+    }),
+);
 
-const GOOGLE_FONT_BY_NAME = new Map(GOOGLE_FONTS.map((font) => [font.name.toLowerCase(), font]));
+// Popular fonts first, then everything else A-Z.
+const GOOGLE_FONTS = (() => {
+    const popular = POPULAR_FONTS.map((name) => GOOGLE_FONT_BY_NAME.get(name.toLowerCase())).filter(
+        Boolean,
+    );
+    const popularSet = new Set(popular);
+
+    return [...popular, ...[...GOOGLE_FONT_BY_NAME.values()].filter((f) => !popularSet.has(f))];
+})();
+
+// Rows rendered at once; the rest appear as you type.
+const FONT_LIST_LIMIT = 80;
 
 const SYSTEM_FONTS = [
     ["system-ui", "sans"],
@@ -153,7 +162,6 @@ const GENERIC_FAMILIES = new Set([
 
 const loadedFontLinks = new Map();
 
-let fontPreviewLoaded = false;
 
 // =====================================================
 // GOOGLE FONTS URLS + LOADING
@@ -175,8 +183,13 @@ function googleFontUrl(fonts) {
     return `https://fonts.googleapis.com/css2?${families}&display=swap`;
 }
 
+// Fonts newer than the built-in catalog, found by asking Google.
+const discoveredGoogleFonts = new Map();
+
 function getGoogleFont(name) {
-    return GOOGLE_FONT_BY_NAME.get(String(name).trim().toLowerCase()) || null;
+    const key = String(name).trim().toLowerCase();
+
+    return GOOGLE_FONT_BY_NAME.get(key) || discoveredGoogleFonts.get(key) || null;
 }
 
 // First family in a font-family value: '"Inter", sans-serif' -> 'Inter'
@@ -242,26 +255,66 @@ function addFontStylesheet(href, name) {
     });
 }
 
-// One small request that previews every name in the list: the
-// `text=` parameter limits each font to the letters it needs.
-function loadFontPreviews() {
-    if (fontPreviewLoaded) {
-        return;
+// Previews load only for rows on screen, in small batches. The
+// `text=` parameter limits each font to the letters of its name,
+// so a batch of 20 previews is a few kilobytes.
+const previewedFonts = new Set();
+
+let pendingPreviews = new Set();
+
+let previewTimer = null;
+
+function requestFontPreviews(names) {
+    for (const name of names) {
+        if (!previewedFonts.has(name) && GOOGLE_FONT_BY_NAME.has(name.toLowerCase())) {
+            pendingPreviews.add(name);
+        }
     }
 
-    fontPreviewLoaded = true;
+    clearTimeout(previewTimer);
+    previewTimer = setTimeout(flushFontPreviews, 150);
+}
 
-    const letters = [...new Set(GOOGLE_FONTS.map((font) => font.name).join(""))].join("");
+function flushFontPreviews() {
+    const names = [...pendingPreviews];
 
-    const families = GOOGLE_FONTS.map((font) => `family=${font.name.replace(/ /g, "+")}`).join("&");
+    pendingPreviews = new Set();
 
-    const link = document.createElement("link");
+    for (let i = 0; i < names.length; i += 20) {
+        const batch = names.slice(i, i + 20);
 
-    link.rel = "stylesheet";
-    link.href = `https://fonts.googleapis.com/css2?${families}&text=${encodeURIComponent(letters)}&display=swap`;
-    link.dataset.devstyleFont = "preview";
+        batch.forEach((name) => previewedFonts.add(name));
 
-    (document.head || document.documentElement).appendChild(link);
+        const letters = [...new Set(batch.join(""))].join("");
+        const families = batch.map((name) => `family=${name.replace(/ /g, "+")}`).join("&");
+
+        const link = document.createElement("link");
+
+        link.rel = "stylesheet";
+        link.href = `https://fonts.googleapis.com/css2?${families}&text=${encodeURIComponent(letters)}&display=swap`;
+        link.dataset.devstyleFont = "preview";
+
+        (document.head || document.documentElement).appendChild(link);
+    }
+}
+
+async function discoverGoogleFont(name) {
+    const font = { name: name.trim(), category: "", weights: "" };
+
+    if (!/^[\w\s-]+$/.test(font.name)) {
+        return null;
+    }
+
+    const ok = await addFontStylesheet(googleFontUrl([font]), font.name);
+
+    if (!ok) {
+        return null;
+    }
+
+    discoveredGoogleFonts.set(font.name.toLowerCase(), font);
+    loadedFontLinks.set(font.name, Promise.resolve(true));
+
+    return font;
 }
 
 // After saved changes are re-applied, load any Google Fonts they use.
@@ -363,7 +416,6 @@ function setupFontPicker(element) {
             input.closest(".devstyle-field")?.scrollIntoView({ block: "start" });
         }
 
-        loadFontPreviews();
         pageFonts ??= getPageFonts();
         render();
         list.hidden = false;
@@ -376,6 +428,16 @@ function setupFontPicker(element) {
         activeIndex = -1;
     };
 
+    const matches = (name, category, q) =>
+        !q ||
+        name.toLowerCase().includes(q) ||
+        FONT_CATEGORY_LABEL[category]?.toLowerCase() === q ||
+        (q === "sans-serif" && category === "sans") ||
+        (q === "monospace" && category === "mono") ||
+        (q === "handwriting" && category === "handwriting");
+
+    let hiddenGoogleCount = 0;
+
     const buildOptions = (query) => {
         const q = query.trim().toLowerCase();
         const seen = new Set();
@@ -383,23 +445,31 @@ function setupFontPicker(element) {
 
         const add = (name, category, group) => {
             const key = name.toLowerCase();
-            if (seen.has(key)) return;
-            if (
-                q &&
-                !key.includes(q) &&
-                !FONT_CATEGORY_LABEL[category]?.toLowerCase().includes(q)
-            ) {
-                return;
-            }
+            if (seen.has(key) || !matches(name, category, q)) return false;
             seen.add(key);
             result.push({ name, category, group, google: Boolean(getGoogleFont(name)) });
+            return true;
         };
 
         for (const name of pageFonts) {
             add(name, getGoogleFont(name)?.category || "", "On this page");
         }
 
-        for (const font of GOOGLE_FONTS) {
+        // Names that start with the search come first, then other
+        // matches; popular fonts lead within each.
+        let googleMatches = GOOGLE_FONTS.filter(
+            (font) => !seen.has(font.name.toLowerCase()) && matches(font.name, font.category, q),
+        );
+
+        if (q) {
+            const starts = googleMatches.filter((f) => f.name.toLowerCase().startsWith(q));
+            const rest = googleMatches.filter((f) => !f.name.toLowerCase().startsWith(q));
+            googleMatches = [...starts, ...rest];
+        }
+
+        hiddenGoogleCount = Math.max(0, googleMatches.length - FONT_LIST_LIMIT);
+
+        for (const font of googleMatches.slice(0, FONT_LIST_LIMIT)) {
             add(font.name, font.category, "Google Fonts");
         }
 
@@ -407,7 +477,9 @@ function setupFontPicker(element) {
             add(name, category, "System");
         }
 
-        // Anything typed can still be used as a font name.
+        // Anything typed can still be used as a font name. If it's a
+        // Google font newer than the built-in list, picking it checks
+        // with Google and loads it.
         const typed = query.trim();
 
         if (typed && !seen.has(typed.toLowerCase())) {
@@ -435,7 +507,7 @@ function setupFontPicker(element) {
             .map((option, index) => {
                 const header =
                     option.group !== lastGroup
-                        ? `<div class="devstyle-font-group" role="presentation">${option.group}</div>`
+                        ? `<div class="devstyle-font-group" role="presentation" data-font-group="${option.group}">${option.group}</div>`
                         : "";
 
                 lastGroup = option.group;
@@ -457,9 +529,22 @@ function setupFontPicker(element) {
             })
             .join("");
 
+        if (hiddenGoogleCount) {
+            const firstSystem = list.querySelector('[data-font-group="System"]');
+            const note = `<div class="devstyle-font-more" role="presentation">+ ${hiddenGoogleCount.toLocaleString()} more Google Fonts. Keep typing to find them.</div>`;
+
+            if (firstSystem) {
+                firstSystem.insertAdjacentHTML("beforebegin", note);
+            } else {
+                list.insertAdjacentHTML("beforeend", note);
+            }
+        }
+
         if (!options.length) {
             list.innerHTML = `<div class="devstyle-font-empty">No fonts found</div>`;
         }
+
+        requestFontPreviews(options.filter((o) => o.google).map((o) => o.name));
 
         // Preview each name in its own font (set through CSSOM: CSP-safe).
         list.querySelectorAll("[data-font-preview]").forEach((node) => {
@@ -534,12 +619,24 @@ function setupFontPicker(element) {
 }
 
 async function applyFont(element, option) {
-    const google = getGoogleFont(option.name);
+    let google = getGoogleFont(option.name);
     const category = google?.category || SYSTEM_FONTS.find(([name]) => name === option.name)?.[1];
 
     applyStyle(element, { fontFamily: formatFontFamily(option.name, category) });
 
     updateFontActions(element);
+
+    // A typed name that isn't in the catalog may be a Google font
+    // released after this version of DevStyle: ask Google.
+    if (!google && option.custom) {
+        setStatus(`Checking Google Fonts for ${option.name}…`, 4000);
+
+        google = await discoverGoogleFont(option.name);
+
+        if (google) {
+            updateFontActions(element);
+        }
+    }
 
     if (!google) {
         setStatus(`Font: ${option.name}`);

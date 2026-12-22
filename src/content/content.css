@@ -2925,3 +2925,10 @@
 .devstyle-font-warning[hidden] {
     display: none;
 }
+
+.devstyle-font-more {
+    padding: 8px;
+    color: #71717a;
+    font-size: 10px;
+    text-align: center;
+}

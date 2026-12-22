@@ -576,6 +576,66 @@ test("font picker lists page and system fonts, filters by category, and accepts 
     assert.equal(await search.inputValue(), "My Brand Font");
 });
 
+test("all ~1,900 Google Fonts are searchable, and unknown names are checked with Google", async () => {
+    await fakeGoogleFonts("ok");
+    await freshPage();
+    await select("#title");
+    await openCategory("typography");
+
+    const search = page.locator("#devstyle-font-search");
+    await search.click();
+
+    // Empty search: popular fonts first, then a "more" note.
+    const first = await page.locator("#devstyle-font-list .devstyle-font-name").nth(1).innerText();
+    assert.equal(first, "Inter");
+    assert.match(
+        await page.locator(".devstyle-font-more").innerText(),
+        /\+ 1,8\d\d more Google Fonts/,
+    );
+
+    // A font that is not in the popular list, with its real weights.
+    await search.fill("nunito sa");
+    const option = page.locator("#devstyle-font-list [data-font-index]").first();
+    assert.match(await option.innerText(), /Nunito Sans/);
+    await page.keyboard.press("Enter");
+    const href = await page.evaluate(
+        () => document.querySelector('link[data-devstyle-font="Nunito Sans"]')?.href,
+    );
+    assert.match(href, /family=Nunito\+Sans:wght@200\.\.1000/);
+
+    // Names that start with the search rank first.
+    await search.click();
+    await search.fill("rob");
+    assert.equal(
+        await page.locator("#devstyle-font-list .devstyle-font-name").first().innerText(),
+        "Roboto",
+    );
+
+    // Only rows on screen are previewed, in small batches (after a short delay).
+    await page.waitForFunction(() => document.querySelector('link[data-devstyle-font="preview"]'));
+    const previewLinks = await page.evaluate(() =>
+        [...document.querySelectorAll('link[data-devstyle-font="preview"]')].map(
+            (l) => new URL(l.href).searchParams.getAll("family").length,
+        ),
+    );
+    assert.ok(previewLinks.length > 0 && previewLinks.every((n) => n <= 20), String(previewLinks));
+
+    // A name missing from the catalog is looked up on Google and loaded.
+    await search.fill("Brand New Sans");
+    await page.locator("#devstyle-font-list [data-font-index]").last().click();
+    await page.locator('[data-font-copy="link"]').waitFor();
+    assert.ok(
+        await page.evaluate(() =>
+            Boolean(document.querySelector('link[data-devstyle-font="Brand New Sans"]')),
+        ),
+    );
+    await page.locator("#devstyle-copy").click();
+    assert.match(
+        await page.evaluate(() => navigator.clipboard.readText()),
+        /^@import url\("https:\/\/fonts\.googleapis\.com\/css2\?family=Brand\+New\+Sans&display=swap"\);/,
+    );
+});
+
 test("font picker warns when a site blocks Google Fonts", async () => {
     await fakeGoogleFonts("blocked");
     await freshPage();

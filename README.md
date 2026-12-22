@@ -84,7 +84,7 @@ flowchart TD
 | 💾 Saved changes | ✅ | Edits are saved per page and can be re-applied after a reload |
 | 💧 Eyedropper & page palette | ✅ | Pick any color on screen, or reuse the site's own colors |
 | ♿ Contrast checker | ✅ | Live WCAG AA/AAA check for text, with a one-click fix |
-| 🔤 Font picker | ✅ | Search 80 Google Fonts plus the page's and system fonts, previewed live; loads the font and exports its `@import` |
+| 🔤 Font picker | ✅ | Search all ~1,900 Google Fonts plus the page's and system fonts, previewed live; loads the font and exports its `@import` |
 | 🛡️ Style isolation | ✅ | Panel lives in a Shadow DOM, so websites can't break its look |
 | ⌨️ Keyboard Shortcuts | ✅ | Fast keyboard-driven workflow |
 | 🎨 Design System Generator | 🔜 | Analyze and generate website design systems |
@@ -319,9 +319,10 @@ Tailwind values that match the default theme become named classes (`p-4`, `text-
 **Typography → Font Family** is a searchable list. Each name is shown in its own font.
 
 - **On this page:** fonts the website already uses
-- **Google Fonts:** 80 popular fonts (Inter, Poppins, Plus Jakarta Sans, Playfair Display, JetBrains Mono, …). Search by name or by type: `serif`, `mono`, `display`, `script`
+- **Google Fonts:** the whole catalog, about 1,900 families. Popular fonts (Inter, Poppins, Plus Jakarta Sans, Playfair Display, JetBrains Mono, …) come first; names that start with your search rank highest. Search by name or by type: `serif`, `mono`, `display`, `script`
+- Only the rows on screen are previewed, in small batches, so opening the list stays fast
 - **System:** Arial, Georgia, system-ui, …
-- Type any other name and pick **Use "…"** for fonts not in the list
+- Type any other name and pick **Use "…"**. If it's a Google Font newer than DevStyle's built-in list, DevStyle checks with Google and loads it
 
 Use ↑ ↓ and Enter to choose, Esc to cancel. Picking a Google Font loads it into the page with all its weights. **Copy CSS** then starts with the matching `@import`, and the field has **Copy &lt;link&gt;** / **Copy @import** buttons for Tailwind or React projects:
 
@@ -536,6 +537,8 @@ DevStyle is not yet published on the Chrome Web Store. Build it and load it in d
 After changing anything in `src/`, run `npm run build` again and click the reload icon on the DevStyle card in `chrome://extensions`.
 
 ### Development
+
+The Google Fonts list lives in `src/content/google-fonts-data.js`. Refresh it with `npm run update-fonts` (downloads the latest [google-font-metadata](https://github.com/fontsource/google-font-metadata) data).
 
 | Command | What it does |
 |---|---|
