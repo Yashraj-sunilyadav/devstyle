@@ -633,3 +633,103 @@ function stopUniversalLayoutInspector() {
         layoutInspectorOverlay = null;
     }
 }
+
+// =====================================================
+// LAYOUT TREE HELPERS
+// These were called by the tree and shortcuts but were
+// missing, so hovering or clicking a tree row threw a
+// ReferenceError.
+// =====================================================
+
+let layoutHighlight = null;
+
+function highlightLayoutElement(target) {
+    if (!target || !target.isConnected) {
+        clearLayoutHighlight();
+        return;
+    }
+
+    if (!layoutHighlight) {
+        layoutHighlight = document.createElement("div");
+        layoutHighlight.id = "devstyle-layout-highlight";
+        mountUI(layoutHighlight);
+    }
+
+    const rect = target.getBoundingClientRect();
+
+    layoutHighlight.style.left = `${rect.left}px`;
+    layoutHighlight.style.top = `${rect.top}px`;
+    layoutHighlight.style.width = `${rect.width}px`;
+    layoutHighlight.style.height = `${rect.height}px`;
+}
+
+function clearLayoutHighlight() {
+    if (layoutHighlight) {
+        layoutHighlight.remove();
+        layoutHighlight = null;
+    }
+}
+
+// The tree mirrors the DOM: each tree node's children are the
+// visible element children of the matching DOM element. Walk
+// up the tree to get the index path, then follow it in the DOM.
+function findLayoutElementFromTree(node, rootElement) {
+    if (!node || !rootElement) {
+        return null;
+    }
+
+    const path = [];
+    let current = node;
+
+    while (current) {
+        const parentNode = current.parentElement?.closest("[data-layout-element]");
+
+        if (!parentNode) {
+            break;
+        }
+
+        const siblings = Array.from(current.parentElement.children).filter((child) =>
+            child.matches("[data-layout-element]"),
+        );
+
+        path.unshift(siblings.indexOf(current));
+        current = parentNode;
+    }
+
+    let target = rootElement;
+
+    for (const index of path) {
+        const children = Array.from(target.children).filter((child) => isLayoutVisible(child));
+        target = children[index];
+
+        if (!target) {
+            return null;
+        }
+    }
+
+    return target;
+}
+
+// Splits a grid-template value into tracks without breaking
+// functions like repeat(2, 1fr) or minmax(0, 1fr).
+function parseGridTrackValues(value) {
+    const tracks = [];
+    let depth = 0;
+    let current = "";
+
+    for (const char of String(value || "").trim()) {
+        if (char === "(") depth++;
+        if (char === ")") depth--;
+
+        if (/\s/.test(char) && depth === 0) {
+            if (current) tracks.push(current);
+            current = "";
+        } else {
+            current += char;
+        }
+    }
+
+    if (current && current !== "none") tracks.push(current);
+
+    return tracks;
+}

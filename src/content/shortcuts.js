@@ -1,23 +1,4 @@
 
-function activateSelectMode() {
-    // Clean up any existing modes first
-    if (movingElement) {
-        stopElementMove();
-    }
-
-    if (inspecting) {
-        stopInspector();
-    }
-
-    // Force inspect mode ON
-    inspecting = true;
-
-    createHighlight();
-
-    document.addEventListener("mousemove", handleMouseMove, true);
-
-    document.addEventListener("click", handleElementClick, true);
-}
 // =====================================================
 // DEVSTYLE KEYBOARD SHORTCUTS
 //

@@ -159,13 +159,13 @@ function setupPropertyInputs(element) {
             if (layoutInspectorActive) {
                 stopUniversalLayoutInspector();
 
-                layoutInspectorButton.textContent = "⊞ Show Layout";
+                layoutInspectorButton.textContent = "Show";
 
                 layoutInspectorButton.classList.remove("is-active");
             } else {
                 startUniversalLayoutInspector(element);
 
-                layoutInspectorButton.textContent = "× Hide Layout";
+                layoutInspectorButton.textContent = "Hide";
 
                 layoutInspectorButton.classList.add("is-active");
             }
