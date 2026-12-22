@@ -1,12 +1,14 @@
 <div align="center">
 
-# ✦ DevStyle
+<img src="docs/brand/mark-1.svg" width="96" height="96" alt="DevStyle logo">
+
+# DevStyle
 
 **Visual CSS editing for frontend developers.**
 
 Select an element. Change the CSS. See the result instantly.
 
-![Version](https://img.shields.io/badge/version-2.2.0-black)
+![Version](https://img.shields.io/badge/version-2.3.0-black)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-blue)
 ![Status](https://img.shields.io/badge/status-active%20development-yellow)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -72,6 +74,9 @@ flowchart TD
 | 📦 Spacing Editor | ✅ | Edit margin, padding, and gap |
 | ▣ Visual Box Model | ✅ | Visually edit margin, border, and padding |
 | 🖱️ Move Element | ✅ | Drag elements directly on the page |
+| 👆 Hover / focus / active styles | ✅ | Edit how an element looks on `:hover`, `:focus` or `:active`, previewed without the mouse |
+| 🌑 Shadow builder | ✅ | Layered `box-shadow` with sliders and presets |
+| 📏 Measure tool | ✅ | Hold Alt and hover to see pixel distances, like Figma |
 | ↔️ Resize Element | ✅ | Resize selected elements visually |
 | 🧩 Flexbox Inspector | ✅ | Inspect and edit Flexbox layouts |
 | ▦ Grid Inspector | ✅ | Inspect and edit CSS Grid layouts |
@@ -313,6 +318,44 @@ Tailwind values that match the default theme become named classes (`p-4`, `text-
 </details>
 
 <details>
+<summary><strong>👆 Hover, Focus & Active Styles</strong></summary>
+<br>
+
+Use the **Normal | :hover | :focus | :active** switch at the top of the panel. While a state is selected, every edit applies to that state only, and the element shows that look without you hovering it (the panel border turns blue as a reminder). A dot marks states that have changes.
+
+```css
+#cta {
+    background-color: #2563eb;
+}
+
+#cta:hover {
+    background-color: #1d4ed8;
+}
+```
+
+Tailwind export adds variants (`bg-blue-600 hover:bg-blue-700`). React export notes that state styles need CSS, since inline styles can't target `:hover`. Undo, reset and saved changes include state edits.
+
+The preview shows your own state edits. The site's own `:hover` rules still need a real hover.
+
+</details>
+
+<details>
+<summary><strong>🌑 Shadow Builder</strong></summary>
+<br>
+
+**Effects → Box Shadow** has presets (None, Soft, Card, Floating, Inner, Glow) and up to three layers, each with X, Y, blur and spread sliders, color, opacity and inset. Shadows that match Tailwind's presets export as `shadow-md`, `shadow-lg`, …; others export as an exact `shadow-[…]` value.
+
+</details>
+
+<details>
+<summary><strong>📏 Measure Tool</strong></summary>
+<br>
+
+Select an element, then hold **Alt** (**Option** on Mac) and hover another element: red lines show the pixel distances between them. Hover the selected element itself to see its margin (orange), padding (green) and size. **Alt + click** pins the measurement; **Esc** clears it.
+
+</details>
+
+<details>
 <summary><strong>🔤 Font Picker</strong></summary>
 <br>
 
@@ -376,6 +419,8 @@ flowchart LR
 | `Esc` | `Esc` | Cancel the active mode |
 | `Ctrl + Z` | `Cmd + Z` | Undo the last change |
 | `Ctrl + Shift + Z` / `Ctrl + Y` | `Cmd + Shift + Z` | Redo |
+| `Alt` + hover | `Option` + hover | Measure distances to the selected element |
+| `Alt` + click | `Option` + click | Pin the measurement (`Esc` clears it) |
 
 Letter shortcuts are ignored while you type in a field and never fire together with `Ctrl`, `Cmd` or `Alt`.
 
@@ -573,6 +618,10 @@ If DevStyle is useful to you:
 - 📣 Share it with other frontend developers
 
 ---
+
+## 🎨 Logo
+
+The logo lives in [`docs/brand/`](docs/brand/) as SVG: **Mark 1** (Spark Select, used for the extension), **Mark 2** (Curly Spark) and **Mark 3** (Frame D). See them side by side in [`logo-marks.png`](docs/brand/logo-marks.png). To switch the extension icon, run `npm run icons -- 2` (or `3`), then `npm run build`.
 
 ## 📄 License
 

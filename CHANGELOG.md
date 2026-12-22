@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.3.0
+
+### Added
+- **Hover / focus / active styles.** A Normal | :hover | :focus | :active switch. State edits go into a CSP-safe stylesheet DevStyle adds to the page, are previewed without the mouse, and export as `selector:hover { … }` in CSS and `hover:` variants in Tailwind. Undo, reset and saved changes include them.
+- **Shadow builder** (new Effects section): presets, up to three layers with sliders, color, opacity and inset. Tailwind export maps exact matches to `shadow-sm` … `shadow-2xl` / `shadow-inner`.
+- **Measure tool:** hold Alt and hover to see distances to the selected element, or its own margin and padding; Alt+click pins, Esc clears.
+- **New logo.** Three versions in `docs/brand/` (Mark 1 Spark Select, Mark 2 Curly Spark, Mark 3 Frame D). Mark 1 is the new extension icon, with a simplified version for 16 and 32 px, readable on light and dark toolbars. `npm run icons -- <mark>` re-renders the icons. The popup shows the logo instead of a text symbol.
+
+### Fixed
+- **Google Fonts on strict sites (GitHub and others).** Their Content-Security-Policy blocked the font files and filled the console with errors. The extension now downloads the fonts itself and adds them with the FontFace API, which the page's font policy doesn't govern. Adds host access to `fonts.googleapis.com` and `fonts.gstatic.com` only.
+- Exports write solid colors as hex instead of `rgb()`.
+- Number and color inputs without a CSS property (like the shadow sliders) were wired as generic inputs.
+
 ## 2.2.0
 
 ### Added

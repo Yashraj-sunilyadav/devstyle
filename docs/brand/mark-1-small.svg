@@ -1,0 +1,18 @@
+<!-- Mark 1 for 16 and 32 px: the frame is dropped so the spark stays crisp. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="m1s-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b2b36"/>
+      <stop offset="1" stop-color="#08080b"/>
+    </linearGradient>
+    <linearGradient id="m1s-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="0.5" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="124" height="124" rx="30" fill="url(#m1s-bg)"/>
+  <rect x="3.5" y="3.5" width="121" height="121" rx="28.5" fill="none" stroke="#ffffff" stroke-opacity="0.2" stroke-width="3"/>
+  <path d="M60 22 C62.5 46 74 57.5 98 60 C74 62.5 62.5 74 60 98 C57.5 74 46 62.5 22 60 C46 57.5 57.5 46 60 22 Z" fill="#ffffff"/>
+  <circle cx="98" cy="98" r="14" fill="url(#m1s-accent)"/>
+</svg>

@@ -33,23 +33,13 @@ body {
 }
 
 .brand-icon {
-    display: flex;
-
-    align-items: center;
-
-    justify-content: center;
+    display: block;
 
     width: 36px;
 
     height: 36px;
 
-    border-radius: 9px;
-
-    background: #27272a;
-
-    color: #ffffff;
-
-    font-size: 18px;
+    flex-shrink: 0;
 }
 
 .brand h2 {

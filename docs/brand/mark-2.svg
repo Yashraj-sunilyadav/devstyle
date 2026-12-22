@@ -1,0 +1,22 @@
+<!-- DevStyle logo, Mark 2 "Curly Spark": a spark held in CSS braces. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="m2-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4f46e5"/>
+      <stop offset="0.55" stop-color="#312e81"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="m2-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.22"/>
+      <stop offset="0.5" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#m2-bg)"/>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#m2-sheen)"/>
+  <rect x="4.75" y="4.75" width="118.5" height="118.5" rx="29.25" fill="none" stroke="#ffffff" stroke-opacity="0.18" stroke-width="1.5"/>
+  <g fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M44 32 C35 32 35 38 35 46 V54 C35 60 32 64 26 64 C32 64 35 68 35 74 V82 C35 90 35 96 44 96"/>
+    <path d="M84 32 C93 32 93 38 93 46 V54 C93 60 96 64 102 64 C96 64 93 68 93 74 V82 C93 90 93 96 84 96"/>
+  </g>
+  <path d="M64 45 C65.3 57.2 70.8 62.7 83 64 C70.8 65.3 65.3 70.8 64 83 C62.7 70.8 57.2 65.3 45 64 C57.2 62.7 62.7 57.2 64 45 Z" fill="#fde68a"/>
+</svg>

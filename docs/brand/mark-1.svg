@@ -1,0 +1,27 @@
+<!-- DevStyle logo, Mark 1 "Spark Select": a spark inside a selection frame. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="m1-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2b2b36"/>
+      <stop offset="1" stop-color="#08080b"/>
+    </linearGradient>
+    <linearGradient id="m1-sheen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.16"/>
+      <stop offset="0.55" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="m1-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="0.5" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#m1-bg)"/>
+  <rect x="4" y="4" width="120" height="120" rx="30" fill="url(#m1-sheen)"/>
+  <rect x="4.75" y="4.75" width="118.5" height="118.5" rx="29.25" fill="none" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
+  <rect x="31" y="31" width="66" height="66" rx="3" fill="none" stroke="#ffffff" stroke-opacity="0.32" stroke-width="2"/>
+  <rect x="27" y="27" width="8" height="8" rx="1.5" fill="#ffffff"/>
+  <rect x="93" y="27" width="8" height="8" rx="1.5" fill="#ffffff"/>
+  <rect x="27" y="93" width="8" height="8" rx="1.5" fill="#ffffff"/>
+  <rect x="91" y="91" width="12" height="12" rx="3" fill="url(#m1-accent)"/>
+  <path d="M64 41 C65.6 56.5 71.5 62.4 87 64 C71.5 65.6 65.6 71.5 64 87 C62.4 71.5 56.5 65.6 41 64 C56.5 62.4 62.4 56.5 64 41 Z" fill="#ffffff"/>
+</svg>

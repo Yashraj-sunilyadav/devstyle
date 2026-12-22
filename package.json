@@ -7,6 +7,7 @@
     "scripts": {
         "build": "node scripts/build.mjs",
         "update-fonts": "node scripts/update-google-fonts.mjs",
+        "icons": "node scripts/build-icons.mjs",
         "lint": "npm run build && eslint src scripts tests dist",
         "format": "prettier --write \"src/**/*.{js,css,html,json}\" \"scripts/**/*.mjs\"",
         "format:check": "prettier --check \"src/**/*.{js,css,html,json}\" \"scripts/**/*.mjs\"",
