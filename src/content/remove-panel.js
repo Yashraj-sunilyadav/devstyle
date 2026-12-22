@@ -30,7 +30,7 @@ function removePanel() {
     // RESET LAYOUT BUTTON STATE
     // =========================================
 
-    const layoutButton = document.getElementById("devstyle-layout-inspector-button");
+    const layoutButton = uiById("devstyle-layout-inspector-button");
 
     if (layoutButton) {
         layoutButton.textContent = "Show";

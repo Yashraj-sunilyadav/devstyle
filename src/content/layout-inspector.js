@@ -450,7 +450,7 @@ function startUniversalLayoutInspector(element) {
         pointerEvents: "none",
     });
 
-    document.documentElement.appendChild(layoutInspectorOverlay);
+    mountUI(layoutInspectorOverlay);
 
     updateUniversalLayoutOverlay();
 

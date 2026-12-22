@@ -146,7 +146,7 @@ function setupPropertyInputs(element) {
     // MOVE ELEMENT
     // -----------------------------------------
 
-    const moveButton = document.getElementById("devstyle-move-button");
+    const moveButton = uiById("devstyle-move-button");
 
     if (moveButton) {
         moveButton.addEventListener("click", () => {
@@ -162,7 +162,7 @@ function setupPropertyInputs(element) {
     // UNIVERSAL LAYOUT INSPECTOR
     // -----------------------------------------
 
-    const layoutInspectorButton = document.getElementById("devstyle-layout-inspector-button");
+    const layoutInspectorButton = uiById("devstyle-layout-inspector-button");
 
     if (layoutInspectorButton) {
         layoutInspectorButton.addEventListener("click", () => {

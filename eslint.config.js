@@ -32,4 +32,11 @@ export default [
             globals: { ...globals.node },
         },
     },
+    {
+        // Callbacks passed to page.evaluate() run in the browser.
+        files: ["tests/**/*.mjs"],
+        languageOptions: {
+            globals: { ...globals.browser, chrome: "readonly" },
+        },
+    },
 ];

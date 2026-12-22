@@ -3,7 +3,7 @@
 // =====================================================
 
 function setupDragging() {
-    const handle = document.getElementById("devstyle-drag-handle");
+    const handle = uiById("devstyle-drag-handle");
 
     if (!handle) {
         return;
@@ -35,7 +35,7 @@ function startDragging(event) {
 
     panel.style.right = "auto";
 
-    document.body.style.userSelect = "none";
+    setPageSelectable(false);
 
     document.addEventListener("mousemove", dragPanel);
 
@@ -71,7 +71,7 @@ function dragPanel(event) {
 function stopDragging() {
     panelDragging = false;
 
-    document.body.style.userSelect = "";
+    setPageSelectable(true);
 
     document.removeEventListener("mousemove", dragPanel);
 
@@ -83,7 +83,7 @@ function stopDragging() {
 // =====================================================
 
 function setupMinimize() {
-    const button = document.getElementById("devstyle-minimize");
+    const button = uiById("devstyle-minimize");
 
     button.addEventListener("click", () => {
         const minimized = panel.classList.toggle("devstyle-compact");

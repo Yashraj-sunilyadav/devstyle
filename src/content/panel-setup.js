@@ -13,17 +13,17 @@ function setupPanel(element) {
 
     setupMinimize();
 
-    document.getElementById("devstyle-close").addEventListener("click", removePanel);
+    uiById("devstyle-close").addEventListener("click", removePanel);
 
-    document.getElementById("devstyle-copy").addEventListener("click", () => {
+    uiById("devstyle-copy").addEventListener("click", () => {
         copyChangedCSS(element);
     });
 
-    document.getElementById("devstyle-copy-all").addEventListener("click", copyAllChangedCSS);
+    uiById("devstyle-copy-all").addEventListener("click", copyAllChangedCSS);
 
     setupHistoryControls(element);
 
-    const resizeButton = document.getElementById("devstyle-resize-button");
+    const resizeButton = uiById("devstyle-resize-button");
 
     if (resizeButton) {
         resizeButton.addEventListener("click", () => {

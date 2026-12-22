@@ -204,6 +204,39 @@ test("layout tree hover and click work", async () => {
     assert.match(name, /span.*\.a/);
 });
 
+test("page CSS doesn't reach the panel and DevStyle CSS doesn't reach the page", async () => {
+    await freshPage();
+    await select("#title");
+
+    // The fixture page sets `button { background: red !important; padding: 30px !important }`.
+    const closeButton = await page
+        .locator("#devstyle-close")
+        .evaluate((el) => getComputedStyle(el).backgroundColor);
+    assert.notEqual(closeButton, "rgb(255, 0, 0)");
+
+    const copyPadding = await page
+        .locator("#devstyle-copy")
+        .evaluate((el) => getComputedStyle(el).paddingTop);
+    assert.notEqual(copyPadding, "30px");
+
+    // DevStyle's input[type=number] rule used to restyle every number input on the page.
+    const pageInputWidth = await page
+        .locator("#pageInput")
+        .evaluate((el) => getComputedStyle(el).width);
+    assert.equal(pageInputWidth, "300px");
+
+    // The UI lives in a shadow root, not in the page's DOM tree.
+    assert.equal(await page.evaluate(() => document.getElementById("devstyle-panel")), null);
+});
+
+test("typing in the panel doesn't trigger the page's own shortcuts", async () => {
+    await freshPage();
+    await select("#title");
+    const before = await page.evaluate(() => window.pageKeydowns);
+    await page.locator("#devstyle-search-input").pressSequentially("width");
+    assert.equal(await page.evaluate(() => window.pageKeydowns), before);
+});
+
 test("no page errors were logged", () => {
     assert.deepEqual(errors, []);
 });

@@ -158,7 +158,7 @@ function showEditor(element) {
     // ADD NEW PANEL
     // =====================================================
 
-    document.documentElement.appendChild(panel);
+    mountUI(panel);
 
     // =====================================================
     // RESTORE PANEL POSITION / SIZE

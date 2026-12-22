@@ -1,5 +1,5 @@
 function setupActiveCategoryTracking() {
-    const content = document.getElementById("devstyle-content");
+    const content = uiById("devstyle-content");
 
     if (!content) {
         return;

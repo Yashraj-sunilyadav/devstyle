@@ -24,5 +24,10 @@
   <p class="intro">Para two</p>
   <input type="number" id="pageInput" value="5">
   <button id="pageButton">Page button</button>
+  <script>
+    // Stands in for a site's own keyboard shortcuts.
+    window.pageKeydowns = 0;
+    document.addEventListener("keydown", () => window.pageKeydowns++);
+  </script>
 </body>
 </html>

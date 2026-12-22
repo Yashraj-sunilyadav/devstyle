@@ -294,7 +294,7 @@ function getChangedElements() {
 // =====================================================
 
 function setStatus(message, resetAfter = 1800) {
-    const status = document.getElementById("devstyle-status");
+    const status = uiById("devstyle-status");
 
     if (!status) {
         return;
@@ -399,13 +399,13 @@ function updateChangeUI() {
 
     const totalElements = getChangedElements().length;
 
-    const badge = document.getElementById("devstyle-changes-badge");
+    const badge = uiById("devstyle-changes-badge");
 
     if (badge) {
         badge.textContent = changedCount ? String(changedCount) : "";
     }
 
-    const count = document.getElementById("devstyle-change-count");
+    const count = uiById("devstyle-change-count");
 
     if (count) {
         count.textContent = totalElements
@@ -413,17 +413,17 @@ function updateChangeUI() {
             : "No changes yet";
     }
 
-    const undoButton = document.getElementById("devstyle-undo");
-    const redoButton = document.getElementById("devstyle-redo");
-    const resetButton = document.getElementById("devstyle-reset-element");
-    const copyAllButton = document.getElementById("devstyle-copy-all");
+    const undoButton = uiById("devstyle-undo");
+    const redoButton = uiById("devstyle-redo");
+    const resetButton = uiById("devstyle-reset-element");
+    const copyAllButton = uiById("devstyle-copy-all");
 
     if (undoButton) undoButton.disabled = undoStack.length === 0;
     if (redoButton) redoButton.disabled = redoStack.length === 0;
     if (resetButton) resetButton.disabled = changedCount === 0;
     if (copyAllButton) copyAllButton.disabled = totalElements === 0;
 
-    const list = document.getElementById("devstyle-changes-list");
+    const list = uiById("devstyle-changes-list");
 
     if (!list) {
         return;
@@ -450,17 +450,15 @@ function updateChangeUI() {
         });
     });
 
-    document.getElementById("devstyle-reset-all")?.addEventListener("click", resetAllChanges);
+    uiById("devstyle-reset-all")?.addEventListener("click", resetAllChanges);
 }
 
 function setupHistoryControls(element) {
-    document.getElementById("devstyle-undo")?.addEventListener("click", undoChange);
+    uiById("devstyle-undo")?.addEventListener("click", undoChange);
 
-    document.getElementById("devstyle-redo")?.addEventListener("click", redoChange);
+    uiById("devstyle-redo")?.addEventListener("click", redoChange);
 
-    document
-        .getElementById("devstyle-reset-element")
-        ?.addEventListener("click", () => resetElement(element));
+    uiById("devstyle-reset-element")?.addEventListener("click", () => resetElement(element));
 
     updateChangeUI();
 }
@@ -481,10 +479,10 @@ function refreshEditor() {
         (category) => category.dataset.category,
     );
 
-    const content = document.getElementById("devstyle-content");
+    const content = uiById("devstyle-content");
     const scrollTop = content ? content.scrollTop : 0;
 
-    const search = document.getElementById("devstyle-search-input");
+    const search = uiById("devstyle-search-input");
     const searchValue = search ? search.value : "";
 
     showEditor(selectedElement);
@@ -505,10 +503,10 @@ function refreshEditor() {
         if (arrow) arrow.textContent = "⌃";
     }
 
-    const newContent = document.getElementById("devstyle-content");
+    const newContent = uiById("devstyle-content");
     if (newContent) newContent.scrollTop = scrollTop;
 
-    const newSearch = document.getElementById("devstyle-search-input");
+    const newSearch = uiById("devstyle-search-input");
     if (newSearch && searchValue) {
         newSearch.value = searchValue;
         newSearch.dispatchEvent(new Event("input"));

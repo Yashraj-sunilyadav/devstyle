@@ -23,7 +23,7 @@ function startElementResize(element) {
 
     createResizeOverlay(element);
 
-    const button = document.getElementById("devstyle-resize-button");
+    const button = uiById("devstyle-resize-button");
 
     if (button) {
         button.textContent = "↗ Resizing...";
@@ -43,7 +43,7 @@ function createResizeOverlay(element) {
 
     resizeOverlay.id = "devstyle-resize-overlay";
 
-    document.documentElement.appendChild(resizeOverlay);
+    mountUI(resizeOverlay);
 
     updateResizeOverlay(element);
 
@@ -126,7 +126,7 @@ function startResizeDrag(event) {
 
     event.currentTarget.addEventListener("pointercancel", finishResizeDrag);
 
-    document.body.style.userSelect = "none";
+    setPageSelectable(false);
 }
 
 // =====================================================
@@ -221,7 +221,7 @@ function finishResizeDrag(event) {
 
     resizePointerId = null;
 
-    document.body.style.userSelect = "";
+    setPageSelectable(true);
 
     stopElementResize();
 }
@@ -237,11 +237,11 @@ function stopElementResize() {
 
     resizeDirection = null;
 
-    document.body.style.userSelect = "";
+    setPageSelectable(true);
 
     removeResizeOverlay();
 
-    const button = document.getElementById("devstyle-resize-button");
+    const button = uiById("devstyle-resize-button");
 
     if (button) {
         button.textContent = "↗ Resize Element";

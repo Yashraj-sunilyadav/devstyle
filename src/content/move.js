@@ -60,7 +60,7 @@ function startElementMove(element) {
 
     createMoveOverlay(element);
 
-    const button = document.getElementById("devstyle-move-button");
+    const button = uiById("devstyle-move-button");
 
     if (button) {
         button.textContent = "Drag the highlighted element";
@@ -68,7 +68,7 @@ function startElementMove(element) {
         button.classList.add("is-moving");
     }
 
-    const status = document.getElementById("devstyle-move-status");
+    const status = uiById("devstyle-move-status");
 
     if (status) {
         status.textContent = "Press and drag the highlighted area.";
@@ -92,7 +92,7 @@ function createMoveOverlay(element) {
 
     moveOverlay.style.cursor = "move";
 
-    document.documentElement.appendChild(moveOverlay);
+    mountUI(moveOverlay);
 
     updateMoveOverlay(element);
 
@@ -180,7 +180,7 @@ function startPointerDrag(event) {
 
     moveOverlay.addEventListener("pointercancel", finishPointerDrag);
 
-    document.body.style.userSelect = "none";
+    setPageSelectable(false);
 
     updateMoveStatus(moveStartLeft, moveStartTop);
 }
@@ -223,7 +223,7 @@ function handlePointerMove(event) {
 // =====================================================
 
 function updateMoveStatus(left, top) {
-    const status = document.getElementById("devstyle-move-status");
+    const status = uiById("devstyle-move-status");
 
     if (!status) {
         return;
@@ -280,11 +280,11 @@ function stopElementMove() {
 
     movePointerId = null;
 
-    document.body.style.userSelect = "";
+    setPageSelectable(true);
 
     removeMoveOverlay();
 
-    const button = document.getElementById("devstyle-move-button");
+    const button = uiById("devstyle-move-button");
 
     if (button) {
         button.textContent = "↔ Move Element";

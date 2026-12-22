@@ -149,7 +149,7 @@ document.addEventListener(
             // 4. USE EXISTING MOVE BUTTON
             // -------------------------------------
 
-            const moveButton = document.getElementById("devstyle-move-button");
+            const moveButton = uiById("devstyle-move-button");
 
             if (moveButton) {
                 moveButton.click();
@@ -174,7 +174,7 @@ document.addEventListener(
 
                 clearLayoutHighlight();
 
-                const layoutButton = document.getElementById("devstyle-layout-inspector-button");
+                const layoutButton = uiById("devstyle-layout-inspector-button");
 
                 if (layoutButton) {
                     layoutButton.textContent = "Show";

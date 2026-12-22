@@ -17,7 +17,6 @@ fs.mkdirSync(dist, { recursive: true });
 for (const file of ["manifest.json", "background.js", "popup.html", "popup.css", "popup.js"]) {
     fs.copyFileSync(path.join(src, file), path.join(dist, file));
 }
-fs.copyFileSync(path.join(src, "content", "content.css"), path.join(dist, "content.css"));
 fs.cpSync(path.join(src, "icons"), path.join(dist, "icons"), { recursive: true });
 
 // Content script

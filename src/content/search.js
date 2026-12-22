@@ -3,7 +3,7 @@
 // =====================================================
 
 function setupSearch() {
-    const input = document.getElementById("devstyle-search-input");
+    const input = uiById("devstyle-search-input");
 
     input.addEventListener("input", () => {
         const query = input.value.trim().toLowerCase();

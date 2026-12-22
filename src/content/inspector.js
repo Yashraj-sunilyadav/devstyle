@@ -42,7 +42,7 @@ function createHighlight() {
 
     highlight.id = "devstyle-highlight";
 
-    document.documentElement.appendChild(highlight);
+    mountUI(highlight);
 }
 
 // =====================================================
@@ -60,7 +60,7 @@ function handleMouseMove(event) {
         return;
     }
 
-    if (element === highlight || panel?.contains(element)) {
+    if (isDevStyleUI(element)) {
         return;
     }
 
@@ -90,7 +90,7 @@ function handleElementClick(event) {
         return;
     }
 
-    if (element === highlight || panel?.contains(element)) {
+    if (isDevStyleUI(element)) {
         return;
     }
 
