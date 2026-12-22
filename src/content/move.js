@@ -15,6 +15,10 @@ let moveStartMouseY = 0;
 let moveStartLeft = 0;
 
 let moveStartTop = 0;
+
+let moveNeedsRelative = false;
+
+let moveDragId = 0;
 // =====================================================
 // RESIZE STATE
 // =====================================================
@@ -33,8 +37,7 @@ let resizeStartMouseY = 0;
 let resizeStartWidth = 0;
 let resizeStartHeight = 0;
 
-let resizeStartLeft = 0;
-let resizeStartTop = 0;
+let resizeDragId = 0;
 // =====================================================
 // START MOVE MODE
 // =====================================================
@@ -51,21 +54,9 @@ function startElementMove(element) {
 
     movingElement = true;
 
-    const styles = getComputedStyle(element);
-
-    // Static elements cannot respond to
-    // top / left, so use relative positioning.
-    if (styles.position === "static") {
-        element.style.position = "relative";
-
-        moveStartLeft = 0;
-
-        moveStartTop = 0;
-    } else {
-        moveStartLeft = parseFloat(styles.left) || 0;
-
-        moveStartTop = parseFloat(styles.top) || 0;
-    }
+    // Position is only changed once the user actually drags
+    // (see handlePointerMove), so entering and leaving move
+    // mode leaves the element untouched.
 
     createMoveOverlay(element);
 
@@ -149,9 +140,15 @@ function startPointerDrag(event) {
 
     const styles = getComputedStyle(selectedElement);
 
-    moveStartLeft = parseFloat(styles.left) || 0;
+    // Static elements cannot respond to top / left,
+    // so the drag switches them to relative positioning.
+    moveNeedsRelative = styles.position === "static";
 
-    moveStartTop = parseFloat(styles.top) || 0;
+    moveStartLeft = moveNeedsRelative ? 0 : parseFloat(styles.left) || 0;
+
+    moveStartTop = moveNeedsRelative ? 0 : parseFloat(styles.top) || 0;
+
+    moveDragId++;
 
     // ==========================================
     // GET MOUSE POSITION FOR THIS DRAG
@@ -206,9 +203,15 @@ function handlePointerMove(event) {
 
     const newTop = moveStartTop + deltaY;
 
-    selectedElement.style.left = `${Math.round(newLeft)}px`;
-
-    selectedElement.style.top = `${Math.round(newTop)}px`;
+    applyStyle(
+        selectedElement,
+        {
+            position: moveNeedsRelative ? "relative" : null,
+            left: `${Math.round(newLeft)}px`,
+            top: `${Math.round(newTop)}px`,
+        },
+        `move:${moveDragId}`,
+    );
 
     updateMoveOverlay(selectedElement);
 
@@ -257,20 +260,6 @@ function finishPointerDrag(event) {
         moveOverlay.removeEventListener("pointerup", finishPointerDrag);
 
         moveOverlay.removeEventListener("pointercancel", finishPointerDrag);
-    }
-
-    // -----------------------------------------
-    // GET FINAL POSITION
-    // -----------------------------------------
-
-    if (selectedElement) {
-        const styles = getComputedStyle(selectedElement);
-
-        const finalLeft = parseFloat(styles.left) || 0;
-
-        const finalTop = parseFloat(styles.top) || 0;
-
-        console.log("Final position:", finalLeft, finalTop);
     }
 
     // -----------------------------------------

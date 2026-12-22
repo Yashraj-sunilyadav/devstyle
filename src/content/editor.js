@@ -127,13 +127,21 @@ function showEditor(element) {
 
         <footer class="devstyle-footer">
 
-            <button
-                id="devstyle-copy"
-                class="devstyle-copy"
-            >
-                Copy CSS
-            </button>
+            <div class="devstyle-history-bar">
+                <button id="devstyle-undo" class="devstyle-icon-button" title="Undo (Ctrl+Z)" type="button">↶</button>
+                <button id="devstyle-redo" class="devstyle-icon-button" title="Redo (Ctrl+Shift+Z)" type="button">↷</button>
+                <span id="devstyle-change-count" class="devstyle-change-count">No changes yet</span>
+                <button id="devstyle-reset-element" class="devstyle-text-button" title="Undo every change on this element" type="button">Reset element</button>
+            </div>
 
+            <div class="devstyle-copy-row">
+                <button id="devstyle-copy" class="devstyle-copy" type="button" title="Copy this element's changes as a CSS rule">
+                    Copy CSS
+                </button>
+                <button id="devstyle-copy-all" class="devstyle-copy-secondary" type="button" title="Copy every edited element as one stylesheet">
+                    Copy all
+                </button>
+            </div>
 
             <div
                 id="devstyle-status"

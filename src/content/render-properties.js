@@ -8,7 +8,9 @@
 // =====================================================
 
 function renderCategories(element) {
-    let html = categories
+    let html = renderChangesCategory();
+
+    html += categories
         .map((category) => {
             return `
 

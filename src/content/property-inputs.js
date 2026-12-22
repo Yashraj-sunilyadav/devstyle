@@ -13,19 +13,25 @@ function setupPropertyInputs(element) {
 
             const value = input.value;
 
-            if (["top", "right", "bottom", "left"].includes(property)) {
-                const position = getComputedStyle(element).position;
+            const styles = {};
 
-                if (position === "static") {
-                    element.style.position = "relative";
-                }
+            // top/right/bottom/left do nothing on static elements.
+            if (
+                ["top", "right", "bottom", "left"].includes(property) &&
+                getComputedStyle(element).position === "static"
+            ) {
+                styles.position = "relative";
             }
 
-            if (property === "zIndex" || property === "opacity") {
-                element.style[property] = value;
+            if (value === "") {
+                styles[property] = "";
+            } else if (property === "zIndex" || property === "opacity") {
+                styles[property] = value;
             } else {
-                element.style[property] = `${value}px`;
+                styles[property] = `${value}px`;
             }
+
+            applyStyle(element, styles, `input:${property}`);
         });
     });
 
@@ -58,7 +64,7 @@ function setupPropertyInputs(element) {
 
             tracks[index] = `${input.value || 0}px`;
 
-            element.style[property] = tracks.join(" ");
+            applyStyle(element, { [property]: tracks.join(" ") }, `input:${property}`);
         });
     });
 
@@ -70,7 +76,7 @@ function setupPropertyInputs(element) {
         input.addEventListener("input", () => {
             const property = input.dataset.property;
 
-            element.style[property] = input.value;
+            applyStyle(element, { [property]: input.value }, `input:${property}`);
         });
     });
 
@@ -82,7 +88,7 @@ function setupPropertyInputs(element) {
         select.addEventListener("change", () => {
             const property = select.dataset.property;
 
-            element.style[property] = select.value;
+            applyStyle(element, { [property]: select.value });
         });
     });
 
@@ -102,7 +108,7 @@ function setupPropertyInputs(element) {
         colorInput.addEventListener("input", () => {
             const value = colorInput.value;
 
-            element.style[property] = value;
+            applyStyle(element, { [property]: value }, `input:${property}`);
 
             textInput.value = value;
         });
@@ -111,7 +117,7 @@ function setupPropertyInputs(element) {
             const value = textInput.value;
 
             if (/^#[0-9A-F]{6}$/i.test(value)) {
-                element.style[property] = value;
+                applyStyle(element, { [property]: value }, `input:${property}`);
 
                 colorInput.value = value;
             }
@@ -128,7 +134,11 @@ function setupPropertyInputs(element) {
 
             const value = input.value;
 
-            element.style[property] = `${value}px`;
+            applyStyle(
+                element,
+                { [property]: value === "" ? "" : `${value}px` },
+                `input:${property}`,
+            );
         });
     });
 

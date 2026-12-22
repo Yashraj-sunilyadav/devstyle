@@ -10,7 +10,11 @@ await page.waitForTimeout(500);
 await startInspector(worker, page);
 await page.click("#title");
 await page.waitForSelector("#devstyle-panel");
-console.log("panel open; name:", (await page.locator("#devstyle-selected-element").innerText()).trim());
+console.log(
+    "panel open; name:",
+    (await page.locator("#devstyle-selected-element").innerText()).trim(),
+);
 await page.screenshot({ path: "/tmp/smoke.png" });
 console.log("errors:", errors);
-await context.close(); server.close();
+await context.close();
+server.close();

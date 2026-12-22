@@ -1,5 +1,6 @@
 [
     "state.js",
+    "changes.js",
     "shortcuts.js",
     "categories.js",
     "inspector.js",

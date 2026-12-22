@@ -1,22 +1,23 @@
-
 // =====================================================
 // DEVSTYLE KEYBOARD SHORTCUTS
 //
 // M = Move selected element
 // H = Select another element
 // ESC = Cancel current mode
+// Ctrl/Cmd+Z = Undo, Ctrl/Cmd+Shift+Z or Ctrl+Y = Redo
 // =====================================================
 
 document.addEventListener(
     "keydown",
     (event) => {
-        const tag = event.target?.tagName?.toLowerCase();
+        // composedPath()[0] is the real target even when the
+        // focused field is inside DevStyle's shadow root.
+        const target = event.composedPath()[0] || event.target;
+
+        const tag = target?.tagName?.toLowerCase();
 
         const isTyping =
-            tag === "input" ||
-            tag === "textarea" ||
-            tag === "select" ||
-            event.target?.isContentEditable;
+            tag === "input" || tag === "textarea" || tag === "select" || target?.isContentEditable;
 
         // -----------------------------------------
         // DO NOT TRIGGER SHORTCUTS WHILE TYPING
@@ -26,11 +27,38 @@ document.addEventListener(
             return;
         }
 
+        const key = event.key.toLowerCase();
+
+        const modifier = event.ctrlKey || event.metaKey;
+
+        // -----------------------------------------
+        // UNDO / REDO (only while DevStyle is open)
+        // -----------------------------------------
+
+        if (panel && modifier && !event.altKey && (key === "z" || key === "y")) {
+            event.preventDefault();
+            event.stopPropagation();
+
+            if (key === "y" || event.shiftKey) {
+                redoChange();
+            } else {
+                undoChange();
+            }
+
+            return;
+        }
+
+        // Single-letter shortcuts never fire with modifiers,
+        // so the page's own Ctrl+H / Ctrl+M keep working.
+        if (modifier || event.altKey) {
+            return;
+        }
+
         // =========================================
         // H = SELECT ANOTHER ELEMENT
         // =========================================
 
-        if (event.key.toLowerCase() === "h" && panel) {
+        if (key === "h" && panel) {
             event.preventDefault();
 
             // -------------------------------------
@@ -84,7 +112,7 @@ document.addEventListener(
         // M = MOVE CURRENTLY SELECTED ELEMENT
         // =========================================
 
-        if (event.key.toLowerCase() === "m" && panel && selectedElement) {
+        if (key === "m" && panel && selectedElement) {
             event.preventDefault();
 
             // -------------------------------------

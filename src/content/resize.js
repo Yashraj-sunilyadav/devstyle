@@ -95,7 +95,12 @@ function startResizeDrag(event) {
 
     event.stopPropagation();
 
-    const rect = selectedElement.getBoundingClientRect();
+    // Computed width/height already respect box-sizing, so
+    // using them avoids a jump on content-box elements
+    // (the border-box rect would add padding and border).
+    const styles = getComputedStyle(selectedElement);
+
+    resizeDragId++;
 
     resizeDirection = event.currentTarget.dataset.direction;
 
@@ -103,9 +108,9 @@ function startResizeDrag(event) {
 
     resizeStartMouseY = event.clientY;
 
-    resizeStartWidth = rect.width;
+    resizeStartWidth = parseFloat(styles.width) || selectedElement.offsetWidth;
 
-    resizeStartHeight = rect.height;
+    resizeStartHeight = parseFloat(styles.height) || selectedElement.offsetHeight;
 
     resizePointerId = event.pointerId;
 
@@ -175,9 +180,14 @@ function handleResizeDrag(event) {
 
     // Apply
 
-    selectedElement.style.width = `${Math.round(newWidth)}px`;
-
-    selectedElement.style.height = `${Math.round(newHeight)}px`;
+    applyStyle(
+        selectedElement,
+        {
+            width: `${Math.round(newWidth)}px`,
+            height: `${Math.round(newHeight)}px`,
+        },
+        `resize:${resizeDragId}`,
+    );
 
     updateResizeOverlay(selectedElement);
 }

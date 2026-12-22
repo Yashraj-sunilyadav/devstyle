@@ -1,9 +1,5 @@
 // =====================================================
-// UPDATE BOOTSTRAP
-// =====================================================
-
-// =====================================================
-// REMOVE BOOTSTRAP CLASSES
+// PANEL SETUP
 // =====================================================
 
 function setupPanel(element) {
@@ -22,6 +18,10 @@ function setupPanel(element) {
     document.getElementById("devstyle-copy").addEventListener("click", () => {
         copyChangedCSS(element);
     });
+
+    document.getElementById("devstyle-copy-all").addEventListener("click", copyAllChangedCSS);
+
+    setupHistoryControls(element);
 
     const resizeButton = document.getElementById("devstyle-resize-button");
 
