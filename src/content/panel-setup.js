@@ -34,6 +34,8 @@ function setupPanel(element) {
 
     setupFontPicker(element);
 
+    setupShadowEditor(element);
+
     const resizeButton = uiById("devstyle-resize-button");
 
     if (resizeButton) {

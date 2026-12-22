@@ -793,6 +793,50 @@ test(":focus edits, state resets on a new element, and states are saved", async 
     assert.equal(await computed("#pageInput", "borderTopColor"), "rgb(34, 197, 94)");
 });
 
+test("shadow builder: presets, layers, sliders, inset, undo and Tailwind export", async () => {
+    await freshPage();
+    await select(".card");
+    await openCategory("effects");
+
+    await page.locator('[data-shadow-preset="card"]').click();
+    assert.equal(
+        await computed(".card", "boxShadow"),
+        "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+    );
+    assert.equal(await page.locator("[data-shadow-layer]").count(), 2);
+
+    // Matches Tailwind's shadow-md.
+    await page.locator('[data-export-format="tailwind"]').click();
+    await page.locator("#devstyle-copy").click();
+    assert.equal(await clipboard(), "shadow-md");
+    await page.locator('[data-export-format="css"]').click();
+
+    // Edit layer 1 with the number box; the slider follows.
+    const layer = page.locator('[data-shadow-layer="0"]');
+    await layer.locator('input[type="number"][data-shadow-key="blur"]').fill("30");
+    assert.equal(
+        await layer.locator('input[type="range"][data-shadow-key="blur"]').inputValue(),
+        "30",
+    );
+    assert.match(await computed(".card", "boxShadow"), /^rgba\(0, 0, 0, 0\.1\) 0px 4px 30px -1px/);
+
+    await layer.locator("[data-shadow-inset]").check();
+    assert.match(await computed(".card", "boxShadow"), /30px -1px inset/);
+
+    // Remove a layer, add one back (max 3).
+    await page.locator('[data-shadow-layer="1"] [data-shadow-remove]').click();
+    assert.equal(await page.locator("[data-shadow-layer]").count(), 1);
+    await page.locator("#devstyle-shadow-add").click();
+    await page.locator("#devstyle-shadow-add").click();
+    assert.ok(await page.locator("#devstyle-shadow-add").isDisabled());
+
+    // Undo goes back step by step, and the editor shows the restored layers.
+    await page.locator('[data-shadow-preset="none"]').click();
+    assert.equal(await computed(".card", "boxShadow"), "none");
+    await page.locator("#devstyle-undo").click();
+    assert.equal(await page.locator("[data-shadow-layer]").count(), 3);
+});
+
 test("no errors were thrown by the page or DevStyle", async () => {
     await page.waitForTimeout(300);
     assert.deepEqual(errors, []);

@@ -216,6 +216,19 @@ const categories = [
         ],
     },
     {
+        id: "effects",
+        name: "Effects",
+        icon: "✨",
+
+        properties: [
+            {
+                label: "Box Shadow",
+                property: "boxShadow",
+                type: "shadow",
+            },
+        ],
+    },
+    {
         id: "box-model",
         name: "Box Model",
         icon: "▣",

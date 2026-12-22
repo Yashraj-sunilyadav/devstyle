@@ -410,6 +410,9 @@ function twClassFor(prop, value) {
             return `rounded-${twArbitrary(v)}`;
         }
 
+        case "box-shadow":
+            return tailwindShadowClass(v);
+
         case "grid-template-columns":
         case "grid-template-rows": {
             const prefix = prop === "grid-template-columns" ? "grid-cols" : "grid-rows";

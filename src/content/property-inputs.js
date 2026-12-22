@@ -7,33 +7,35 @@ function setupPropertyInputs(element) {
     // Exclude Grid track inputs
     // -----------------------------------------
 
-    panel.querySelectorAll('input[type="number"]:not([data-grid-track])').forEach((input) => {
-        input.addEventListener("input", () => {
-            const property = input.dataset.property;
+    panel
+        .querySelectorAll('input[type="number"][data-property]:not([data-grid-track])')
+        .forEach((input) => {
+            input.addEventListener("input", () => {
+                const property = input.dataset.property;
 
-            const value = input.value;
+                const value = input.value;
 
-            const styles = {};
+                const styles = {};
 
-            // top/right/bottom/left do nothing on static elements.
-            if (
-                ["top", "right", "bottom", "left"].includes(property) &&
-                getComputedStyle(element).position === "static"
-            ) {
-                styles.position = "relative";
-            }
+                // top/right/bottom/left do nothing on static elements.
+                if (
+                    ["top", "right", "bottom", "left"].includes(property) &&
+                    getComputedStyle(element).position === "static"
+                ) {
+                    styles.position = "relative";
+                }
 
-            if (value === "") {
-                styles[property] = "";
-            } else if (property === "zIndex" || property === "opacity") {
-                styles[property] = value;
-            } else {
-                styles[property] = `${value}px`;
-            }
+                if (value === "") {
+                    styles[property] = "";
+                } else if (property === "zIndex" || property === "opacity") {
+                    styles[property] = value;
+                } else {
+                    styles[property] = `${value}px`;
+                }
 
-            applyStyle(element, styles, `input:${property}`);
+                applyStyle(element, styles, `input:${property}`);
+            });
         });
-    });
 
     // -----------------------------------------
     // GRID TRACK INPUTS
@@ -96,7 +98,7 @@ function setupPropertyInputs(element) {
     // COLORS
     // -----------------------------------------
 
-    panel.querySelectorAll('input[type="color"]').forEach((colorInput) => {
+    panel.querySelectorAll('input[type="color"][data-color-property]').forEach((colorInput) => {
         const property = colorInput.dataset.colorProperty;
 
         const textInput = panel.querySelector(`[data-color-text="${property}"]`);

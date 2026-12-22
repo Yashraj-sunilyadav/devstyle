@@ -136,7 +136,6 @@ function getChangedStateProperties(element) {
     return result;
 }
 
-
 // =====================================================
 // EDITING STATE + PREVIEW
 // =====================================================

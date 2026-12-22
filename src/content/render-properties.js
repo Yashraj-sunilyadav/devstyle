@@ -163,6 +163,10 @@ function renderProperty(element, property) {
     // FONT
     // =========================================
 
+    if (property.type === "shadow") {
+        return renderShadowField(element, property);
+    }
+
     if (property.type === "font") {
         return renderFontField(element, property, value);
     }

@@ -10,7 +10,7 @@ const read = (f) => fs.readFileSync(new URL(`../src/content/${f}`, import.meta.u
 
 const context = vm.createContext({ CSS: { supports: () => false } });
 vm.runInContext(
-    `${read("color.js")}\n${read("tailwind.js")}\nthis.tw = { twClassFor, toTailwindClasses };`,
+    `${read("color.js")}\n${read("shadow.js")}\n${read("tailwind.js")}\nthis.tw = { twClassFor, toTailwindClasses };`,
     context,
 );
 const { twClassFor, toTailwindClasses } = context.tw;
@@ -61,6 +61,19 @@ const cases = [
     ["align-items", "center", "items-center"],
     ["grid-template-columns", "repeat(3, minmax(0, 1fr))", "grid-cols-3"],
     ["grid-template-columns", "100px 1fr", "grid-cols-[100px_1fr]"],
+    // shadows: Tailwind presets by value, otherwise arbitrary
+    [
+        "box-shadow",
+        "rgba(0, 0, 0, 0.1) 0px 4px 6px -1px, rgba(0, 0, 0, 0.1) 0px 2px 4px -2px",
+        "shadow-md",
+    ],
+    ["box-shadow", "rgba(0, 0, 0, 0.05) 0px 2px 4px 0px inset", "shadow-inner"],
+    ["box-shadow", "none", "shadow-none"],
+    [
+        "box-shadow",
+        "0px 4px 12px 0px rgba(0, 0, 0, 0.15)",
+        "shadow-[0px_4px_12px_0px_rgba(0,0,0,0.15)]",
+    ],
     // anything else becomes an arbitrary property
     ["cursor", "pointer", "[cursor:pointer]"],
 ];

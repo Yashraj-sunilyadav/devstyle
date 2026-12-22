@@ -3012,3 +3012,168 @@
     background: #172554;
     color: #93c5fd;
 }
+
+/* =====================================================
+   SHADOW BUILDER
+===================================================== */
+
+.devstyle-shadow-presets {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+}
+
+.devstyle-shadow-preset {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 4px 7px;
+    border: 1px solid #3f3f46;
+    border-radius: 8px;
+    /* Light tile, like a page, so the sample shadows are visible. */
+    background: linear-gradient(#f4f4f5 0 62%, #27272a 62% 100%);
+    color: #d4d4d8;
+    cursor: pointer;
+    font: inherit;
+    font-size: 10px;
+}
+
+.devstyle-shadow-preset:hover {
+    border-color: #71717a;
+}
+
+/* Light tile so dark shadows are visible on the dark panel. */
+.devstyle-shadow-sample {
+    width: 34px;
+    height: 18px;
+    margin-bottom: 4px;
+    border-radius: 5px;
+    background: #ffffff;
+}
+
+.devstyle-shadow-layers {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.devstyle-shadow-empty {
+    padding: 8px;
+    color: #71717a;
+    font-size: 11px;
+}
+
+.devstyle-shadow-layer {
+    padding: 8px 10px 10px;
+    border: 1px solid #27272a;
+    border-radius: 8px;
+    background: #1f1f23;
+}
+
+.devstyle-shadow-layer-head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+    color: #a1a1aa;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.devstyle-shadow-layer-head > span {
+    flex: 1;
+}
+
+#devstyle-panel .devstyle-shadow-inset {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    margin: 0;
+    color: #d4d4d8;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+    cursor: pointer;
+}
+
+.devstyle-shadow-layer-head button {
+    width: 22px;
+    height: 22px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #a1a1aa;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.devstyle-shadow-layer-head button:hover {
+    background: #3f3f46;
+    color: #ffffff;
+}
+
+#devstyle-panel .devstyle-shadow-slider {
+    display: grid;
+    grid-template-columns: 42px 1fr 52px;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    color: #a1a1aa;
+    font-size: 10px;
+}
+
+#devstyle-panel .devstyle-shadow-slider input[type="number"] {
+    width: 52px;
+    height: 26px;
+    padding: 0 6px;
+    font-size: 11px;
+}
+
+.devstyle-shadow-slider input[type="range"],
+.devstyle-shadow-color-row input[type="range"] {
+    width: 100%;
+    accent-color: #3b82f6;
+}
+
+.devstyle-shadow-color-row {
+    display: grid;
+    grid-template-columns: 36px 1fr 36px;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+    color: #a1a1aa;
+    font-size: 10px;
+    text-align: right;
+}
+
+#devstyle-panel .devstyle-shadow-color-row input[type="color"] {
+    width: 36px;
+    height: 26px;
+}
+
+.devstyle-shadow-add {
+    width: 100%;
+    height: 30px;
+    margin-top: 8px;
+    border: 1px dashed #3f3f46;
+    border-radius: 8px;
+    background: transparent;
+    color: #a1a1aa;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+}
+
+.devstyle-shadow-add:hover:not(:disabled) {
+    border-color: #71717a;
+    color: #ffffff;
+}
+
+.devstyle-shadow-add:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
