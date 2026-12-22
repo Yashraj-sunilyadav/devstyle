@@ -25,6 +25,7 @@
 - `H` and `M` fired together with `Ctrl`/`Cmd`/`Alt`.
 - Dragging wiped an inline `user-select` the page had set on `<body>`.
 - Copy CSS failed on plain `http://` pages.
+- The panel kept a ResizeObserver running after it closed, which threw an error when the window was resized.
 
 ## 2.0.0
 - Grid and layout inspector, Flexbox controls, visual resize, box model, keyboard shortcuts.
