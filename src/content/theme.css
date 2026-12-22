@@ -9,9 +9,9 @@
 /* ---------- Tokens: dark (default) ---------- */
 
 :host {
-    --ds-font:
-        "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
-        Arial, sans-serif;
+    /* Segoe UI on Windows, SF on Mac. "Inter" is left out on purpose:
+       some Windows installs render it as italic. */
+    --ds-font: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
     --ds-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
 
     --ds-bg: #1e1e21;
@@ -120,7 +120,7 @@
     color: var(--ds-text);
     font-family: var(--ds-font);
     font-size: 12px;
-    font-feature-settings: "cv11", "ss01";
+    font-style: normal;
     -webkit-font-smoothing: antialiased;
     letter-spacing: -0.003em;
     animation: ds-panel-in 0.22s var(--ds-ease);

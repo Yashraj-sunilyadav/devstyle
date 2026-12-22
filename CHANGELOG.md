@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.1
+
+- Popup: back to the original design (brand row, Handy Shortcuts cards, animated "Developed by Yazz" signature), with a theme button (icon only, top right) that cycles Auto → Light → Dark like the panel's. Shortcut cards use the line icons, keys show ⌘/⌥ on Mac, and the whole popup, signature included, has a light version.
+- Fixed text showing in italics on some Windows PCs: "Inter" is no longer in the font list (popup and panel use Segoe UI / the system font).
+
 ## 2.4.0
 
 ### Design
