@@ -1,0 +1,22 @@
+{
+    "name": "devstyle",
+    "version": "2.1.0",
+    "private": true,
+    "description": "Visually edit CSS properties of webpage elements in real time.",
+    "type": "module",
+    "scripts": {
+        "build": "node scripts/build.mjs",
+        "lint": "npm run build && eslint src scripts dist",
+        "format": "prettier --write \"src/**/*.{js,css,html,json}\" \"scripts/**/*.mjs\"",
+        "format:check": "prettier --check \"src/**/*.{js,css,html,json}\" \"scripts/**/*.mjs\"",
+        "test": "npm run build && node --test tests/"
+    },
+    "license": "MIT",
+    "devDependencies": {
+        "@eslint/js": "^9.39.5",
+        "eslint": "^9.39.5",
+        "globals": "^15.15.0",
+        "playwright": "^1.66.1",
+        "prettier": "^3.10.3"
+    }
+}

@@ -2,9 +2,7 @@
     box-sizing: border-box;
 }
 
-
 body {
-
     margin: 0;
 
     width: 330px;
@@ -13,26 +11,18 @@ body {
 
     color: #ffffff;
 
-    font-family:
-        Arial,
-        sans-serif;
-
+    font-family: Arial, sans-serif;
 }
-
 
 .popup {
-
     padding: 18px;
-
 }
-
 
 /* =====================================================
    BRAND
 ===================================================== */
 
 .brand {
-
     display: flex;
 
     align-items: center;
@@ -40,12 +30,9 @@ body {
     gap: 10px;
 
     margin-bottom: 18px;
-
 }
 
-
 .brand-icon {
-
     display: flex;
 
     align-items: center;
@@ -63,36 +50,27 @@ body {
     color: #ffffff;
 
     font-size: 18px;
-
 }
 
-
 .brand h2 {
-
     margin: 0;
 
     font-size: 18px;
-
 }
 
-
 .brand p {
-
     margin: 3px 0 0;
 
     color: #71717a;
 
     font-size: 11px;
-
 }
-
 
 /* =====================================================
    INSPECT BUTTON
 ===================================================== */
 
 #inspectBtn {
-
     display: flex;
 
     align-items: center;
@@ -103,8 +81,7 @@ body {
 
     min-height: 42px;
 
-    padding:
-        0 11px;
+    padding: 0 11px;
 
     border: none;
 
@@ -119,25 +96,18 @@ body {
     font-size: 12px;
 
     font-weight: 600;
-
 }
-
 
 #inspectBtn:hover {
-
     background: #e4e4e7;
-
 }
-
 
 /* =====================================================
    GENERIC SHORTCUT BADGE
 ===================================================== */
 
 .shortcut {
-
-    padding:
-        4px 7px;
+    padding: 4px 7px;
 
     border-radius: 5px;
 
@@ -148,32 +118,25 @@ body {
     font-size: 9px;
 
     font-weight: 600;
-
 }
-
 
 /* =====================================================
    DIVIDER
 ===================================================== */
 
 .popup-divider {
-
     height: 1px;
 
-    margin:
-        16px 0;
+    margin: 16px 0;
 
     background: #27272a;
-
 }
-
 
 /* =====================================================
    SECTION TITLE
 ===================================================== */
 
 .section-title {
-
     margin-bottom: 9px;
 
     color: #a1a1aa;
@@ -185,31 +148,25 @@ body {
     letter-spacing: 0.04em;
 
     text-transform: uppercase;
-
 }
-
 
 /* =====================================================
    SHORTCUT LIST
 ===================================================== */
 
 .shortcut-list {
-
     display: flex;
 
     flex-direction: column;
 
     gap: 6px;
-
 }
-
 
 /* =====================================================
    SHORTCUT ROW
 ===================================================== */
 
 .shortcut-row {
-
     display: flex;
 
     align-items: center;
@@ -218,25 +175,20 @@ body {
 
     min-height: 52px;
 
-    padding:
-        8px 9px;
+    padding: 8px 9px;
 
-    border:
-        1px solid #27272a;
+    border: 1px solid #27272a;
 
     border-radius: 8px;
 
     background: #202023;
-
 }
-
 
 /* =====================================================
    SHORTCUT INFO
 ===================================================== */
 
 .shortcut-info {
-
     display: flex;
 
     align-items: center;
@@ -244,12 +196,9 @@ body {
     gap: 9px;
 
     min-width: 0;
-
 }
 
-
 .shortcut-icon {
-
     display: flex;
 
     align-items: center;
@@ -269,23 +218,17 @@ body {
     color: #d4d4d8;
 
     font-size: 13px;
-
 }
 
-
 .shortcut-info strong {
-
     display: block;
 
     color: #e4e4e7;
 
     font-size: 11px;
-
 }
 
-
 .shortcut-info span {
-
     display: block;
 
     margin-top: 2px;
@@ -299,16 +242,13 @@ body {
     white-space: nowrap;
 
     text-overflow: ellipsis;
-
 }
-
 
 /* =====================================================
    KEY
 ===================================================== */
 
 kbd {
-
     display: inline-flex;
 
     align-items: center;
@@ -319,11 +259,9 @@ kbd {
 
     height: 25px;
 
-    padding:
-        0 6px;
+    padding: 0 6px;
 
-    border:
-        1px solid #3f3f46;
+    border: 1px solid #3f3f46;
 
     border-radius: 5px;
 
@@ -331,39 +269,28 @@ kbd {
 
     color: #d4d4d8;
 
-    font-family:
-        Arial,
-        sans-serif;
+    font-family: Arial, sans-serif;
 
     font-size: 9px;
 
     font-weight: 700;
 
-    box-shadow:
-        0 1px 0 #111113;
-
+    box-shadow: 0 1px 0 #111113;
 }
 
-
 .key-group {
-
     display: flex;
 
     align-items: center;
 
     gap: 4px;
-
 }
 
-
 .key-group span {
-
     color: #71717a;
 
     font-size: 9px;
-
 }
-
 
 /* =====================================================
    FOOTER
@@ -373,7 +300,6 @@ kbd {
    ===================================================== */
 
 .developer-footer {
-
     position: relative;
 
     margin-top: 10px;
@@ -385,11 +311,9 @@ kbd {
     overflow: hidden;
 }
 
-
 /* subtle futuristic glow line */
 
 .developer-footer::before {
-
     content: "";
 
     position: absolute;
@@ -402,23 +326,16 @@ kbd {
 
     transform: translateX(-50%);
 
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #8b8dff,
-        transparent
-    );
+    background: linear-gradient(90deg, transparent, #8b8dff, transparent);
 
     opacity: 0.7;
 
     animation: yazz-line-pulse 2.8s ease-in-out infinite;
 }
 
-
 /* moving light behind the signature */
 
 .developer-footer::after {
-
     content: "";
 
     position: absolute;
@@ -432,12 +349,7 @@ kbd {
 
     transform: translateY(-50%) rotate(-8deg);
 
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(139, 141, 255, 0.08),
-        transparent
-    );
+    background: linear-gradient(90deg, transparent, rgba(139, 141, 255, 0.08), transparent);
 
     filter: blur(8px);
 
@@ -446,11 +358,9 @@ kbd {
     animation: yazz-light-sweep 4s ease-in-out infinite;
 }
 
-
 /* actual link */
 
 .developer-footer a {
-
     position: relative;
 
     display: inline-flex;
@@ -473,17 +383,13 @@ kbd {
 
     text-decoration: none;
 
-    background: linear-gradient(
-        135deg,
-        rgba(255,255,255,0.045),
-        rgba(139,141,255,0.055)
-    );
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.045), rgba(139, 141, 255, 0.055));
 
     border: 1px solid rgba(139, 141, 255, 0.16);
 
     box-shadow:
         0 0 0 rgba(139, 141, 255, 0),
-        inset 0 0 12px rgba(255,255,255,0.015);
+        inset 0 0 12px rgba(255, 255, 255, 0.015);
 
     transition:
         color 0.25s ease,
@@ -493,11 +399,9 @@ kbd {
         transform 0.25s ease;
 }
 
-
 /* little glowing dot */
 
 .developer-footer a::before {
-
     content: "";
 
     width: 5px;
@@ -509,16 +413,14 @@ kbd {
 
     box-shadow:
         0 0 5px #8b8dff,
-        0 0 10px rgba(139,141,255,0.6);
+        0 0 10px rgba(139, 141, 255, 0.6);
 
     animation: yazz-dot-pulse 2s ease-in-out infinite;
 }
 
-
 /* arrow */
 
 .developer-footer a::after {
-
     content: "↗";
 
     font-size: 14px;
@@ -530,43 +432,33 @@ kbd {
         color 0.25s ease;
 }
 
-
 /* hover */
 
 .developer-footer a:hover {
-
     color: #ffffff;
 
     border-color: rgba(139, 141, 255, 0.45);
 
-    background: linear-gradient(
-        135deg,
-        rgba(255,255,255,0.07),
-        rgba(139,141,255,0.12)
-    );
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(139, 141, 255, 0.12));
 
     box-shadow:
-        0 0 16px rgba(139,141,255,0.12),
-        inset 0 0 15px rgba(139,141,255,0.035);
+        0 0 16px rgba(139, 141, 255, 0.12),
+        inset 0 0 15px rgba(139, 141, 255, 0.035);
 
     transform: translateY(-2px);
 }
 
-
 .developer-footer a:hover::after {
-
     color: #c7c8ff;
 
     transform: translate(3px, -3px);
 }
-
 
 /* =====================================================
    ANIMATIONS
    ===================================================== */
 
 @keyframes yazz-line-pulse {
-
     0%,
     100% {
         opacity: 0.25;
@@ -579,16 +471,14 @@ kbd {
     }
 }
 
-
 @keyframes yazz-dot-pulse {
-
     0%,
     100% {
         opacity: 0.55;
 
         box-shadow:
             0 0 4px #8b8dff,
-            0 0 8px rgba(139,141,255,0.35);
+            0 0 8px rgba(139, 141, 255, 0.35);
     }
 
     50% {
@@ -596,13 +486,11 @@ kbd {
 
         box-shadow:
             0 0 7px #8b8dff,
-            0 0 15px rgba(139,141,255,0.7);
+            0 0 15px rgba(139, 141, 255, 0.7);
     }
 }
 
-
 @keyframes yazz-light-sweep {
-
     0% {
         left: -40%;
         opacity: 0;
@@ -628,7 +516,6 @@ kbd {
    ===================================================== */
 
 .version {
-
     display: inline-block;
 
     margin-left: 5px;
@@ -652,13 +539,11 @@ kbd {
     vertical-align: middle;
 }
 
-
 /* =====================================================
    FUTURISTIC DEVELOPER FOOTER
    ===================================================== */
 
 .developer-footer {
-
     position: relative;
 
     margin-top: 14px;
@@ -670,11 +555,9 @@ kbd {
     overflow: hidden;
 }
 
-
 /* glowing line */
 
 .developer-footer::before {
-
     content: "";
 
     position: absolute;
@@ -687,23 +570,16 @@ kbd {
 
     transform: translateX(-50%);
 
-    background: linear-gradient(
-        90deg,
-        transparent,
-        #8b8dff,
-        transparent
-    );
+    background: linear-gradient(90deg, transparent, #8b8dff, transparent);
 
     opacity: 0.7;
 
     animation: yazz-line-pulse 2.8s ease-in-out infinite;
 }
 
-
 /* moving light */
 
 .developer-footer::after {
-
     content: "";
 
     position: absolute;
@@ -717,12 +593,7 @@ kbd {
 
     transform: translateY(-50%) rotate(-8deg);
 
-    background: linear-gradient(
-        90deg,
-        transparent,
-        rgba(139, 141, 255, 0.1),
-        transparent
-    );
+    background: linear-gradient(90deg, transparent, rgba(139, 141, 255, 0.1), transparent);
 
     filter: blur(8px);
 
@@ -731,11 +602,9 @@ kbd {
     animation: yazz-light-sweep 4s ease-in-out infinite;
 }
 
-
 /* developer button */
 
 .developer-footer a {
-
     position: relative;
 
     display: inline-flex;
@@ -758,17 +627,13 @@ kbd {
 
     text-decoration: none;
 
-    background: linear-gradient(
-        135deg,
-        rgba(255,255,255,0.045),
-        rgba(139,141,255,0.055)
-    );
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.045), rgba(139, 141, 255, 0.055));
 
-    border: 1px solid rgba(139,141,255,0.16);
+    border: 1px solid rgba(139, 141, 255, 0.16);
 
     box-shadow:
-        0 0 0 rgba(139,141,255,0),
-        inset 0 0 12px rgba(255,255,255,0.015);
+        0 0 0 rgba(139, 141, 255, 0),
+        inset 0 0 12px rgba(255, 255, 255, 0.015);
 
     transition:
         color 0.25s ease,
@@ -778,11 +643,9 @@ kbd {
         transform 0.25s ease;
 }
 
-
 /* glowing dot */
 
 .developer-footer a::before {
-
     content: "";
 
     width: 5px;
@@ -794,16 +657,14 @@ kbd {
 
     box-shadow:
         0 0 5px #8b8dff,
-        0 0 10px rgba(139,141,255,0.6);
+        0 0 10px rgba(139, 141, 255, 0.6);
 
     animation: yazz-dot-pulse 2s ease-in-out infinite;
 }
 
-
 /* ONE arrow only */
 
 .developer-footer a::after {
-
     content: "↗";
 
     font-size: 14px;
@@ -815,106 +676,84 @@ kbd {
         color 0.25s ease;
 }
 
-
 /* hover */
 
 .developer-footer a:hover {
-
     color: #ffffff;
 
-    border-color: rgba(139,141,255,0.45);
+    border-color: rgba(139, 141, 255, 0.45);
 
-    background: linear-gradient(
-        135deg,
-        rgba(255,255,255,0.07),
-        rgba(139,141,255,0.12)
-    );
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.07), rgba(139, 141, 255, 0.12));
 
     box-shadow:
-        0 0 16px rgba(139,141,255,0.12),
-        inset 0 0 15px rgba(139,141,255,0.035);
+        0 0 16px rgba(139, 141, 255, 0.12),
+        inset 0 0 15px rgba(139, 141, 255, 0.035);
 
     transform: translateY(-2px);
 }
 
-
 .developer-footer a:hover::after {
-
     color: #c7c8ff;
 
     transform: translate(3px, -3px);
 }
-
 
 /* =====================================================
    ANIMATIONS
    ===================================================== */
 
 @keyframes yazz-line-pulse {
-
     0%,
     100% {
-
         opacity: 0.25;
 
         width: 50px;
     }
 
     50% {
-
         opacity: 0.9;
 
         width: 100px;
     }
 }
 
-
 @keyframes yazz-dot-pulse {
-
     0%,
     100% {
-
         opacity: 0.55;
 
         box-shadow:
             0 0 4px #8b8dff,
-            0 0 8px rgba(139,141,255,0.35);
+            0 0 8px rgba(139, 141, 255, 0.35);
     }
 
     50% {
-
         opacity: 1;
 
         box-shadow:
             0 0 7px #8b8dff,
-            0 0 15px rgba(139,141,255,0.7);
+            0 0 15px rgba(139, 141, 255, 0.7);
     }
 }
 
-
 @keyframes yazz-light-sweep {
-
     0% {
-
         left: -40%;
 
         opacity: 0;
     }
 
     20% {
-
         opacity: 1;
     }
 
     70% {
-
         left: 110%;
 
         opacity: 0.7;
     }
 
     100% {
-
         left: 110%;
 
         opacity: 0;

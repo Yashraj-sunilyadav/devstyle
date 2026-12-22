@@ -1,0 +1,22 @@
+[
+    "state.js",
+    "shortcuts.js",
+    "categories.js",
+    "inspector.js",
+    "editor.js",
+    "render-properties.js",
+    "flex.js",
+    "grid.js",
+    "layout-inspector.js",
+    "panel-setup.js",
+    "property-inputs.js",
+    "search.js",
+    "panel-drag.js",
+    "copy-css.js",
+    "remove-panel.js",
+    "utils.js",
+    "category-tracking.js",
+    "box-model.js",
+    "move.js",
+    "resize.js"
+]

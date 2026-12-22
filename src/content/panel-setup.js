@@ -1,0 +1,89 @@
+// =====================================================
+// UPDATE BOOTSTRAP
+// =====================================================
+
+// =====================================================
+// REMOVE BOOTSTRAP CLASSES
+// =====================================================
+
+function setupPanel(element) {
+    setupCategoryToggles();
+    setupResponsiveStickyCategory();
+    setupPropertyInputs(element);
+
+    setupSearch();
+
+    setupDragging();
+
+    setupMinimize();
+
+    document.getElementById("devstyle-close").addEventListener("click", removePanel);
+
+    document.getElementById("devstyle-copy").addEventListener("click", () => {
+        copyChangedCSS(element);
+    });
+
+    const resizeButton = document.getElementById("devstyle-resize-button");
+
+    if (resizeButton) {
+        resizeButton.addEventListener("click", () => {
+            if (resizingElement) {
+                stopElementResize();
+            } else {
+                startElementResize(element);
+            }
+        });
+    }
+}
+
+// =====================================================
+// CATEGORY TOGGLES
+// MULTIPLE CAN REMAIN OPEN
+// =====================================================
+function setupCategoryToggles() {
+    const headers = panel.querySelectorAll("[data-category-toggle]");
+
+    headers.forEach((header) => {
+        header.addEventListener("click", () => {
+            const categoryId = header.dataset.categoryToggle;
+
+            const category = panel.querySelector(`[data-category="${categoryId}"]`);
+
+            if (!category) {
+                return;
+            }
+
+            const content = category.querySelector("[data-category-content]");
+
+            const arrow = category.querySelector(".devstyle-arrow");
+
+            const isOpen = category.classList.contains("is-open");
+
+            if (isOpen) {
+                category.classList.remove("is-open");
+
+                content.style.display = "none";
+
+                arrow.textContent = "⌄";
+            } else {
+                category.classList.add("is-open");
+
+                content.style.display = "block";
+
+                arrow.textContent = "⌃";
+
+                /*
+                 * Put the newly opened category
+                 * at the top of the scroll area.
+                 */
+
+                setTimeout(() => {
+                    category.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start",
+                    });
+                }, 50);
+            }
+        });
+    });
+}

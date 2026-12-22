@@ -1,0 +1,28 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>DevStyle test page</title>
+<style>
+  /* Aggressive page styles that used to leak into the panel */
+  * { font-family: "Comic Sans MS", cursive !important; }
+  button { background: red !important; padding: 30px !important; }
+  div { border: 1px dotted green; }
+  input[type="number"] { width: 300px; }
+  body { margin: 0; padding: 20px; }
+  .card { width: 200px; padding: 10px; display: flex; gap: 8px; }
+  .grid { display: grid; grid-template-columns: 50px 50px; }
+</style>
+</head>
+<body>
+  <h1 id="title">Hello DevStyle</h1>
+  <div class="card" style="color: rgb(0, 0, 255);">
+    <span class="a">One</span><span class="b">Two</span>
+  </div>
+  <div class="grid"><i>1</i><i>2</i></div>
+  <p class="intro">Para one</p>
+  <p class="intro">Para two</p>
+  <input type="number" id="pageInput" value="5">
+  <button id="pageButton">Page button</button>
+</body>
+</html>

@@ -3,13 +3,11 @@
    Responsive Inspector UI
 ===================================================== */
 
-
 /* =====================================================
    HIGHLIGHT
 ===================================================== */
 
 #devstyle-highlight {
-
     position: fixed;
 
     pointer-events: none;
@@ -21,16 +19,13 @@
     border: 2px solid #3b82f6;
 
     background: rgba(59, 130, 246, 0.08);
-
 }
-
 
 /* =====================================================
    MAIN PANEL
 ===================================================== */
 
 #devstyle-panel {
-
     position: fixed;
 
     top: 20px;
@@ -69,40 +64,30 @@
 
     border-radius: 14px;
 
-    box-shadow:
-        0 20px 60px
-        rgba(0, 0, 0, 0.5);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
 
-    font-family:
-        Arial,
-        sans-serif;
+    font-family: Arial, sans-serif;
 
     /*
         Allows the CSS below to respond
         to the actual panel width.
     */
     container-type: inline-size;
-
 }
-
 
 /* =====================================================
    PANEL SCROLLBAR
 ===================================================== */
 
 #devstyle-panel::-webkit-scrollbar {
-
     width: 6px;
-
 }
-
 
 /* =====================================================
    HEADER
 ===================================================== */
 
 .devstyle-header {
-
     position: relative;
 
     z-index: 30;
@@ -117,36 +102,28 @@
 
     min-height: 56px;
 
-    padding:
-        10px 12px;
+    padding: 10px 12px;
 
-    border-bottom:
-        1px solid #27272a;
+    border-bottom: 1px solid #27272a;
 
     background: #18181b;
 
     cursor: move;
 
     user-select: none;
-
 }
-
 
 /* =====================================================
    HEADER MAIN
 ===================================================== */
 
 .devstyle-header-main {
-
     min-width: 0;
 
     overflow: hidden;
-
 }
 
-
 .devstyle-brand {
-
     margin: 0;
 
     font-size: 19px;
@@ -154,16 +131,13 @@
     font-weight: 700;
 
     line-height: 1.2;
-
 }
-
 
 /* =====================================================
    SELECTED ELEMENT
 ===================================================== */
 
 .devstyle-selected-element {
-
     max-width: 230px;
 
     margin-top: 3px;
@@ -177,16 +151,13 @@
     white-space: nowrap;
 
     text-overflow: ellipsis;
-
 }
-
 
 /* =====================================================
    HEADER ACTIONS
 ===================================================== */
 
 .devstyle-header-actions {
-
     display: flex;
 
     align-items: center;
@@ -194,16 +165,13 @@
     gap: 5px;
 
     flex-shrink: 0;
-
 }
-
 
 /* =====================================================
    HEADER BUTTONS
 ===================================================== */
 
 .devstyle-header-button {
-
     display: flex;
 
     align-items: center;
@@ -229,23 +197,17 @@
     font-size: 17px;
 
     line-height: 1;
-
 }
-
 
 .devstyle-header-button:hover {
-
     background: #3f3f46;
-
 }
-
 
 /* =====================================================
    SEARCH
 ===================================================== */
 
 .devstyle-search-wrap {
-
     position: relative;
 
     z-index: 25;
@@ -262,45 +224,36 @@
 
     height: 42px;
 
-    margin:
-        7px auto;
+    margin: 7px auto;
 
-    padding:
-        0 10px;
+    padding: 0 10px;
 
-    border:
-        1px solid #3f3f46;
+    border: 1px solid #3f3f46;
 
     border-radius: 9px;
 
     background: #27272a;
 
     box-sizing: border-box;
-
 }
-
 
 /* =====================================================
    SEARCH ICON
 ===================================================== */
 
 .devstyle-search-icon {
-
     flex-shrink: 0;
 
     color: #a1a1aa;
 
     font-size: 15px;
-
 }
-
 
 /* =====================================================
    SEARCH INPUT
 ===================================================== */
 
 .devstyle-search-wrap input {
-
     width: 100%;
 
     min-width: 0;
@@ -318,23 +271,17 @@
     color: #ffffff;
 
     font-size: 11px;
-
 }
-
 
 .devstyle-search-wrap input::placeholder {
-
     color: #71717a;
-
 }
-
 
 /* =====================================================
    MAIN SCROLLING CONTENT
 ===================================================== */
 
 .devstyle-content {
-
     flex: 1;
 
     min-height: 0;
@@ -343,71 +290,52 @@
 
     overflow-x: hidden;
 
-    padding:
-        0 10px 10px;
+    padding: 0 10px 10px;
 
     scroll-behavior: smooth;
 
     box-sizing: border-box;
-
 }
-
 
 /* =====================================================
    CONTENT SCROLLBAR
 ===================================================== */
 
 .devstyle-content::-webkit-scrollbar {
-
     width: 6px;
-
 }
-
 
 .devstyle-content::-webkit-scrollbar-track {
-
     background: transparent;
-
 }
 
-
 .devstyle-content::-webkit-scrollbar-thumb {
-
     background: #3f3f46;
 
     border-radius: 10px;
-
 }
-
 
 .devstyle-content::-webkit-scrollbar-thumb:hover {
-
     background: #52525b;
-
 }
-
 
 /* =====================================================
    CATEGORY
 ===================================================== */
 
 .devstyle-category {
-
     position: relative;
 
     margin-bottom: 7px;
 
     overflow: visible;
 
-    border:
-        1px solid #27272a;
+    border: 1px solid #27272a;
 
     border-radius: 9px;
 
     background: #18181b;
-
 }
-
 
 /* =====================================================
    CATEGORY HEADER
@@ -415,7 +343,6 @@
 ===================================================== */
 
 .devstyle-category-header {
-
     display: flex;
 
     align-items: center;
@@ -426,8 +353,7 @@
 
     height: 44px;
 
-    padding:
-        0 10px;
+    padding: 0 10px;
 
     border: none;
 
@@ -449,23 +375,17 @@
         height 0.15s ease,
         padding 0.15s ease,
         font-size 0.15s ease;
-
 }
-
 
 .devstyle-category-header:hover {
-
     background: #27272a;
-
 }
-
 
 /* =====================================================
    CATEGORY LEFT
 ===================================================== */
 
 .devstyle-category-left {
-
     display: flex;
 
     align-items: center;
@@ -473,16 +393,13 @@
     gap: 8px;
 
     min-width: 0;
-
 }
-
 
 /* =====================================================
    CATEGORY ICON
 ===================================================== */
 
 .devstyle-category-icon {
-
     display: inline-flex;
 
     align-items: center;
@@ -494,32 +411,25 @@
     flex-shrink: 0;
 
     font-size: 13px;
-
 }
-
 
 /* =====================================================
    CATEGORY ARROW
 ===================================================== */
 
 .devstyle-arrow {
-
     flex-shrink: 0;
 
     color: #a1a1aa;
 
     font-size: 11px;
-
 }
-
 
 /* =====================================================
    OPEN CATEGORY - STICKY
 ===================================================== */
 
-.devstyle-category.is-open
-.devstyle-category-header {
-
+.devstyle-category.is-open .devstyle-category-header {
     position: sticky;
 
     top: 0;
@@ -528,62 +438,42 @@
 
     background: #202023;
 
-    box-shadow:
-        0 3px 10px
-        rgba(0, 0, 0, 0.25);
-
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
 }
-
 
 /* =====================================================
    OPEN CATEGORY CONTENT
 ===================================================== */
 
 .devstyle-category-content {
-
     display: none;
 
-    padding:
-        10px;
+    padding: 10px;
 
-    border-top:
-        1px solid #27272a;
-
+    border-top: 1px solid #27272a;
 }
 
-
-.devstyle-category.is-open
-.devstyle-category-content {
-
+.devstyle-category.is-open .devstyle-category-content {
     display: block;
-
 }
-
 
 /* =====================================================
    FIELD
 ===================================================== */
 
 .devstyle-field {
-
     margin-bottom: 11px;
-
 }
-
 
 .devstyle-field:last-child {
-
     margin-bottom: 0;
-
 }
-
 
 /* =====================================================
    FIELD LABEL
 ===================================================== */
 
 .devstyle-field label {
-
     display: block;
 
     margin-bottom: 4px;
@@ -591,16 +481,13 @@
     color: #d4d4d8;
 
     font-size: 10px;
-
 }
-
 
 /* =====================================================
    INPUT ROW
 ===================================================== */
 
 .devstyle-input-row {
-
     display: flex;
 
     align-items: center;
@@ -608,30 +495,23 @@
     gap: 6px;
 
     width: 100%;
-
 }
-
 
 /* =====================================================
    TEXT + NUMBER INPUT
 ===================================================== */
 
-.devstyle-field
-input[type="text"],
-.devstyle-field
-input[type="number"] {
-
+.devstyle-field input[type="text"],
+.devstyle-field input[type="number"] {
     width: 100%;
 
     min-width: 0;
 
     height: 36px;
 
-    padding:
-        0 9px;
+    padding: 0 9px;
 
-    border:
-        1px solid #3f3f46;
+    border: 1px solid #3f3f46;
 
     border-radius: 7px;
 
@@ -644,37 +524,27 @@ input[type="number"] {
     font-size: 11px;
 
     box-sizing: border-box;
-
 }
 
-
-.devstyle-field
-input[type="text"]:focus,
-.devstyle-field
-input[type="number"]:focus {
-
+.devstyle-field input[type="text"]:focus,
+.devstyle-field input[type="number"]:focus {
     border-color: #3b82f6;
-
 }
-
 
 /* =====================================================
    SELECT
 ===================================================== */
 
 .devstyle-field select {
-
     width: 100%;
 
     min-width: 0;
 
     height: 37px;
 
-    padding:
-        0 9px;
+    padding: 0 9px;
 
-    border:
-        1px solid #3f3f46;
+    border: 1px solid #3f3f46;
 
     border-radius: 7px;
 
@@ -689,24 +559,17 @@ input[type="number"]:focus {
     font-size: 11px;
 
     box-sizing: border-box;
-
 }
-
 
 .devstyle-field select:focus {
-
     border-color: #3b82f6;
-
 }
-
 
 /* =====================================================
    COLOR INPUT
 ===================================================== */
 
-.devstyle-field
-input[type="color"] {
-
+.devstyle-field input[type="color"] {
     width: 45px;
 
     height: 36px;
@@ -715,8 +578,7 @@ input[type="color"] {
 
     padding: 3px;
 
-    border:
-        1px solid #3f3f46;
+    border: 1px solid #3f3f46;
 
     border-radius: 7px;
 
@@ -725,16 +587,13 @@ input[type="color"] {
     cursor: pointer;
 
     box-sizing: border-box;
-
 }
-
 
 /* =====================================================
    UNIT
 ===================================================== */
 
 .devstyle-unit {
-
     display: flex;
 
     align-items: center;
@@ -756,35 +615,27 @@ input[type="color"] {
     color: #71717a;
 
     font-size: 10px;
-
 }
-
 
 /* =====================================================
    FOOTER
 ===================================================== */
 
 .devstyle-footer {
-
     flex-shrink: 0;
 
-    padding:
-        9px 10px 10px;
+    padding: 9px 10px 10px;
 
-    border-top:
-        1px solid #27272a;
+    border-top: 1px solid #27272a;
 
     background: #18181b;
-
 }
-
 
 /* =====================================================
    COPY BUTTON
 ===================================================== */
 
 .devstyle-copy {
-
     width: 100%;
 
     height: 38px;
@@ -802,23 +653,17 @@ input[type="color"] {
     font-size: 12px;
 
     font-weight: 700;
-
 }
-
 
 .devstyle-copy:hover {
-
     background: #e4e4e7;
-
 }
-
 
 /* =====================================================
    STATUS
 ===================================================== */
 
 .devstyle-status {
-
     margin-top: 6px;
 
     color: #71717a;
@@ -826,16 +671,13 @@ input[type="color"] {
     text-align: center;
 
     font-size: 9px;
-
 }
-
 
 /* =====================================================
    COMPACT / MINIMIZED MODE
 ===================================================== */
 
 #devstyle-panel.devstyle-compact {
-
     width: 280px;
 
     height: 420px;
@@ -843,9 +685,7 @@ input[type="color"] {
     min-width: 260px;
 
     min-height: 220px;
-
 }
-
 
 /*
    In compact mode:
@@ -853,166 +693,106 @@ input[type="color"] {
    Nothing becomes permanently open.
 */
 
-#devstyle-panel.devstyle-compact
-.devstyle-category-content {
-
+#devstyle-panel.devstyle-compact .devstyle-category-content {
     display: none;
-
 }
 
-
-#devstyle-panel.devstyle-compact
-.devstyle-category.is-open
-.devstyle-category-content {
-
+#devstyle-panel.devstyle-compact .devstyle-category.is-open .devstyle-category-content {
     display: block;
-
 }
-
 
 /* =====================================================
    COMPACT HEADER
 ===================================================== */
 
-#devstyle-panel.devstyle-compact
-.devstyle-header {
-
+#devstyle-panel.devstyle-compact .devstyle-header {
     min-height: 48px;
 
-    padding:
-        7px 9px;
-
+    padding: 7px 9px;
 }
 
-
-#devstyle-panel.devstyle-compact
-.devstyle-brand {
-
+#devstyle-panel.devstyle-compact .devstyle-brand {
     font-size: 16px;
-
 }
 
-
-#devstyle-panel.devstyle-compact
-.devstyle-selected-element {
-
+#devstyle-panel.devstyle-compact .devstyle-selected-element {
     max-width: 130px;
 
     font-size: 9px;
-
 }
 
-
-#devstyle-panel.devstyle-compact
-.devstyle-header-button {
-
+#devstyle-panel.devstyle-compact .devstyle-header-button {
     width: 28px;
 
     height: 28px;
 
     font-size: 14px;
-
 }
-
 
 /* =====================================================
    COMPACT SEARCH
 ===================================================== */
 
-#devstyle-panel.devstyle-compact
-.devstyle-search-wrap {
-
-    width:
-        calc(100% - 14px);
+#devstyle-panel.devstyle-compact .devstyle-search-wrap {
+    width: calc(100% - 14px);
 
     height: 36px;
 
-    margin:
-        6px auto;
-
+    margin: 6px auto;
 }
 
-
-#devstyle-panel.devstyle-compact
-.devstyle-search-wrap input {
-
+#devstyle-panel.devstyle-compact .devstyle-search-wrap input {
     font-size: 10px;
-
 }
-
 
 /* =====================================================
    COMPACT CONTENT
 ===================================================== */
 
-#devstyle-panel.devstyle-compact
-.devstyle-content {
-
-    padding:
-        0 7px 7px;
-
+#devstyle-panel.devstyle-compact .devstyle-content {
+    padding: 0 7px 7px;
 }
-
 
 /* =====================================================
    COMPACT CATEGORY
 ===================================================== */
 
-#devstyle-panel.devstyle-compact
-.devstyle-category-header {
-
+#devstyle-panel.devstyle-compact .devstyle-category-header {
     height: 37px;
 
-    padding:
-        0 8px;
+    padding: 0 8px;
 
     font-size: 10px;
-
 }
-
 
 /* =====================================================
    COMPACT CATEGORY CONTENT
 ===================================================== */
 
-#devstyle-panel.devstyle-compact
-.devstyle-category-content {
-
+#devstyle-panel.devstyle-compact .devstyle-category-content {
     padding: 8px;
-
 }
-
 
 /* =====================================================
    COMPACT FOOTER
 ===================================================== */
 
-#devstyle-panel.devstyle-compact
-.devstyle-footer {
-
-    padding:
-        7px 8px 8px;
-
+#devstyle-panel.devstyle-compact .devstyle-footer {
+    padding: 7px 8px 8px;
 }
-
 
 /* =====================================================
    REMOVE NUMBER SPINNERS
 ===================================================== */
 
-#devstyle-panel
-input[type="number"]::-webkit-inner-spin-button,
-#devstyle-panel
-input[type="number"]::-webkit-outer-spin-button {
-
+#devstyle-panel input[type="number"]::-webkit-inner-spin-button,
+#devstyle-panel input[type="number"]::-webkit-outer-spin-button {
     margin: 0;
 
     appearance: none;
 
     -webkit-appearance: none;
-
 }
-
 
 /* =====================================================
    PANEL RESPONSIVE CONTAINER QUERIES
@@ -1022,48 +802,28 @@ input[type="number"]::-webkit-outer-spin-button {
 ===================================================== */
 
 @container (min-width: 340px) {
-
-    #devstyle-panel
-    .devstyle-category.is-open
-    .devstyle-category-header {
-
+    #devstyle-panel .devstyle-category.is-open .devstyle-category-header {
         height: 36px;
 
-        padding:
-            0 9px;
+        padding: 0 9px;
 
         font-size: 11px;
-
     }
 
-    #devstyle-panel
-    .devstyle-category.is-open
-    .devstyle-category-icon {
-
+    #devstyle-panel .devstyle-category.is-open .devstyle-category-icon {
         width: 18px;
 
         font-size: 11px;
-
     }
 
-    #devstyle-panel
-    .devstyle-category.is-open
-    .devstyle-category-left {
-
+    #devstyle-panel .devstyle-category.is-open .devstyle-category-left {
         gap: 6px;
-
     }
 
-    #devstyle-panel
-    .devstyle-category.is-open
-    .devstyle-arrow {
-
+    #devstyle-panel .devstyle-category.is-open .devstyle-arrow {
         font-size: 10px;
-
     }
-
 }
-
 
 /* =====================================================
    MEDIUM PANEL
@@ -1073,159 +833,87 @@ input[type="number"]::-webkit-outer-spin-button {
 ===================================================== */
 
 @container (min-width: 290px) and (max-width: 339px) {
-
-    #devstyle-panel
-    .devstyle-header {
-
+    #devstyle-panel .devstyle-header {
         min-height: 50px;
 
-        padding:
-            8px 9px;
-
+        padding: 8px 9px;
     }
 
-
-    #devstyle-panel
-    .devstyle-brand {
-
+    #devstyle-panel .devstyle-brand {
         font-size: 17px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-selected-element {
-
+    #devstyle-panel .devstyle-selected-element {
         max-width: 150px;
 
         font-size: 9px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-header-button {
-
+    #devstyle-panel .devstyle-header-button {
         width: 29px;
 
         height: 29px;
 
         font-size: 15px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-search-wrap {
-
-        width:
-            calc(100% - 14px);
+    #devstyle-panel .devstyle-search-wrap {
+        width: calc(100% - 14px);
 
         height: 36px;
 
-        margin:
-            6px auto;
-
+        margin: 6px auto;
     }
 
-
-    #devstyle-panel
-    .devstyle-search-wrap input {
-
+    #devstyle-panel .devstyle-search-wrap input {
         font-size: 10px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-category.is-open
-    .devstyle-category-header {
-
+    #devstyle-panel .devstyle-category.is-open .devstyle-category-header {
         height: 32px;
 
-        padding:
-            0 8px;
+        padding: 0 8px;
 
         border-radius: 6px;
 
         font-size: 10px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-category.is-open
-    .devstyle-category-icon {
-
+    #devstyle-panel .devstyle-category.is-open .devstyle-category-icon {
         width: 17px;
 
         font-size: 10px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-category.is-open
-    .devstyle-category-left {
-
+    #devstyle-panel .devstyle-category.is-open .devstyle-category-left {
         gap: 5px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-category.is-open
-    .devstyle-arrow {
-
+    #devstyle-panel .devstyle-category.is-open .devstyle-arrow {
         font-size: 9px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-category-content {
-
+    #devstyle-panel .devstyle-category-content {
         padding: 8px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-field {
-
+    #devstyle-panel .devstyle-field {
         margin-bottom: 8px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-field label {
-
+    #devstyle-panel .devstyle-field label {
         font-size: 9px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-field
-    input[type="text"],
-    #devstyle-panel
-    .devstyle-field
-    input[type="number"],
-    #devstyle-panel
-    .devstyle-field
-    select {
-
+    #devstyle-panel .devstyle-field input[type="text"],
+    #devstyle-panel .devstyle-field input[type="number"],
+    #devstyle-panel .devstyle-field select {
         height: 33px;
 
         font-size: 10px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-unit {
-
+    #devstyle-panel .devstyle-unit {
         width: 34px;
 
         min-width: 34px;
@@ -1233,22 +921,14 @@ input[type="number"]::-webkit-outer-spin-button {
         height: 33px;
 
         font-size: 9px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-field
-    input[type="color"] {
-
+    #devstyle-panel .devstyle-field input[type="color"] {
         width: 40px;
 
         height: 33px;
-
     }
-
 }
-
 
 /* =====================================================
    SMALL PANEL
@@ -1259,93 +939,57 @@ input[type="number"]::-webkit-outer-spin-button {
 ===================================================== */
 
 @container (max-width: 289px) {
-
-    #devstyle-panel
-    .devstyle-header {
-
+    #devstyle-panel .devstyle-header {
         min-height: 44px;
 
-        padding:
-            6px 7px;
-
+        padding: 6px 7px;
     }
 
-
-    #devstyle-panel
-    .devstyle-brand {
-
+    #devstyle-panel .devstyle-brand {
         font-size: 15px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-selected-element {
-
+    #devstyle-panel .devstyle-selected-element {
         max-width: 95px;
 
         font-size: 8px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-header-button {
-
+    #devstyle-panel .devstyle-header-button {
         width: 26px;
 
         height: 26px;
 
         font-size: 13px;
-
     }
-
 
     /* -------------------------
        Search
     ------------------------- */
 
-    #devstyle-panel
-    .devstyle-search-wrap {
-
-        width:
-            calc(100% - 10px);
+    #devstyle-panel .devstyle-search-wrap {
+        width: calc(100% - 10px);
 
         height: 32px;
 
-        margin:
-            5px auto;
+        margin: 5px auto;
 
-        padding:
-            0 7px;
-
+        padding: 0 7px;
     }
 
-
-    #devstyle-panel
-    .devstyle-search-icon {
-
+    #devstyle-panel .devstyle-search-icon {
         font-size: 12px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-search-wrap input {
-
+    #devstyle-panel .devstyle-search-wrap input {
         font-size: 9px;
-
     }
-
 
     /* -------------------------
        Disable sticky category
     ------------------------- */
 
-    #devstyle-panel
-    .devstyle-category.is-open
-    .devstyle-category-header {
-
+    #devstyle-panel .devstyle-category.is-open .devstyle-category-header {
         position: relative;
 
         top: auto;
@@ -1354,115 +998,68 @@ input[type="number"]::-webkit-outer-spin-button {
 
         height: 32px;
 
-        padding:
-            0 7px;
+        padding: 0 7px;
 
         border-radius: 6px;
 
         box-shadow: none;
 
         font-size: 9px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-category.is-open
-    .devstyle-category-icon {
-
+    #devstyle-panel .devstyle-category.is-open .devstyle-category-icon {
         width: 16px;
 
         font-size: 9px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-category.is-open
-    .devstyle-category-left {
-
+    #devstyle-panel .devstyle-category.is-open .devstyle-category-left {
         gap: 4px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-category.is-open
-    .devstyle-arrow {
-
+    #devstyle-panel .devstyle-category.is-open .devstyle-arrow {
         font-size: 8px;
-
     }
-
 
     /* -------------------------
        Category content
     ------------------------- */
 
-    #devstyle-panel
-    .devstyle-category-content {
-
+    #devstyle-panel .devstyle-category-content {
         padding: 6px;
-
     }
-
 
     /* -------------------------
        Fields
     ------------------------- */
 
-    #devstyle-panel
-    .devstyle-field {
-
+    #devstyle-panel .devstyle-field {
         margin-bottom: 6px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-field label {
-
+    #devstyle-panel .devstyle-field label {
         margin-bottom: 2px;
 
         font-size: 8px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-field
-    input[type="text"],
-    #devstyle-panel
-    .devstyle-field
-    input[type="number"],
-    #devstyle-panel
-    .devstyle-field
-    select {
-
+    #devstyle-panel .devstyle-field input[type="text"],
+    #devstyle-panel .devstyle-field input[type="number"],
+    #devstyle-panel .devstyle-field select {
         height: 29px;
 
-        padding:
-            0 7px;
+        padding: 0 7px;
 
         font-size: 9px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-field
-    input[type="color"] {
-
+    #devstyle-panel .devstyle-field input[type="color"] {
         width: 36px;
 
         height: 29px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-unit {
-
+    #devstyle-panel .devstyle-unit {
         width: 30px;
 
         min-width: 30px;
@@ -1470,60 +1067,41 @@ input[type="number"]::-webkit-outer-spin-button {
         height: 29px;
 
         font-size: 8px;
-
     }
-
 
     /* -------------------------
        Footer
     ------------------------- */
 
-    #devstyle-panel
-    .devstyle-footer {
-
-        padding:
-            6px 7px 7px;
-
+    #devstyle-panel .devstyle-footer {
+        padding: 6px 7px 7px;
     }
 
-
-    #devstyle-panel
-    .devstyle-copy {
-
+    #devstyle-panel .devstyle-copy {
         height: 34px;
 
         font-size: 10px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-status {
-
+    #devstyle-panel .devstyle-status {
         font-size: 8px;
-
     }
-
 }
 /* =====================================================
    VISUAL BOX MODEL
 ===================================================== */
 
 .devstyle-box-model {
-
     width: 100%;
 
     padding: 10px 4px;
-
 }
-
 
 /* =====================================================
    BOX LAYERS
 ===================================================== */
 
 .devstyle-box-layer {
-
     position: relative;
 
     display: flex;
@@ -1533,73 +1111,55 @@ input[type="number"]::-webkit-outer-spin-button {
     justify-content: center;
 
     box-sizing: border-box;
-
 }
-
 
 /* =====================================================
    MARGIN
 ===================================================== */
 
 .devstyle-margin-layer {
-
     min-height: 260px;
 
     padding: 42px;
 
-    border:
-        2px dashed #52525b;
+    border: 2px dashed #52525b;
 
-    background:
-        rgba(234, 179, 8, 0.08);
-
+    background: rgba(234, 179, 8, 0.08);
 }
-
 
 /* =====================================================
    BORDER
 ===================================================== */
 
 .devstyle-border-layer {
-
     min-height: 175px;
 
     padding: 32px;
 
-    border:
-        2px solid #71717a;
+    border: 2px solid #71717a;
 
-    background:
-        rgba(96, 165, 250, 0.08);
-
+    background: rgba(96, 165, 250, 0.08);
 }
-
 
 /* =====================================================
    PADDING
 ===================================================== */
 
 .devstyle-padding-layer {
-
     min-height: 105px;
 
     padding: 25px;
 
-    border:
-        2px solid #52525b;
+    border: 2px solid #52525b;
 
-    background:
-        rgba(74, 222, 128, 0.08);
-
+    background: rgba(74, 222, 128, 0.08);
 }
-
 
 /* =====================================================
    CONTENT
 ===================================================== */
 
 .devstyle-box-content {
-
     display: flex;
 
     align-items: center;
@@ -1614,24 +1174,20 @@ input[type="number"]::-webkit-outer-spin-button {
 
     border-radius: 5px;
 
-    background:
-        rgba(168, 85, 247, 0.18);
+    background: rgba(168, 85, 247, 0.18);
 
     color: #e4e4e7;
 
     text-align: center;
 
     font-size: 9px;
-
 }
-
 
 /* =====================================================
    LAYER LABEL
 ===================================================== */
 
 .devstyle-layer-label {
-
     position: absolute;
 
     top: 4px;
@@ -1645,16 +1201,13 @@ input[type="number"]::-webkit-outer-spin-button {
     font-weight: 700;
 
     text-transform: uppercase;
-
 }
-
 
 /* =====================================================
    BOX INPUTS
 ===================================================== */
 
 .box-input {
-
     position: absolute;
 
     width: 34px;
@@ -1663,8 +1216,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
     padding: 0 3px;
 
-    border:
-        1px solid #52525b;
+    border: 1px solid #52525b;
 
     border-radius: 4px;
 
@@ -1677,196 +1229,147 @@ input[type="number"]::-webkit-outer-spin-button {
     text-align: center;
 
     font-size: 9px;
-
 }
-
 
 /* =====================================================
    MARGIN POSITIONS
 ===================================================== */
 
 .box-margin-top {
-
     top: 9px;
 
     left: 50%;
 
     transform: translateX(-50%);
-
 }
 
-
 .box-margin-right {
-
     right: 7px;
 
     top: 50%;
 
     transform: translateY(-50%);
-
 }
 
-
 .box-margin-bottom {
-
     bottom: 9px;
 
     left: 50%;
 
     transform: translateX(-50%);
-
 }
 
-
 .box-margin-left {
-
     left: 7px;
 
     top: 50%;
 
     transform: translateY(-50%);
-
 }
-
 
 /* =====================================================
    BORDER POSITIONS
 ===================================================== */
 
 .box-border-top {
-
     top: 5px;
 
     left: 50%;
 
     transform: translateX(-50%);
-
 }
 
-
 .box-border-right {
-
     right: 4px;
 
     top: 50%;
 
     transform: translateY(-50%);
-
 }
 
-
 .box-border-bottom {
-
     bottom: 5px;
 
     left: 50%;
 
     transform: translateX(-50%);
-
 }
 
-
 .box-border-left {
-
     left: 4px;
 
     top: 50%;
 
     transform: translateY(-50%);
-
 }
-
 
 /* =====================================================
    PADDING POSITIONS
 ===================================================== */
 
 .box-padding-top {
-
     top: 3px;
 
     left: 50%;
 
     transform: translateX(-50%);
-
 }
 
-
 .box-padding-right {
-
     right: 3px;
 
     top: 50%;
 
     transform: translateY(-50%);
-
 }
 
-
 .box-padding-bottom {
-
     bottom: 3px;
 
     left: 50%;
 
     transform: translateX(-50%);
-
 }
 
-
 .box-padding-left {
-
     left: 3px;
 
     top: 50%;
 
     transform: translateY(-50%);
-
 }
-
 
 /* =====================================================
    BOX MODEL INFO
 ===================================================== */
 
 .devstyle-box-model-info {
-
     display: grid;
 
-    grid-template-columns:
-        repeat(3, 1fr);
+    grid-template-columns: repeat(3, 1fr);
 
     gap: 5px;
 
     margin-top: 9px;
-
 }
 
-
 .devstyle-box-model-info > div {
-
     padding: 7px;
 
     border-radius: 6px;
 
     background: #202023;
-
 }
 
-
 .devstyle-box-model-info span {
-
     display: block;
 
     color: #71717a;
 
     font-size: 8px;
-
 }
 
-
 .devstyle-box-model-info strong {
-
     display: block;
 
     margin-top: 3px;
@@ -1874,52 +1377,40 @@ input[type="number"]::-webkit-outer-spin-button {
     color: #e4e4e7;
 
     font-size: 9px;
-
 }
-
 
 /* =====================================================
    FOCUS
 ===================================================== */
 
 .box-input:focus {
-
     border-color: #3b82f6;
-
 }
 /* =====================================================
    MOVE ELEMENT
 ===================================================== */
 
 .devstyle-move-section {
-
     margin-bottom: 12px;
 
     padding: 10px;
 
-    border:
-        1px solid #27272a;
+    border: 1px solid #27272a;
 
     border-radius: 8px;
 
     background: #202023;
-
 }
 
-
 .devstyle-move-title {
-
     color: #ffffff;
 
     font-size: 11px;
 
     font-weight: 700;
-
 }
 
-
 .devstyle-move-description {
-
     margin-top: 3px;
 
     color: #71717a;
@@ -1927,20 +1418,16 @@ input[type="number"]::-webkit-outer-spin-button {
     font-size: 9px;
 
     line-height: 1.4;
-
 }
 
-
 .devstyle-move-button {
-
     width: 100%;
 
     height: 34px;
 
     margin-top: 9px;
 
-    border:
-        1px solid #3f3f46;
+    border: 1px solid #3f3f46;
 
     border-radius: 7px;
 
@@ -1953,39 +1440,27 @@ input[type="number"]::-webkit-outer-spin-button {
     font-size: 10px;
 
     font-weight: 600;
-
 }
-
 
 .devstyle-move-button:hover {
-
     background: #3f3f46;
-
 }
 
-
 .devstyle-move-button.is-moving {
-
     background: #3b82f6;
 
     border-color: #3b82f6;
 
     color: white;
-
 }
 
-
 .devstyle-move-button:disabled {
-
     opacity: 0.45;
 
     cursor: not-allowed;
-
 }
 
-
 .devstyle-move-status {
-
     margin-top: 6px;
 
     color: #71717a;
@@ -1993,67 +1468,55 @@ input[type="number"]::-webkit-outer-spin-button {
     text-align: center;
 
     font-size: 9px;
-
 }
-
 
 /* =====================================================
    MOVE OVERLAY
 ===================================================== */
 
 #devstyle-move-overlay {
-
     position: fixed;
 
     z-index: 2147483645;
 
     box-sizing: border-box;
 
-    border:
-        2px dashed #3b82f6;
+    border: 2px dashed #3b82f6;
 
-    background:
-        rgba(59, 130, 246, 0.08);
+    background: rgba(59, 130, 246, 0.08);
 
     cursor: move;
 
     pointer-events: auto;
-
 }
 /* =====================================================
    RESIZE OVERLAY
 ===================================================== */
 
 #devstyle-resize-overlay {
-
     position: fixed;
 
     z-index: 2147483645;
 
     box-sizing: border-box;
 
-    border:
-        1px dashed #3b82f6;
+    border: 1px dashed #3b82f6;
 
     pointer-events: none;
-
 }
-
 
 /* =====================================================
    RESIZE HANDLES
 ===================================================== */
 
 .devstyle-resize-handle {
-
     position: absolute;
 
     width: 10px;
 
     height: 10px;
 
-    border:
-        2px solid #ffffff;
+    border: 2px solid #ffffff;
 
     border-radius: 50%;
 
@@ -2062,72 +1525,56 @@ input[type="number"]::-webkit-outer-spin-button {
     pointer-events: auto;
 
     touch-action: none;
-
 }
-
 
 /* =====================================================
    CORNERS
 ===================================================== */
 
 .handle-nw {
-
     top: -5px;
 
     left: -5px;
 
     cursor: nwse-resize;
-
 }
-
 
 .handle-ne {
-
     top: -5px;
 
     right: -5px;
 
     cursor: nesw-resize;
-
 }
 
-
 .handle-sw {
-
     bottom: -5px;
 
     left: -5px;
 
     cursor: nesw-resize;
-
 }
 
-
 .handle-se {
-
     right: -5px;
 
     bottom: -5px;
 
     cursor: nwse-resize;
-
 }
-
 
 /* =====================================================
    RESIZE BUTTON
 ===================================================== */
 
 .devstyle-resize-button {
-
     width: 100%;
 
     height: 34px;
 
     margin-top: 7px;
 
-    border:
-        1px solid #3f3f46;
+    border: 1px solid #3f3f46;
 
     border-radius: 7px;
 
@@ -2140,36 +1587,27 @@ input[type="number"]::-webkit-outer-spin-button {
     font-size: 10px;
 
     font-weight: 600;
-
 }
-
 
 .devstyle-resize-button:hover {
-
     background: #3f3f46;
-
 }
 
-
 .devstyle-resize-button.is-resizing {
-
     background: #3b82f6;
 
     border-color: #3b82f6;
-
 }
 /* =====================================================
    DEVSTYLE - UNIVERSAL LAYOUT INSPECTOR
    Visual DOM / Component Structure
 ===================================================== */
 
-
 /* =====================================================
    LAYOUT TOOLBAR
 ===================================================== */
 
 .devstyle-layout-toolbar {
-
     display: flex;
 
     align-items: center;
@@ -2183,21 +1621,15 @@ input[type="number"]::-webkit-outer-spin-button {
     margin-bottom: 8px;
 
     box-sizing: border-box;
-
 }
 
-
 .devstyle-layout-toolbar-info {
-
     min-width: 0;
 
     flex: 1;
-
 }
 
-
 .devstyle-layout-title {
-
     color: #ffffff;
 
     font-size: 10px;
@@ -2205,12 +1637,9 @@ input[type="number"]::-webkit-outer-spin-button {
     font-weight: 600;
 
     line-height: 1.2;
-
 }
 
-
 .devstyle-layout-subtitle {
-
     margin-top: 3px;
 
     color: #71717a;
@@ -2218,16 +1647,13 @@ input[type="number"]::-webkit-outer-spin-button {
     font-size: 8px;
 
     line-height: 1.2;
-
 }
-
 
 /* =====================================================
    SHOW / HIDE BUTTON
 ===================================================== */
 
 .devstyle-layout-show-button {
-
     display: flex;
 
     align-items: center;
@@ -2259,34 +1685,25 @@ input[type="number"]::-webkit-outer-spin-button {
     font-weight: 600;
 
     box-sizing: border-box;
-
 }
-
 
 .devstyle-layout-show-button:hover {
-
     background: #3f3f46;
-
 }
 
-
 .devstyle-layout-show-button.is-active {
-
     background: #ffffff;
 
     border-color: #ffffff;
 
     color: #18181b;
-
 }
-
 
 /* =====================================================
    LAYOUT TREE CONTAINER
 ===================================================== */
 
 .devstyle-layout-tree {
-
     width: 100%;
 
     max-height: 330px;
@@ -2304,67 +1721,49 @@ input[type="number"]::-webkit-outer-spin-button {
     background: #141416;
 
     box-sizing: border-box;
-
 }
-
 
 /* =====================================================
    TREE SCROLLBAR
 ===================================================== */
 
 .devstyle-layout-tree::-webkit-scrollbar {
-
     width: 5px;
 
     height: 5px;
-
 }
-
 
 .devstyle-layout-tree::-webkit-scrollbar-track {
-
     background: transparent;
-
 }
 
-
 .devstyle-layout-tree::-webkit-scrollbar-thumb {
-
     background: #3f3f46;
 
     border-radius: 10px;
-
 }
-
 
 .devstyle-layout-tree::-webkit-scrollbar-thumb:hover {
-
     background: #52525b;
-
 }
-
 
 /* =====================================================
    TREE NODE
 ===================================================== */
 
 .devstyle-layout-tree-node {
-
     position: relative;
 
     min-width: 0;
 
     box-sizing: border-box;
-
 }
-
 
 /* =====================================================
    TREE ROW
 ===================================================== */
 
 .devstyle-layout-tree-row {
-
     position: relative;
 
     display: flex;
@@ -2394,58 +1793,41 @@ input[type="number"]::-webkit-outer-spin-button {
     transition:
         background 0.12s ease,
         border-color 0.12s ease;
-
 }
 
-
 .devstyle-layout-tree-row:hover {
-
     background: #202023;
 
     border-color: #3f3f46;
-
 }
-
 
 /* =====================================================
    ROOT NODE
 ===================================================== */
 
-.devstyle-layout-tree-node[data-layout-depth="0"]
-.devstyle-layout-tree-row {
-
+.devstyle-layout-tree-node[data-layout-depth="0"] .devstyle-layout-tree-row {
     min-height: 31px;
 
     background: #202023;
 
     border-color: #3f3f46;
-
 }
 
-
-.devstyle-layout-tree-node[data-layout-depth="0"]
-.devstyle-layout-tree-row:hover {
-
+.devstyle-layout-tree-node[data-layout-depth="0"] .devstyle-layout-tree-row:hover {
     background: #27272a;
-
 }
-
 
 /* =====================================================
    TREE CONNECTOR
 ===================================================== */
 
 .devstyle-layout-tree-children {
-
     position: relative;
 
     margin-left: 8px;
-
 }
 
-
 .devstyle-layout-tree-children::before {
-
     content: "";
 
     position: absolute;
@@ -2459,16 +1841,13 @@ input[type="number"]::-webkit-outer-spin-button {
     width: 1px;
 
     background: #2f2f33;
-
 }
-
 
 /* =====================================================
    TREE ARROW
 ===================================================== */
 
 .devstyle-layout-tree-arrow {
-
     display: flex;
 
     align-items: center;
@@ -2486,16 +1865,13 @@ input[type="number"]::-webkit-outer-spin-button {
     font-size: 8px;
 
     line-height: 1;
-
 }
-
 
 /* =====================================================
    HTML TAG
 ===================================================== */
 
 .devstyle-layout-tree-tag {
-
     flex-shrink: 0;
 
     color: #a1a1aa;
@@ -2507,16 +1883,13 @@ input[type="number"]::-webkit-outer-spin-button {
     font-weight: 600;
 
     line-height: 1;
-
 }
-
 
 /* =====================================================
    ID / CLASS NAME
 ===================================================== */
 
 .devstyle-layout-tree-name {
-
     min-width: 0;
 
     overflow: hidden;
@@ -2532,16 +1905,13 @@ input[type="number"]::-webkit-outer-spin-button {
     white-space: nowrap;
 
     text-overflow: ellipsis;
-
 }
-
 
 /* =====================================================
    LAYOUT TYPE
 ===================================================== */
 
 .devstyle-layout-tree-type {
-
     flex-shrink: 0;
 
     margin-left: auto;
@@ -2559,16 +1929,13 @@ input[type="number"]::-webkit-outer-spin-button {
     font-size: 7px;
 
     line-height: 1;
-
 }
-
 
 /* =====================================================
    ELEMENT SIZE
 ===================================================== */
 
 .devstyle-layout-tree-size {
-
     flex-shrink: 0;
 
     min-width: 48px;
@@ -2582,129 +1949,79 @@ input[type="number"]::-webkit-outer-spin-button {
     line-height: 1;
 
     text-align: right;
-
 }
-
 
 /* =====================================================
    FLEX ELEMENT
 ===================================================== */
 
-.devstyle-layout-tree-node[data-layout-depth]
-.devstyle-layout-tree-type {
-
+.devstyle-layout-tree-node[data-layout-depth] .devstyle-layout-tree-type {
     white-space: nowrap;
-
 }
-
 
 /* =====================================================
    DEEP ELEMENTS
    Make smaller / quieter as hierarchy increases
 ===================================================== */
 
-.devstyle-layout-tree-node[data-layout-depth="3"]
-.devstyle-layout-tree-row,
-
-.devstyle-layout-tree-node[data-layout-depth="4"]
-.devstyle-layout-tree-row,
-
-.devstyle-layout-tree-node[data-layout-depth="5"]
-.devstyle-layout-tree-row,
-
-.devstyle-layout-tree-node[data-layout-depth="6"]
-.devstyle-layout-tree-row {
-
+.devstyle-layout-tree-node[data-layout-depth="3"] .devstyle-layout-tree-row,
+.devstyle-layout-tree-node[data-layout-depth="4"] .devstyle-layout-tree-row,
+.devstyle-layout-tree-node[data-layout-depth="5"] .devstyle-layout-tree-row,
+.devstyle-layout-tree-node[data-layout-depth="6"] .devstyle-layout-tree-row {
     min-height: 23px;
 
     padding-top: 3px;
 
     padding-bottom: 3px;
-
 }
 
-
-.devstyle-layout-tree-node[data-layout-depth="4"]
-.devstyle-layout-tree-type,
-
-.devstyle-layout-tree-node[data-layout-depth="5"]
-.devstyle-layout-tree-type,
-
-.devstyle-layout-tree-node[data-layout-depth="6"]
-.devstyle-layout-tree-type {
-
+.devstyle-layout-tree-node[data-layout-depth="4"] .devstyle-layout-tree-type,
+.devstyle-layout-tree-node[data-layout-depth="5"] .devstyle-layout-tree-type,
+.devstyle-layout-tree-node[data-layout-depth="6"] .devstyle-layout-tree-type {
     display: none;
-
 }
 
-
-.devstyle-layout-tree-node[data-layout-depth="4"]
-.devstyle-layout-tree-size,
-
-.devstyle-layout-tree-node[data-layout-depth="5"]
-.devstyle-layout-tree-size,
-
-.devstyle-layout-tree-node[data-layout-depth="6"]
-.devstyle-layout-tree-size {
-
+.devstyle-layout-tree-node[data-layout-depth="4"] .devstyle-layout-tree-size,
+.devstyle-layout-tree-node[data-layout-depth="5"] .devstyle-layout-tree-size,
+.devstyle-layout-tree-node[data-layout-depth="6"] .devstyle-layout-tree-size {
     display: none;
-
 }
 
-
-.devstyle-layout-tree-node[data-layout-depth="4"]
-.devstyle-layout-tree-tag,
-
-.devstyle-layout-tree-node[data-layout-depth="5"]
-.devstyle-layout-tree-tag,
-
-.devstyle-layout-tree-node[data-layout-depth="6"]
-.devstyle-layout-tree-tag {
-
+.devstyle-layout-tree-node[data-layout-depth="4"] .devstyle-layout-tree-tag,
+.devstyle-layout-tree-node[data-layout-depth="5"] .devstyle-layout-tree-tag,
+.devstyle-layout-tree-node[data-layout-depth="6"] .devstyle-layout-tree-tag {
     color: #71717a;
-
 }
-
 
 /* =====================================================
    FLEX CHILDREN
 ===================================================== */
 
 .devstyle-layout-children-flex {
-
     display: block;
-
 }
-
 
 /* =====================================================
    GRID CHILDREN
 ===================================================== */
 
 .devstyle-layout-children-grid {
-
     display: block;
-
 }
-
 
 /* =====================================================
    NORMAL / BLOCK CHILDREN
 ===================================================== */
 
 .devstyle-layout-children-normal {
-
     display: block;
-
 }
-
 
 /* =====================================================
    FOOTER
 ===================================================== */
 
 .devstyle-layout-footer {
-
     display: flex;
 
     align-items: center;
@@ -2717,8 +2034,7 @@ input[type="number"]::-webkit-outer-spin-button {
 
     margin-top: 6px;
 
-    padding:
-        0 2px;
+    padding: 0 2px;
 
     color: #52525b;
 
@@ -2727,16 +2043,11 @@ input[type="number"]::-webkit-outer-spin-button {
     line-height: 1.3;
 
     box-sizing: border-box;
-
 }
-
 
 .devstyle-layout-footer span {
-
     min-width: 0;
-
 }
-
 
 /* =====================================================
    LAYOUT PAGE OVERLAY
@@ -2744,7 +2055,6 @@ input[type="number"]::-webkit-outer-spin-button {
 ===================================================== */
 
 #devstyle-layout-overlay {
-
     position: fixed;
 
     top: 0;
@@ -2760,75 +2070,55 @@ input[type="number"]::-webkit-outer-spin-button {
     pointer-events: none;
 
     overflow: hidden;
-
 }
-
 
 /* =====================================================
    LAYOUT OVERLAY ELEMENT
 ===================================================== */
 
 .devstyle-layout-overlay-element {
-
     position: fixed;
 
     box-sizing: border-box;
 
     pointer-events: none;
 
-    border:
-        1px solid rgba(59, 130, 246, 0.55);
+    border: 1px solid rgba(59, 130, 246, 0.55);
 
-    background:
-        rgba(59, 130, 246, 0.025);
-
+    background: rgba(59, 130, 246, 0.025);
 }
-
 
 /* =====================================================
    ROOT OVERLAY
 ===================================================== */
 
 .devstyle-layout-overlay-element[data-depth="0"] {
-
     border-width: 3px;
 
-    border-color:
-        rgba(59, 130, 246, 0.9);
+    border-color: rgba(59, 130, 246, 0.9);
 
-    background:
-        rgba(59, 130, 246, 0.035);
-
+    background: rgba(59, 130, 246, 0.035);
 }
-
 
 /* =====================================================
    SECOND LEVEL
 ===================================================== */
 
 .devstyle-layout-overlay-element[data-depth="1"] {
-
     border-width: 2px;
 
-    border-color:
-        rgba(59, 130, 246, 0.72);
-
+    border-color: rgba(59, 130, 246, 0.72);
 }
-
 
 /* =====================================================
    THIRD LEVEL
 ===================================================== */
 
 .devstyle-layout-overlay-element[data-depth="2"] {
-
     border-width: 1px;
 
-    border-color:
-        rgba(59, 130, 246, 0.55);
-
+    border-color: rgba(59, 130, 246, 0.55);
 }
-
 
 /* =====================================================
    DEEP ELEMENTS
@@ -2838,23 +2128,18 @@ input[type="number"]::-webkit-outer-spin-button {
 .devstyle-layout-overlay-element[data-depth="4"],
 .devstyle-layout-overlay-element[data-depth="5"],
 .devstyle-layout-overlay-element[data-depth="6"] {
-
     border-width: 1px;
 
-    border-color:
-        rgba(59, 130, 246, 0.30);
+    border-color: rgba(59, 130, 246, 0.3);
 
     background: transparent;
-
 }
-
 
 /* =====================================================
    LAYOUT OVERLAY LABEL
 ===================================================== */
 
 .devstyle-layout-overlay-label {
-
     position: absolute;
 
     top: -1px;
@@ -2871,16 +2156,13 @@ input[type="number"]::-webkit-outer-spin-button {
 
     height: 18px;
 
-    padding:
-        0 5px;
+    padding: 0 5px;
 
     overflow: hidden;
 
-    border-radius:
-        3px 3px 3px 0;
+    border-radius: 3px 3px 3px 0;
 
-    background:
-        rgba(24, 24, 27, 0.92);
+    background: rgba(24, 24, 27, 0.92);
 
     color: #ffffff;
 
@@ -2893,84 +2175,56 @@ input[type="number"]::-webkit-outer-spin-button {
     white-space: nowrap;
 
     text-overflow: ellipsis;
-
 }
-
 
 /* =====================================================
    HIDE LABELS FOR DEEP ELEMENTS
 ===================================================== */
 
-.devstyle-layout-overlay-element[data-depth="3"]
-.devstyle-layout-overlay-label,
-
-.devstyle-layout-overlay-element[data-depth="4"]
-.devstyle-layout-overlay-label,
-
-.devstyle-layout-overlay-element[data-depth="5"]
-.devstyle-layout-overlay-label,
-
-.devstyle-layout-overlay-element[data-depth="6"]
-.devstyle-layout-overlay-label {
-
+.devstyle-layout-overlay-element[data-depth="3"] .devstyle-layout-overlay-label,
+.devstyle-layout-overlay-element[data-depth="4"] .devstyle-layout-overlay-label,
+.devstyle-layout-overlay-element[data-depth="5"] .devstyle-layout-overlay-label,
+.devstyle-layout-overlay-element[data-depth="6"] .devstyle-layout-overlay-label {
     display: none;
-
 }
-
 
 /* =====================================================
    DIMENSION LABEL
 ===================================================== */
 
 .devstyle-layout-overlay-size {
-
     color: #a1a1aa;
 
     font-size: 7px;
-
 }
-
 
 /* =====================================================
    HOVERED LAYOUT ELEMENT
 ===================================================== */
 
 .devstyle-layout-overlay-element.is-layout-hovered {
+    border: 2px solid #ffffff;
 
-    border:
-        2px solid #ffffff;
-
-    background:
-        rgba(255, 255, 255, 0.04);
-
+    background: rgba(255, 255, 255, 0.04);
 }
-
 
 /* =====================================================
    SMALL ELEMENTS
 ===================================================== */
 
 .devstyle-layout-overlay-element.is-layout-small {
-
     background: transparent;
-
 }
 
-
-.devstyle-layout-overlay-element.is-layout-small
-.devstyle-layout-overlay-label {
-
+.devstyle-layout-overlay-element.is-layout-small .devstyle-layout-overlay-label {
     display: none;
-
 }
-
 
 /* =====================================================
    LAYOUT HIGHLIGHT
 ===================================================== */
 
 #devstyle-layout-highlight {
-
     position: fixed;
 
     z-index: 2147483646;
@@ -2979,143 +2233,83 @@ input[type="number"]::-webkit-outer-spin-button {
 
     box-sizing: border-box;
 
-    border:
-        2px solid #ffffff;
+    border: 2px solid #ffffff;
 
-    background:
-        rgba(255, 255, 255, 0.06);
-
+    background: rgba(255, 255, 255, 0.06);
 }
-
 
 /* =====================================================
    RESPONSIVE LAYOUT INSPECTOR
 ===================================================== */
 
 @container (max-width: 339px) {
-
-    #devstyle-panel
-    .devstyle-layout-tree {
-
+    #devstyle-panel .devstyle-layout-tree {
         max-height: 280px;
 
         padding: 4px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-layout-tree-row {
-
+    #devstyle-panel .devstyle-layout-tree-row {
         min-height: 24px;
 
-        padding:
-            3px 5px;
+        padding: 3px 5px;
 
         gap: 4px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-layout-tree-tag,
-
-    #devstyle-panel
-    .devstyle-layout-tree-name {
-
+    #devstyle-panel .devstyle-layout-tree-tag,
+    #devstyle-panel .devstyle-layout-tree-name {
         font-size: 7px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-layout-tree-type {
-
+    #devstyle-panel .devstyle-layout-tree-type {
         font-size: 6px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-layout-tree-size {
-
+    #devstyle-panel .devstyle-layout-tree-size {
         min-width: 40px;
 
         font-size: 6px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-layout-title {
-
+    #devstyle-panel .devstyle-layout-title {
         font-size: 9px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-layout-subtitle {
-
+    #devstyle-panel .devstyle-layout-subtitle {
         font-size: 7px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-layout-show-button {
-
+    #devstyle-panel .devstyle-layout-show-button {
         width: 50px;
 
         height: 25px;
 
         font-size: 8px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-layout-footer {
-
+    #devstyle-panel .devstyle-layout-footer {
         font-size: 6px;
-
     }
-
 }
-
 
 /* =====================================================
    VERY SMALL PANEL
 ===================================================== */
 
 @container (max-width: 289px) {
-
-    #devstyle-panel
-    .devstyle-layout-tree {
-
+    #devstyle-panel .devstyle-layout-tree {
         max-height: 240px;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-layout-tree-type,
-
-    #devstyle-panel
-    .devstyle-layout-tree-size {
-
+    #devstyle-panel .devstyle-layout-tree-type,
+    #devstyle-panel .devstyle-layout-tree-size {
         display: none;
-
     }
 
-
-    #devstyle-panel
-    .devstyle-layout-show-button {
-
+    #devstyle-panel .devstyle-layout-show-button {
         width: 46px;
 
         height: 23px;
-
     }
-
 }
