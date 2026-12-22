@@ -28,5 +28,6 @@
     "category-tracking.js",
     "box-model.js",
     "move.js",
-    "resize.js"
+    "resize.js",
+    "measure.js"
 ]

@@ -3177,3 +3177,133 @@
     opacity: 0.4;
     cursor: default;
 }
+
+/* =====================================================
+   MEASURE TOOL
+===================================================== */
+
+#devstyle-measure {
+    position: fixed;
+    inset: 0;
+    z-index: 2147483646;
+    pointer-events: none;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+#devstyle-measure > * {
+    position: absolute;
+    box-sizing: border-box;
+}
+
+.devstyle-measure-selected {
+    outline: 1px solid #3b82f6;
+}
+
+.devstyle-measure-target {
+    outline: 1px dashed #f43f5e;
+}
+
+.devstyle-measure-line {
+    background: #f43f5e;
+}
+
+.devstyle-measure-line.is-horizontal {
+    height: 1px;
+}
+
+.devstyle-measure-line.is-vertical {
+    width: 1px;
+}
+
+/* End caps */
+.devstyle-measure-line::before,
+.devstyle-measure-line::after {
+    content: "";
+    position: absolute;
+    background: #f43f5e;
+}
+
+.devstyle-measure-line.is-horizontal::before,
+.devstyle-measure-line.is-horizontal::after {
+    top: -3px;
+    width: 1px;
+    height: 7px;
+}
+
+.devstyle-measure-line.is-horizontal::before {
+    left: 0;
+}
+.devstyle-measure-line.is-horizontal::after {
+    right: 0;
+}
+
+.devstyle-measure-line.is-vertical::before,
+.devstyle-measure-line.is-vertical::after {
+    left: -3px;
+    width: 7px;
+    height: 1px;
+}
+
+.devstyle-measure-line.is-vertical::before {
+    top: 0;
+}
+.devstyle-measure-line.is-vertical::after {
+    bottom: 0;
+}
+
+.devstyle-measure-label {
+    transform: translate(-50%, -50%);
+    padding: 2px 5px;
+    border-radius: 4px;
+    background: #f43f5e;
+    color: #ffffff;
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.devstyle-measure-label.is-margin {
+    background: #c2410c;
+}
+
+.devstyle-measure-label.is-padding {
+    background: #15803d;
+}
+
+.devstyle-measure-label.is-size {
+    background: #2563eb;
+}
+
+/* Padding / margin areas drawn as thick translucent borders. */
+.devstyle-measure-margin {
+    border-style: solid;
+    border-color: rgba(249, 115, 22, 0.25);
+}
+
+.devstyle-measure-padding {
+    border-style: solid;
+    border-color: rgba(34, 197, 94, 0.25);
+}
+
+#devstyle-measure.is-pinned .devstyle-measure-target {
+    outline-style: solid;
+}
+
+/* Dashed guides extend the selected element's edges in diagonal measurements. */
+.devstyle-measure-line.is-guide {
+    background: transparent;
+}
+
+.devstyle-measure-line.is-guide.is-horizontal {
+    border-top: 1px dashed rgba(244, 63, 94, 0.7);
+}
+
+.devstyle-measure-line.is-guide.is-vertical {
+    border-left: 1px dashed rgba(244, 63, 94, 0.7);
+}
+
+.devstyle-measure-line.is-guide::before,
+.devstyle-measure-line.is-guide::after {
+    display: none;
+}

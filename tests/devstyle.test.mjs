@@ -837,6 +837,61 @@ test("shadow builder: presets, layers, sliders, inset, undo and Tailwind export"
     assert.equal(await page.locator("[data-shadow-layer]").count(), 3);
 });
 
+test("measure tool: Alt+hover distances, own spacing, Alt+click to pin, Esc to clear", async () => {
+    await freshPage();
+    await select("#title");
+    await page.locator(".devstyle-brand").click();
+
+    const rect = (sel) =>
+        page
+            .locator(sel)
+            .first()
+            .evaluate((el) => el.getBoundingClientRect().toJSON());
+    const title = await rect("#title");
+    const card = await rect(".card");
+    const labels = () => page.locator("#devstyle-measure .devstyle-measure-label").allInnerTexts();
+
+    // Hover the card with Alt: the vertical gap between the two.
+    await page.mouse.move(card.left + 150, card.top + 5);
+    await page.keyboard.down("Alt");
+    await page.mouse.move(card.left + 160, card.top + 6);
+    const gap = Math.round((card.top - title.bottom) * 10) / 10;
+    assert.ok((await labels()).includes(String(gap)), `${await labels()} vs ${gap}`);
+
+    // Hover the selected element itself: its margin and size.
+    await page.mouse.move(title.left + 5, title.top + 5);
+    const own = await labels();
+    assert.ok(
+        own.some((l) => /×/.test(l)),
+        own.join(" | "),
+    );
+    assert.ok(own.includes(String(gap)), "h1 margin-bottom shown");
+
+    // Releasing Alt clears it.
+    await page.keyboard.up("Alt");
+    assert.equal(await page.locator("#devstyle-measure").count(), 0);
+
+    // Alt+click pins it; links don't navigate.
+    await page.keyboard.down("Alt");
+    await page.mouse.move(card.left + 150, card.top + 5);
+    const ctaBox = await rect("#cta");
+    await page.mouse.click(ctaBox.left + 5, ctaBox.top + 5);
+    await page.keyboard.up("Alt");
+    assert.equal(await page.locator("#devstyle-measure.is-pinned").count(), 1);
+    assert.equal(await page.evaluate(() => location.hash), "");
+
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator("#devstyle-measure").count(), 0);
+
+    // Not active while picking an element.
+    await page.keyboard.press("h");
+    await page.keyboard.down("Alt");
+    await page.mouse.move(card.left + 150, card.top + 5);
+    assert.equal(await page.locator("#devstyle-measure").count(), 0);
+    await page.keyboard.up("Alt");
+    await page.keyboard.press("Escape");
+});
+
 test("no errors were thrown by the page or DevStyle", async () => {
     await page.waitForTimeout(300);
     assert.deepEqual(errors, []);

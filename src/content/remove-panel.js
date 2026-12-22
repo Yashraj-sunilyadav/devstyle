@@ -90,6 +90,8 @@ function removePanel() {
     // (showEditor puts it back when it re-renders.)
     clearForcedState();
 
+    clearMeasure();
+
     panel.remove();
 
     panel = null;

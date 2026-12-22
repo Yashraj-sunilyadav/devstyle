@@ -5,6 +5,7 @@
 // H = Select another element
 // ESC = Cancel current mode
 // Ctrl/Cmd+Z = Undo, Ctrl/Cmd+Shift+Z or Ctrl+Y = Redo
+// Alt + hover = Measure (see measure.js)
 // =====================================================
 
 document.addEventListener(
