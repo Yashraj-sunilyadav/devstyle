@@ -6,12 +6,13 @@
 
 Select an element. Change the CSS. See the result instantly.
 
+![Version](https://img.shields.io/badge/version-2.1.0-black)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-blue)
 ![Status](https://img.shields.io/badge/status-active%20development-yellow)
 ![License](https://img.shields.io/badge/license-MIT-green)
 ![Chrome](https://img.shields.io/badge/Chrome-Extension-4285F4?logo=googlechrome&logoColor=white)
 
-[View on GitHub](#) · [Report a Bug](#-contributing) · [Request a Feature](#-contributing)
+[View on GitHub](https://github.com/Yashraj-sunilyadav/devstyle) · [Report a Bug](https://github.com/Yashraj-sunilyadav/devstyle/issues/new?labels=bug) · [Request a Feature](https://github.com/Yashraj-sunilyadav/devstyle/issues/new?labels=enhancement)
 
 </div>
 
@@ -20,7 +21,10 @@ Select an element. Change the CSS. See the result instantly.
 > **Don't guess the CSS value. See it.**
 > DevStyle is a Chrome extension that brings a visual CSS editing workflow directly onto any webpage. Select an element, inspect its layout, modify styles in real time, move or resize it visually, and copy the resulting CSS.
 
-<!-- Add a real screenshot or GIF here once available — this is the single highest-impact addition for a README like this. -->
+<!--
+  TODO: record a 10–15 second GIF and save it as docs/demo.gif, then uncomment the line below.
+  Suggested flow: Ctrl+Shift+E → click a card → drag width → change color → Ctrl+Z → Copy CSS.
+-->
 <!-- ![DevStyle demo](docs/demo.gif) -->
 
 ## 📚 Table of Contents
@@ -73,7 +77,10 @@ flowchart TD
 | ▦ Grid Inspector | ✅ | Inspect and edit CSS Grid layouts |
 | 🌐 Universal Layout Inspector | 🚧 | Visual hierarchy for component structure |
 | 🔍 CSS Property Search | ✅ | Quickly find CSS properties |
-| 📋 Copy CSS | ✅ | Copy your changes as CSS |
+| 🕘 Undo / Redo & Reset | ✅ | Step back through edits, reset a property, an element or the whole page |
+| 📋 Copy CSS | ✅ | Copy only your changes as a ready-to-paste CSS rule |
+| 📋 Copy All | ✅ | Export every edited element as one stylesheet |
+| 🛡️ Style isolation | ✅ | Panel lives in a Shadow DOM, so websites can't break its look |
 | ⌨️ Keyboard Shortcuts | ✅ | Fast keyboard-driven workflow |
 | 🎨 Design System Generator | 🔜 | Analyze and generate website design systems |
 
@@ -257,10 +264,36 @@ Target coverage: Flexbox, CSS Grid, block/inline layout, absolute/fixed/sticky p
 </details>
 
 <details>
+<summary><strong>🕘 Undo, Redo & Reset</strong></summary>
+<br>
+
+Every edit is recorded — inputs, colors, box model, moving and resizing. Typing in one field or one drag counts as a single step.
+
+- **Undo / Redo** with the footer buttons or `Ctrl+Z` / `Ctrl+Shift+Z`
+- **Changes** section lists each changed property (`old → new`) with its own ↺ reset
+- **Reset element** restores the element's original inline styles, including ones the site set itself
+- **Reset all changes on this page** from the Changes section
+- Other edited elements are listed there too — click one to jump to it
+
+</details>
+
+<details>
 <summary><strong>🔍 CSS Property Search & 📋 Copy CSS</strong></summary>
 <br>
 
 Search directly for a property (`padding`, `font-size`, `border-radius`, `display`, `width`, ...) instead of opening every category manually.
+
+**Copy CSS** copies only the properties you changed, wrapped in a selector that matches just that element:
+
+```css
+/* DevStyle: <p> .intro */
+main > p.intro:nth-of-type(2) {
+    width: 120px;
+    color: #e11d48;
+}
+```
+
+**Copy all** exports every element you edited on the page as one stylesheet.
 
 ```mermaid
 flowchart LR
@@ -281,6 +314,10 @@ flowchart LR
 | `H` | `H` | Select another element |
 | `M` | `M` | Move selected element |
 | `Esc` | `Esc` | Cancel the active mode |
+| `Ctrl + Z` | `Cmd + Z` | Undo the last change |
+| `Ctrl + Shift + Z` / `Ctrl + Y` | `Cmd + Shift + Z` | Redo |
+
+Letter shortcuts are ignored while you type in a field and never fire together with `Ctrl`, `Cmd` or `Alt`.
 
 Shortcuts are designed to keep the workflow inside the webpage rather than forcing repeated mouse interaction with the extension panel.
 
@@ -393,38 +430,62 @@ flowchart TD
 
 ## 🏗️ Project Structure
 
-DevStyle is a **Manifest V3** Chrome extension.
+DevStyle is a **Manifest V3** Chrome extension. Source lives in `src/`; `npm run build` produces the loadable extension in `dist/`.
 
 ```
-DevStyle/
-├── manifest.json      # Chrome extension configuration
-├── background.js      # Extension background / service worker
-├── content.js          # Inspector, editor and webpage interaction
-├── content.css         # DevStyle interface styling
-├── popup.html          # Extension popup structure
-├── popup.css           # Popup styling
-├── popup.js             # Popup interactions
-└── icons/
-    ├── icon16.png
-    ├── icon32.png
-    ├── icon48.png
-    └── icon128.png
+devstyle/
+├── src/
+│   ├── manifest.json         # Extension configuration (activeTab + scripting)
+│   ├── background.js         # Injects DevStyle on demand (toolbar / Ctrl+Shift+E)
+│   ├── popup.html / .css / .js
+│   ├── icons/
+│   └── content/              # The in-page editor, one file per feature
+│       ├── build-order.json  # Order the files are joined in
+│       ├── state.js          # Shared state + Shadow DOM UI root
+│       ├── changes.js        # Change tracker, undo/redo, reset
+│       ├── inspector.js      # Hover + click to select
+│       ├── editor.js         # Panel markup
+│       ├── render-properties.js, categories.js, flex.js, grid.js
+│       ├── layout-inspector.js, box-model.js, move.js, resize.js
+│       ├── property-inputs.js, search.js, panel-drag.js, copy-css.js
+│       └── content.css       # Panel styles (loaded inside the shadow root)
+├── scripts/build.mjs         # Builds dist/
+├── tests/                    # Playwright end-to-end tests
+└── dist/                     # Build output (not committed)
 ```
+
+The content files share one scope: the build joins them in `build-order.json` order and wraps them in a single function, so nothing leaks into the page.
 
 ---
 
 ## 📥 Installation
 
-DevStyle is not yet published on the Chrome Web Store. Load it manually in developer mode:
+DevStyle is not yet published on the Chrome Web Store. Build it and load it in developer mode:
 
-1. Clone or download this repository.
+1. Clone the repository and build it (needs [Node.js](https://nodejs.org) 18+):
    ```bash
-   git clone https://github.com/<your-username>/DevStyle.git
+   git clone https://github.com/Yashraj-sunilyadav/devstyle.git
+   cd devstyle
+   npm install
+   npm run build
    ```
 2. Open Chrome and go to `chrome://extensions`.
 3. Toggle on **Developer mode** (top-right corner).
-4. Click **Load unpacked** and select the `DevStyle/` folder.
-5. Pin the DevStyle icon to your toolbar and press `Ctrl+Shift+E` (`Cmd+Shift+E` on macOS) on any page to start.
+4. Click **Load unpacked** and select the **`dist/`** folder.
+5. Pin the DevStyle icon and press `Ctrl+Shift+E` (`Cmd+Shift+E` on macOS) on any website to start.
+
+After changing anything in `src/`, run `npm run build` again and click the reload icon on the DevStyle card in `chrome://extensions`.
+
+### Development
+
+| Command | What it does |
+|---|---|
+| `npm run build` | Build the extension into `dist/` |
+| `npm test` | Build, then run the end-to-end tests in Chrome |
+| `npm run lint` | ESLint (including the built bundle, which catches undefined functions) |
+| `npm run format` | Format with Prettier |
+
+Tests use Playwright with a local Chrome; set `CHROME_PATH` if Chrome isn't at `/usr/bin/google-chrome`.
 
 ---
 
@@ -432,10 +493,10 @@ DevStyle is not yet published on the Chrome Web Store. Load it manually in devel
 
 Ideas, feedback, bug reports, and contributions are welcome.
 
-1. **Open an issue** — describe the problem or idea.
+1. **[Open an issue](https://github.com/Yashraj-sunilyadav/devstyle/issues/new)** — describe the problem or idea.
 2. **Include repro steps** for bugs when possible.
 3. **Suggest improvements** you'd like to see.
-4. **Submit a pull request** if you want to contribute code.
+4. **Submit a pull request** if you want to contribute code. Please run `npm test` and `npm run lint` first.
 
 ---
 
@@ -448,6 +509,12 @@ If DevStyle is useful to you:
 - 💡 Suggest features
 - 🔧 Contribute code
 - 📣 Share it with other frontend developers
+
+---
+
+## 📄 License
+
+[MIT](LICENSE) © Yashraj Yadav
 
 ---
 
