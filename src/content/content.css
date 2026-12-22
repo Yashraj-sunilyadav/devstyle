@@ -2513,3 +2513,288 @@
 .devstyle-reset-all:hover {
     background: #450a0a;
 }
+
+/* =====================================================
+   LAYOUT TREE INDENT
+   (set here instead of inline style="" so a strict
+   Content-Security-Policy can't block it)
+===================================================== */
+
+.devstyle-layout-tree-node[data-layout-depth="1"] {
+    margin-left: 8px;
+}
+.devstyle-layout-tree-node[data-layout-depth="2"] {
+    margin-left: 16px;
+}
+.devstyle-layout-tree-node[data-layout-depth="3"] {
+    margin-left: 24px;
+}
+.devstyle-layout-tree-node[data-layout-depth="4"] {
+    margin-left: 32px;
+}
+.devstyle-layout-tree-node[data-layout-depth="5"] {
+    margin-left: 40px;
+}
+.devstyle-layout-tree-node[data-layout-depth="6"] {
+    margin-left: 48px;
+}
+
+/* =====================================================
+   EXPORT FORMAT SWITCH
+===================================================== */
+
+.devstyle-export-formats {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 6px;
+    padding: 2px;
+    border-radius: 8px;
+    background: #27272a;
+}
+
+.devstyle-export-formats button {
+    flex: 1;
+    height: 24px;
+    border: none;
+    border-radius: 6px;
+    background: transparent;
+    color: #a1a1aa;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.devstyle-export-formats button:hover {
+    color: #ffffff;
+}
+
+.devstyle-export-formats button.is-active {
+    background: #3f3f46;
+    color: #ffffff;
+}
+
+/* =====================================================
+   COLOR FIELD: EYEDROPPER, SWATCHES, INVALID
+===================================================== */
+
+.devstyle-eyedropper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border: 1px solid #3f3f46;
+    border-radius: 7px;
+    background: #27272a;
+    color: #d4d4d8;
+    cursor: pointer;
+}
+
+.devstyle-eyedropper:hover {
+    background: #3f3f46;
+    color: #ffffff;
+}
+
+.devstyle-field input[type="text"].is-invalid {
+    border-color: #dc2626;
+}
+
+.devstyle-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 7px;
+}
+
+.devstyle-swatches:empty {
+    display: none;
+}
+
+.devstyle-swatch {
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 50%;
+    background: var(--swatch);
+    cursor: pointer;
+}
+
+.devstyle-swatch:hover {
+    transform: scale(1.15);
+    border-color: #ffffff;
+}
+
+/* =====================================================
+   CONTRAST CHECKER
+===================================================== */
+
+.devstyle-contrast {
+    margin: -2px 0 12px;
+    padding: 8px 10px;
+    border: 1px solid #27272a;
+    border-radius: 8px;
+    background: #1f1f23;
+    font-size: 11px;
+}
+
+.devstyle-contrast:empty {
+    display: none;
+}
+
+.devstyle-contrast-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.devstyle-contrast-label {
+    color: #a1a1aa;
+}
+
+.devstyle-contrast-ratio {
+    flex: 1;
+    color: #ffffff;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.devstyle-contrast-badge {
+    padding: 2px 6px;
+    border-radius: 999px;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.devstyle-contrast-badge.is-pass {
+    background: #14532d;
+    color: #86efac;
+}
+
+.devstyle-contrast-badge.is-fail {
+    background: #450a0a;
+    color: #fca5a5;
+}
+
+.devstyle-contrast-note {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    margin-top: 5px;
+    color: #71717a;
+    font-size: 10px;
+}
+
+.devstyle-contrast-chip {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    flex-shrink: 0;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+    background: var(--swatch);
+}
+
+.devstyle-contrast-fix {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    margin-top: 7px;
+    padding: 6px 8px;
+    border: 1px solid #3f3f46;
+    border-radius: 7px;
+    background: #27272a;
+    color: #e4e4e7;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+}
+
+.devstyle-contrast-fix:hover {
+    background: #3f3f46;
+}
+
+/* =====================================================
+   SAVED CHANGES BANNER + TOAST
+===================================================== */
+
+#devstyle-saved-banner,
+#devstyle-toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    z-index: 2147483647;
+    transform: translateX(-50%);
+    box-sizing: border-box;
+    max-width: calc(100vw - 32px);
+    border: 1px solid #3f3f46;
+    border-radius: 12px;
+    background: #18181b;
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+    color: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+#devstyle-saved-banner {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 12px 12px 16px;
+}
+
+.devstyle-saved-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    font-size: 13px;
+}
+
+.devstyle-saved-text span {
+    color: #a1a1aa;
+    font-size: 11px;
+}
+
+.devstyle-saved-actions {
+    display: flex;
+    gap: 6px;
+}
+
+.devstyle-saved-actions button {
+    height: 30px;
+    padding: 0 12px;
+    border: 1px solid #3f3f46;
+    border-radius: 7px;
+    background: #27272a;
+    color: #e4e4e7;
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.devstyle-saved-actions button.is-primary {
+    border-color: #ffffff;
+    background: #ffffff;
+    color: #18181b;
+}
+
+.devstyle-saved-actions button.is-danger {
+    border-color: #7f1d1d;
+    background: transparent;
+    color: #fca5a5;
+}
+
+#devstyle-toast {
+    padding: 10px 16px;
+    font-size: 12px;
+}
+
+.devstyle-changes-saved {
+    margin-top: 6px;
+    padding: 0 2px;
+    color: #71717a;
+    font-size: 10px;
+}

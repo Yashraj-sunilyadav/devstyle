@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.2.0
+
+### Added
+- **Tailwind and React export.** A CSS / Tailwind / React toggle above Copy. Tailwind uses named classes when a value matches the default theme (`w-64`, `text-red-500`, `rounded-lg`) and exact arbitrary values otherwise. React gives a `style={{}}` object with unitless numbers where React expects them. The choice is remembered.
+- **Saved changes.** Edits are saved per page in `chrome.storage.local`. Starting DevStyle on that page later offers Re-apply / Not now / Delete. Re-applied changes are one undo step.
+- **Eyedropper** on every color field (Chrome's EyeDropper API).
+- **Page palette:** swatches of the 12 most used colors on the site.
+- **Contrast checker** for the text color: WCAG ratio against the effective background, AA/AAA badges for normal or large text, and a one-click fix.
+- Color fields accept `rgb()`, `hsl()`, names and `transparent`, and flag invalid values.
+- Tailwind unit tests (42 mappings) and browser tests for every new feature.
+
+### Fixed
+- Transparent backgrounds showed as `#000000` in the color field.
+- The layout tree indented rows with inline `style=""` attributes, which a strict Content-Security-Policy blocks.
+- Removed six unused functions; ESLint now reports 0 warnings.
+
+### Permissions
+- Adds `storage` (no extra install warning).
+
 ## 2.1.0
 
 ### Added

@@ -1,28 +1,4 @@
 // =====================================================
-// RGB TO HEX
-// =====================================================
-
-function rgbToHex(rgb) {
-    if (!rgb || rgb === "transparent") {
-        return "#000000";
-    }
-
-    const values = rgb.match(/\d+/g);
-
-    if (!values || values.length < 3) {
-        return "#000000";
-    }
-
-    return (
-        "#" +
-        values
-            .slice(0, 3)
-            .map((value) => Number(value).toString(16).padStart(2, "0"))
-            .join("")
-    );
-}
-
-// =====================================================
 // ESCAPE HTML
 // =====================================================
 

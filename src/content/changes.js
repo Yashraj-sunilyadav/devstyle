@@ -92,6 +92,7 @@ function applyStyle(element, styles, mergeKey = null) {
 
     if (changes.length) {
         recordHistory(changes, mergeKey);
+        scheduleSave();
     }
 
     updateChangeUI();
@@ -133,11 +134,16 @@ function recordHistory(changes, mergeKey) {
     redoStack.length = 0;
 }
 
-// Writes several values as one undoable step (used by resets).
-function applyInlineValues(list) {
+// Writes several values as one undoable step (used by resets
+// and by re-applying saved changes, which also needs originals).
+function applyInlineValues(list, { rememberOriginals = false } = {}) {
     const changes = [];
 
     for (const { element, prop, value } of list) {
+        if (rememberOriginals) {
+            rememberOriginal(element, prop);
+        }
+
         const before = readInline(element, prop);
 
         if (before.value === value.value && before.priority === value.priority) {
@@ -151,6 +157,7 @@ function applyInlineValues(list) {
 
     if (changes.length) {
         recordHistory(changes, null);
+        scheduleSave();
     }
 
     return changes.length;
@@ -174,6 +181,8 @@ function undoChange() {
 
     redoStack.push(entry);
 
+    scheduleSave();
+
     afterHistoryJump(entry, "Undone");
 }
 
@@ -193,6 +202,8 @@ function redoChange() {
     entry.mergeKey = null;
 
     undoStack.push(entry);
+
+    scheduleSave();
 
     afterHistoryJump(entry, "Redone");
 }
@@ -378,6 +389,8 @@ function renderChangesList(element) {
     }
 
     if (changed.length || otherElements.length) {
+        html += `<div class="devstyle-changes-saved">Saved on this computer for this page. Reset all to forget them.</div>`;
+
         html += `
             <button type="button" class="devstyle-reset-all" id="devstyle-reset-all">
                 Reset all changes on this page
@@ -422,6 +435,8 @@ function updateChangeUI() {
     if (redoButton) redoButton.disabled = redoStack.length === 0;
     if (resetButton) resetButton.disabled = changedCount === 0;
     if (copyAllButton) copyAllButton.disabled = totalElements === 0;
+
+    updateContrast();
 
     const list = uiById("devstyle-changes-list");
 

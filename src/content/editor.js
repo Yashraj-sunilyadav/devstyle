@@ -134,6 +134,12 @@ function showEditor(element) {
                 <button id="devstyle-reset-element" class="devstyle-text-button" title="Undo every change on this element" type="button">Reset element</button>
             </div>
 
+            <div class="devstyle-export-formats" role="group" aria-label="Copy format">
+                <button type="button" data-export-format="css">CSS</button>
+                <button type="button" data-export-format="tailwind">Tailwind</button>
+                <button type="button" data-export-format="react">React</button>
+            </div>
+
             <div class="devstyle-copy-row">
                 <button id="devstyle-copy" class="devstyle-copy" type="button" title="Copy this element's changes as a CSS rule">
                     Copy CSS

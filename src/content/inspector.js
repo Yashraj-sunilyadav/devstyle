@@ -3,9 +3,19 @@
 // IMPORTANT: ONLY ONE LISTENER
 // =====================================================
 
+let exportFormatLoaded = false;
+
 chrome.runtime.onMessage.addListener((message) => {
     if (message.type === "START_INSPECT") {
+        if (!exportFormatLoaded) {
+            exportFormatLoaded = true;
+            loadExportFormat();
+        }
+
         startInspector();
+
+        // Once per page load: offer to re-apply saved changes.
+        offerSavedChanges();
     }
 });
 

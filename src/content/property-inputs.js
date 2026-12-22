@@ -113,13 +113,17 @@ function setupPropertyInputs(element) {
             textInput.value = value;
         });
 
+        // Accepts any CSS color: #hex, rgb(), hsl(), names, transparent.
         textInput.addEventListener("input", () => {
-            const value = textInput.value;
+            const value = textInput.value.trim();
+            const color = parseColor(value);
 
-            if (/^#[0-9A-F]{6}$/i.test(value)) {
+            textInput.classList.toggle("is-invalid", Boolean(value) && !color);
+
+            if (color) {
                 applyStyle(element, { [property]: value }, `input:${property}`);
 
-                colorInput.value = value;
+                colorInput.value = colorToHex(color);
             }
         });
     });

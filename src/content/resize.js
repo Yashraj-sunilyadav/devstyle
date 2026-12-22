@@ -209,7 +209,7 @@ function finishResizeDrag(event) {
 
     try {
         handle.releasePointerCapture(event.pointerId);
-    } catch (error) {
+    } catch {
         // Already released.
     }
 

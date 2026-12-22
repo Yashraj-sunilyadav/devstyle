@@ -156,36 +156,7 @@ function renderProperty(element, property) {
     // =========================================
 
     if (property.type === "color") {
-        const hex = rgbToHex(value);
-
-        return `
-            <div
-                class="devstyle-field"
-                data-property-name="${searchText}"
-            >
-
-                <label>
-                    ${property.label}
-                </label>
-
-                <div class="devstyle-input-row">
-
-                    <input
-                        type="color"
-                        value="${hex}"
-                        data-color-property="${property.property}"
-                    >
-
-                    <input
-                        type="text"
-                        value="${hex}"
-                        data-color-text="${property.property}"
-                    >
-
-                </div>
-
-            </div>
-        `;
+        return renderColorField(element, property, value);
     }
 
     // =========================================

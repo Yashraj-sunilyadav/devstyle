@@ -251,7 +251,7 @@ function finishPointerDrag(event) {
     if (moveOverlay) {
         try {
             moveOverlay.releasePointerCapture(event.pointerId);
-        } catch (error) {
+        } catch {
             // Pointer may already be released.
         }
 

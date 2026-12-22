@@ -6,7 +6,7 @@
 
 Select an element. Change the CSS. See the result instantly.
 
-![Version](https://img.shields.io/badge/version-2.1.0-black)
+![Version](https://img.shields.io/badge/version-2.2.0-black)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-blue)
 ![Status](https://img.shields.io/badge/status-active%20development-yellow)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -79,7 +79,11 @@ flowchart TD
 | 🔍 CSS Property Search | ✅ | Quickly find CSS properties |
 | 🕘 Undo / Redo & Reset | ✅ | Step back through edits, reset a property, an element or the whole page |
 | 📋 Copy CSS | ✅ | Copy only your changes as a ready-to-paste CSS rule |
+| 🌬️ Tailwind & React export | ✅ | Copy changes as Tailwind classes or a React `style={{}}` object |
 | 📋 Copy All | ✅ | Export every edited element as one stylesheet |
+| 💾 Saved changes | ✅ | Edits are saved per page and can be re-applied after a reload |
+| 💧 Eyedropper & page palette | ✅ | Pick any color on screen, or reuse the site's own colors |
+| ♿ Contrast checker | ✅ | Live WCAG AA/AAA check for text, with a one-click fix |
 | 🛡️ Style isolation | ✅ | Panel lives in a Shadow DOM, so websites can't break its look |
 | ⌨️ Keyboard Shortcuts | ✅ | Fast keyboard-driven workflow |
 | 🎨 Design System Generator | 🔜 | Analyze and generate website design systems |
@@ -294,6 +298,35 @@ main > p.intro:nth-of-type(2) {
 ```
 
 **Copy all** exports every element you edited on the page as one stylesheet.
+
+Switch the format with the **CSS / Tailwind / React** toggle above the Copy button (DevStyle remembers your choice):
+
+| Format | Output |
+|---|---|
+| CSS | `p.intro { width: 256px; color: #ef4444; }` |
+| Tailwind | `w-64 text-red-500` |
+| React | `style={{ width: "256px", color: "#ef4444" }}` |
+
+Tailwind values that match the default theme become named classes (`p-4`, `text-sm`, `rounded-lg`, `text-red-500`); anything else becomes an exact arbitrary value (`w-[237px]`, `text-[#1a2b3c]`), so the result always looks the same. Color names follow the Tailwind v3 palette.
+
+</details>
+
+<details>
+<summary><strong>💾 Saved Changes</strong></summary>
+<br>
+
+Your edits are saved for each page (in Chrome's extension storage, on your computer only). Reload the page, start DevStyle again, and it offers to **Re-apply** them, skip them, or **Delete** them. Re-applied changes behave like normal ones: undo, reset and copy all work. "Reset all changes on this page" also forgets the saved copy.
+
+</details>
+
+<details>
+<summary><strong>💧 Colors & ♿ Contrast</strong></summary>
+<br>
+
+- Color fields accept `#hex`, `rgb()`, `hsl()`, color names and `transparent`. Invalid values are outlined in red.
+- **Eyedropper** button picks any color on screen.
+- **Page palette:** swatches of the colors the website already uses, most used first.
+- **Contrast checker** under Font Color shows the WCAG ratio against the real background (including semi-transparent layers), with **AA / AAA** badges for normal or large text. If it fails, a **Use #xxxxxx** button applies the closest color that passes.
 
 ```mermaid
 flowchart LR

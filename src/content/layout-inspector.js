@@ -177,7 +177,6 @@ function renderUniversalLayoutTree(element, depth = 0, maxDepth = 6) {
             class="devstyle-layout-tree-node"
             data-layout-element="true"
             data-layout-depth="${depth}"
-            style="margin-left:${depth * 8}px"
         >
 
 
@@ -366,53 +365,6 @@ function getLayoutElementName(element) {
 }
 
 // =====================================================
-// SELECTOR
-// =====================================================
-
-function getLayoutSelector(element) {
-    let selector = element.tagName.toLowerCase();
-
-    if (element.id) {
-        selector += `#${element.id}`;
-    } else if (typeof element.className === "string" && element.className.trim()) {
-        selector += "." + element.className.trim().split(/\s+/).slice(0, 3).join(".");
-    }
-
-    return selector;
-}
-
-// =====================================================
-// BOX VALUES
-// =====================================================
-
-function formatBoxValues(styles, type) {
-    return [
-        styles[`${type}Top`],
-
-        styles[`${type}Right`],
-
-        styles[`${type}Bottom`],
-
-        styles[`${type}Left`],
-    ].join("  ");
-}
-
-// =====================================================
-// BORDER VALUES
-// =====================================================
-
-function formatBorderValues(styles) {
-    return [
-        styles.borderTopWidth,
-
-        styles.borderRightWidth,
-
-        styles.borderBottomWidth,
-
-        styles.borderLeftWidth,
-    ].join("  ");
-}
-// =====================================================
 // BOOTSTRAP GUTTER OPTIONS
 // =====================================================
 // =====================================================
@@ -499,8 +451,6 @@ function renderUniversalOverlayNode(element, depth, maxDepth) {
     }
 
     const rect = element.getBoundingClientRect();
-
-    const styles = getComputedStyle(element);
 
     const box = document.createElement("div");
 

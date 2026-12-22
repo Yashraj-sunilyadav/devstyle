@@ -6,29 +6,162 @@
 // just that element.
 // =====================================================
 
-async function copyChangedCSS(element) {
-    const rule = buildCSSRule(element);
+// "css" | "tailwind" | "react". Remembered across pages.
+let exportFormat = "css";
 
-    if (!rule) {
+const EXPORT_FORMATS = {
+    css: { label: "CSS", button: "Copy CSS" },
+    tailwind: { label: "Tailwind", button: "Copy Tailwind" },
+    react: { label: "React", button: "Copy React style" },
+};
+
+async function loadExportFormat() {
+    try {
+        const stored = await chrome.storage.local.get("devstyle:exportFormat");
+        const format = stored["devstyle:exportFormat"];
+
+        if (EXPORT_FORMATS[format]) {
+            exportFormat = format;
+        }
+    } catch {
+        // Storage unavailable: keep the default.
+    }
+}
+
+function setExportFormat(format) {
+    if (!EXPORT_FORMATS[format]) {
+        return;
+    }
+
+    exportFormat = format;
+
+    chrome.storage.local.set({ "devstyle:exportFormat": format }).catch(() => {});
+
+    updateExportFormatUI();
+}
+
+function updateExportFormatUI() {
+    panel?.querySelectorAll("[data-export-format]").forEach((button) => {
+        const active = button.dataset.exportFormat === exportFormat;
+
+        button.classList.toggle("is-active", active);
+        button.setAttribute("aria-pressed", String(active));
+    });
+
+    const copyButton = uiById("devstyle-copy");
+
+    if (copyButton) {
+        copyButton.textContent = EXPORT_FORMATS[exportFormat].button;
+    }
+}
+
+function setupExportFormat() {
+    panel.querySelectorAll("[data-export-format]").forEach((button) => {
+        button.addEventListener("click", () => setExportFormat(button.dataset.exportFormat));
+    });
+
+    updateExportFormatUI();
+}
+
+async function copyChangedCSS(element) {
+    const output = buildExport(element, exportFormat, false);
+
+    if (!output) {
         setStatus("No changes to copy yet");
         return;
     }
 
-    await copyText(rule, "CSS copied!");
+    await copyText(output, `${EXPORT_FORMATS[exportFormat].label} copied!`);
 }
 
 async function copyAllChangedCSS() {
-    const rules = getChangedElements().map(buildCSSRule).filter(Boolean);
+    const blocks = getChangedElements()
+        .map((element) => buildExport(element, exportFormat, true))
+        .filter(Boolean);
 
-    if (!rules.length) {
+    if (!blocks.length) {
         setStatus("No changes to copy yet");
         return;
     }
 
+    const label = EXPORT_FORMATS[exportFormat].label;
+
     await copyText(
-        rules.join("\n\n"),
-        `Copied ${rules.length} rule${rules.length === 1 ? "" : "s"}!`,
+        blocks.join("\n\n"),
+        `Copied ${blocks.length} ${label} ${blocks.length === 1 ? "rule" : "rules"}!`,
     );
+}
+
+// withContext: include the selector (used by "Copy all", where
+// several elements are exported together).
+function buildExport(element, format, withContext) {
+    if (format === "tailwind") {
+        return buildTailwindExport(element, withContext);
+    }
+
+    if (format === "react") {
+        return buildReactExport(element, withContext);
+    }
+
+    return buildCSSRule(element);
+}
+
+function buildTailwindExport(element, withContext) {
+    const changed = getChangedProperties(element);
+    const classes = toTailwindClasses(changed);
+
+    if (!classes) {
+        return "";
+    }
+
+    if (!withContext) {
+        return classes;
+    }
+
+    return `/* ${getUniqueSelector(element)} */\n${classes}`;
+}
+
+const REACT_UNITLESS = new Set([
+    "opacity",
+    "z-index",
+    "font-weight",
+    "flex-grow",
+    "flex-shrink",
+    "order",
+    "line-height",
+]);
+
+function toReactKey(prop) {
+    if (prop.startsWith("--")) {
+        return JSON.stringify(prop);
+    }
+
+    return prop.replace(/-([a-z])/g, (_, letter) => letter.toUpperCase());
+}
+
+function toReactValue(prop, value) {
+    if (REACT_UNITLESS.has(prop) && /^-?\d+(\.\d+)?$/.test(value)) {
+        return value;
+    }
+
+    return JSON.stringify(value);
+}
+
+function buildReactExport(element, withContext) {
+    const changed = getChangedProperties(element).filter(({ value }) => value);
+
+    if (!changed.length) {
+        return "";
+    }
+
+    const lines = changed.map(({ prop, value, priority }) => {
+        const note = priority ? " // was !important (not supported inline)" : "";
+        return `    ${toReactKey(prop)}: ${toReactValue(prop, value)},${note}`;
+    });
+
+    const body = ["style={{", ...lines, "}}"].join("\n");
+
+    return withContext ? `// ${getUniqueSelector(element)}\n${body}` : body;
 }
 
 function buildCSSRule(element) {
@@ -49,7 +182,6 @@ function buildCSSRule(element) {
         }
     }
 
-    // getElementName returns escaped HTML; the comment needs plain text.
     const label = getElementLabel(element).replace(/\*\//g, "* /");
 
     return [

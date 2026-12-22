@@ -23,6 +23,10 @@ function setupPanel(element) {
 
     setupHistoryControls(element);
 
+    setupExportFormat();
+
+    setupColorTools(element);
+
     const resizeButton = uiById("devstyle-resize-button");
 
     if (resizeButton) {

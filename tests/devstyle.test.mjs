@@ -17,8 +17,12 @@ after(async () => {
     server?.close();
 });
 
-async function freshPage() {
+async function freshPage({ keepStorage = false } = {}) {
     page?.close();
+    // Saved changes would otherwise carry over between tests.
+    if (!keepStorage) {
+        await worker.evaluate(() => chrome.storage.local.clear());
+    }
     page = await context.newPage();
     page.on("pageerror", (e) => errors.push(e.message));
     // Errors thrown by the content script (an isolated world) don't
@@ -157,7 +161,7 @@ test("Copy all exports every edited element", async () => {
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     assert.match(copied, /#title \{\n {4}height: 80px;\n\}/);
     assert.match(copied, /div\.card \{\n {4}width: 222px;\n\}/);
-    assert.match(await status(), /Copied 2 rules/);
+    assert.match(await status(), /Copied 2 CSS rules/);
 });
 
 test("moving an element is one undo step and leaves static elements alone until dragged", async () => {
@@ -294,6 +298,175 @@ test("closing and reopening after edits keeps working", async () => {
     await select("#title");
     assert.match(await page.locator("#devstyle-change-count").innerText(), /1 element edited/);
     await page.setViewportSize({ width: 1280, height: 720 });
+});
+
+// ---------------------------------------------------------------
+// v2.2 features
+// ---------------------------------------------------------------
+
+const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
+
+async function setNumber(property, value) {
+    await page.locator(`#devstyle-panel input[data-property="${property}"]`).fill(String(value));
+}
+
+test("Tailwind export maps values to theme classes, and the format is remembered", async () => {
+    await freshPage();
+    await select(".card");
+    await openCategory("layout");
+    await setNumber("width", 256);
+    await openCategory("typography");
+    await setNumber("fontSize", 13);
+    await page.locator('#devstyle-panel [data-color-text="color"]').fill("#ef4444");
+    await openCategory("border");
+    await setNumber("borderRadius", 8);
+
+    await page.locator('[data-export-format="tailwind"]').click();
+    assert.equal((await page.locator("#devstyle-copy").innerText()).trim(), "Copy Tailwind");
+    await page.locator("#devstyle-copy").click();
+
+    assert.equal(await clipboard(), "w-64 text-[13px] text-red-500 rounded-lg");
+
+    // Close, reopen: Tailwind is still selected.
+    await page.locator("#devstyle-close").click();
+    await select("#title");
+    assert.equal(
+        await page.locator('[data-export-format="tailwind"]').getAttribute("aria-pressed"),
+        "true",
+    );
+    await page.locator('[data-export-format="css"]').click();
+});
+
+test("React export produces a style object with unitless numbers", async () => {
+    await freshPage();
+    await select("#title");
+    await openCategory("layout");
+    await setNumber("width", 120);
+    await openCategory("appearance");
+    await setNumber("opacity", 0.5);
+
+    await page.locator('[data-export-format="react"]').click();
+    await page.locator("#devstyle-copy").click();
+    assert.equal(await clipboard(), 'style={{\n    width: "120px",\n    opacity: 0.5,\n}}');
+
+    await page.locator("#devstyle-copy-all").click();
+    assert.match(await clipboard(), /^\/\/ #title\nstyle=\{\{/);
+    await page.locator('[data-export-format="css"]').click();
+});
+
+test("changes are saved and can be re-applied after a reload", async () => {
+    await freshPage();
+    await select("#title");
+    await openCategory("layout");
+    await setNumber("width", 333);
+    await page.waitForTimeout(700); // save is debounced
+
+    // Reload the page: the edit is gone until re-applied.
+    await freshPage({ keepStorage: true });
+    assert.equal(await inline("#title", "width"), "");
+
+    await startInspector(worker, page);
+    const banner = page.locator("#devstyle-saved-banner");
+    await banner.waitFor();
+    assert.match(await banner.innerText(), /1 saved change on this page/);
+
+    await banner.locator('[data-saved-action="apply"]').click();
+    assert.equal(await inline("#title", "width"), "333px");
+
+    // Re-applied changes are normal changes: undo removes them.
+    await page.locator("#title").click();
+    await page.locator("#devstyle-panel").waitFor();
+    await page.locator("#devstyle-undo").click();
+    assert.equal(await inline("#title", "width"), "");
+});
+
+test("deleting saved changes means no banner next time", async () => {
+    await freshPage();
+    await select("#title");
+    await openCategory("layout");
+    await setNumber("height", 90);
+    await page.waitForTimeout(700);
+
+    await freshPage({ keepStorage: true });
+    await startInspector(worker, page);
+    await page.locator('#devstyle-saved-banner [data-saved-action="clear"]').click();
+
+    await freshPage({ keepStorage: true });
+    await startInspector(worker, page);
+    await page.waitForTimeout(400);
+    assert.equal(await page.locator("#devstyle-saved-banner").count(), 0);
+    await page.keyboard.press("Escape");
+});
+
+test("color fields accept names, rgb() and hsl(), and flag invalid values", async () => {
+    await freshPage();
+    await select("#title");
+    await openCategory("typography");
+    const text = page.locator('#devstyle-panel [data-color-text="color"]');
+
+    await text.fill("rebeccapurple");
+    assert.equal(await inline("#title", "color"), "rebeccapurple");
+    assert.equal(
+        await page.locator('#devstyle-panel [data-color-property="color"]').inputValue(),
+        "#663399",
+    );
+
+    await text.fill("hsl(0, 100%, 50%)");
+    assert.equal(await inline("#title", "color"), "rgb(255, 0, 0)");
+
+    await text.fill("notacolor");
+    assert.ok(await text.evaluate((el) => el.classList.contains("is-invalid")));
+    assert.equal(await inline("#title", "color"), "rgb(255, 0, 0)");
+
+    // Transparent backgrounds show as "transparent", not black.
+    await openCategory("appearance");
+    assert.equal(
+        await page.locator('#devstyle-panel [data-color-text="backgroundColor"]').inputValue(),
+        "transparent",
+    );
+});
+
+test("page palette offers the site's own colors, and swatches apply them", async () => {
+    await freshPage();
+    await select("#title");
+    await openCategory("appearance");
+
+    const swatches = page.locator(
+        '#devstyle-panel [data-swatches="backgroundColor"] [data-swatch]',
+    );
+    const values = await swatches.evaluateAll((els) => els.map((el) => el.dataset.swatch));
+
+    // .card text is blue and page buttons are red in the fixture.
+    assert.ok(values.includes("#0000ff"), values.join(", "));
+    assert.ok(values.includes("#ff0000"), values.join(", "));
+    // DevStyle's own dark panel colors are not part of the page palette.
+    assert.ok(!values.includes("#18181b"), values.join(", "));
+
+    await page
+        .locator('#devstyle-panel [data-swatches="backgroundColor"] [data-swatch="#0000ff"]')
+        .click();
+    assert.equal(await inline("#title", "background-color"), "rgb(0, 0, 255)");
+    assert.ok(await page.locator('[data-eyedropper="backgroundColor"]').isVisible());
+});
+
+test("contrast checker shows the ratio and fixes failing text", async () => {
+    await freshPage();
+    await select("#title");
+    await openCategory("typography");
+
+    const contrast = page.locator("#devstyle-contrast");
+    assert.match(await contrast.innerText(), /21\.00:1/);
+    assert.match(await contrast.innerText(), /AA ✓[\s\S]*AAA ✓/);
+
+    await page.locator('#devstyle-panel [data-color-text="color"]').fill("#cccccc");
+    assert.match(await contrast.innerText(), /1\.61:1/);
+    assert.match(await contrast.innerText(), /AA ✗/);
+
+    // h1 is 32px bold -> large text -> AA needs 3:1.
+    await contrast.locator("[data-contrast-fix]").click();
+    const ratio = parseFloat((await contrast.innerText()).match(/([\d.]+):1/)[1]);
+    assert.ok(ratio >= 3, `ratio ${ratio}`);
+    assert.match(await contrast.innerText(), /AA ✓/);
 });
 
 test("no errors were thrown by the page or DevStyle", async () => {

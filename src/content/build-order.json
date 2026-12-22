@@ -1,6 +1,9 @@
 [
     "state.js",
     "changes.js",
+    "tailwind.js",
+    "color.js",
+    "color-tools.js",
     "shortcuts.js",
     "categories.js",
     "inspector.js",
@@ -14,6 +17,7 @@
     "search.js",
     "panel-drag.js",
     "copy-css.js",
+    "persist.js",
     "remove-panel.js",
     "utils.js",
     "category-tracking.js",
