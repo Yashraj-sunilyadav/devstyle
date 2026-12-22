@@ -10,7 +10,15 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 export async function startServer() {
     const html = fs.readFileSync(path.join(root, "tests/fixture.html"));
     const server = http.createServer((req, res) => {
-        res.writeHead(200, { "content-type": "text/html" });
+        const headers = { "content-type": "text/html" };
+
+        // Same kind of policy as GitHub: fonts only from this site.
+        if (req.url.startsWith("/csp")) {
+            headers["content-security-policy"] =
+                "default-src 'self'; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'";
+        }
+
+        res.writeHead(200, headers);
         res.end(html);
     });
     await new Promise((r) => server.listen(0, "127.0.0.1", r));

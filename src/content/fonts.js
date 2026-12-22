@@ -162,7 +162,6 @@ const GENERIC_FAMILIES = new Set([
 
 const loadedFontLinks = new Map();
 
-
 // =====================================================
 // GOOGLE FONTS URLS + LOADING
 // =====================================================
@@ -215,14 +214,14 @@ function ensureGoogleFontLoaded(font) {
     }
 
     const promise = (async () => {
-        if (await addFontStylesheet(googleFontUrl([font]), font.name)) {
+        if (await loadFontFaces(googleFontUrl([font]))) {
             return true;
         }
 
         // If the weight list is ever out of date, Google rejects the
         // whole request; fall back to the regular weight.
         if (font.weights) {
-            return addFontStylesheet(googleFontUrl([{ ...font, weights: "" }]), font.name);
+            return loadFontFaces(googleFontUrl([{ ...font, weights: "" }]));
         }
 
         return false;
@@ -233,31 +232,66 @@ function ensureGoogleFontLoaded(font) {
     return promise;
 }
 
-function addFontStylesheet(href, name) {
-    return new Promise((resolve) => {
-        const link = document.createElement("link");
+// Asks the extension to download the font and adds it with the
+// FontFace API. Unlike a <link> to Google Fonts, this works on
+// sites whose Content-Security-Policy blocks outside fonts, and
+// it doesn't log errors there. `family` renames the faces (used
+// for list previews, so a preview subset never stands in for the
+// real font on the page).
+const addedFontFaces = [];
 
-        link.rel = "stylesheet";
-        link.href = href;
-        link.dataset.devstyleFont = name;
+async function loadFontFaces(cssUrl, family = null) {
+    let response;
 
-        link.addEventListener("load", () => resolve(true), { once: true });
-        link.addEventListener(
-            "error",
-            () => {
-                link.remove();
-                resolve(false);
-            },
-            { once: true },
-        );
+    try {
+        response = await chrome.runtime.sendMessage({ type: "DEVSTYLE_FONT", url: cssUrl });
+    } catch {
+        return false;
+    }
 
-        (document.head || document.documentElement).appendChild(link);
-    });
+    if (!response?.ok || !response.faces.length) {
+        return false;
+    }
+
+    const results = await Promise.all(
+        response.faces.map(async (face) => {
+            try {
+                const fontFace = new FontFace(family || face.family, base64ToBytes(face.data), {
+                    style: face.style,
+                    weight: face.weight,
+                    unicodeRange: face.unicodeRange,
+                    display: "swap",
+                });
+
+                await fontFace.load();
+
+                document.fonts.add(fontFace);
+                addedFontFaces.push(fontFace);
+
+                return true;
+            } catch {
+                return false;
+            }
+        }),
+    );
+
+    return results.some(Boolean);
 }
 
-// Previews load only for rows on screen, in small batches. The
-// `text=` parameter limits each font to the letters of its name,
-// so a batch of 20 previews is a few kilobytes.
+function base64ToBytes(base64) {
+    const binary = atob(base64);
+    const bytes = new Uint8Array(binary.length);
+
+    for (let i = 0; i < binary.length; i++) {
+        bytes[i] = binary.charCodeAt(i);
+    }
+
+    return bytes.buffer;
+}
+
+// Previews load only for rows scrolled into view. The `text=`
+// parameter limits each font to the letters of its own name, so
+// a preview is about a kilobyte.
 const previewedFonts = new Set();
 
 let pendingPreviews = new Set();
@@ -280,22 +314,19 @@ function flushFontPreviews() {
 
     pendingPreviews = new Set();
 
-    for (let i = 0; i < names.length; i += 20) {
-        const batch = names.slice(i, i + 20);
+    for (const name of names) {
+        previewedFonts.add(name);
 
-        batch.forEach((name) => previewedFonts.add(name));
+        const family = name.replace(/ /g, "+");
+        const url = `https://fonts.googleapis.com/css2?family=${family}&text=${encodeURIComponent(name)}&display=swap`;
 
-        const letters = [...new Set(batch.join(""))].join("");
-        const families = batch.map((name) => `family=${name.replace(/ /g, "+")}`).join("&");
-
-        const link = document.createElement("link");
-
-        link.rel = "stylesheet";
-        link.href = `https://fonts.googleapis.com/css2?${families}&text=${encodeURIComponent(letters)}&display=swap`;
-        link.dataset.devstyleFont = "preview";
-
-        (document.head || document.documentElement).appendChild(link);
+        // Previews are registered under their own name, see loadFontFaces.
+        loadFontFaces(url, previewFamilyName(name));
     }
+}
+
+function previewFamilyName(name) {
+    return `DevStyle Preview ${name}`;
 }
 
 async function discoverGoogleFont(name) {
@@ -305,7 +336,7 @@ async function discoverGoogleFont(name) {
         return null;
     }
 
-    const ok = await addFontStylesheet(googleFontUrl([font]), font.name);
+    const ok = await loadFontFaces(googleFontUrl([font]));
 
     if (!ok) {
         return null;
@@ -407,6 +438,7 @@ function setupFontPicker(element) {
     }
 
     let pageFonts = null;
+    let previewObserver = null;
     let options = [];
     let activeIndex = -1;
 
@@ -544,14 +576,27 @@ function setupFontPicker(element) {
             list.innerHTML = `<div class="devstyle-font-empty">No fonts found</div>`;
         }
 
-        requestFontPreviews(options.filter((o) => o.google).map((o) => o.name));
+        previewObserver?.disconnect();
+
+        previewObserver = new IntersectionObserver(
+            (entries) => {
+                const visible = entries.filter((e) => e.isIntersecting).map((e) => e.target);
+
+                requestFontPreviews(visible.map((row) => row.dataset.fontPreview));
+
+                visible.forEach((row) => previewObserver.unobserve(row));
+            },
+            { root: list, rootMargin: "120px 0px" },
+        );
+
+        list.querySelectorAll("[data-font-preview]").forEach((row) => previewObserver.observe(row));
 
         // Preview each name in its own font (set through CSSOM: CSP-safe).
         list.querySelectorAll("[data-font-preview]").forEach((node) => {
-            node.querySelector(".devstyle-font-name").style.fontFamily = formatFontFamily(
-                node.dataset.fontPreview,
-                "sans",
-            );
+            const name = node.dataset.fontPreview;
+
+            node.querySelector(".devstyle-font-name").style.fontFamily =
+                `"${previewFamilyName(name)}", ${formatFontFamily(name, "sans")}`;
         });
 
         if (activeIndex >= 0) {
@@ -647,18 +692,7 @@ async function applyFont(element, option) {
 
     const ok = await ensureGoogleFontLoaded(google);
 
-    // The stylesheet can load while the font files are still blocked
-    // (font-src), so ask the browser whether the font is usable.
-    let usable = ok;
-
-    if (ok) {
-        try {
-            const faces = await document.fonts.load(`16px "${google.name}"`);
-            usable = faces.length > 0;
-        } catch {
-            usable = false;
-        }
-    }
+    const usable = ok;
 
     const warning = uiById("devstyle-font-warning");
 
@@ -666,10 +700,10 @@ async function applyFont(element, option) {
         warning.hidden = usable;
         warning.textContent = usable
             ? ""
-            : `This site blocks Google Fonts, so ${google.name} can't be shown here. The CSS you copy will still load it on your own site.`;
+            : `Couldn't download ${google.name} from Google Fonts. Check your internet connection. The CSS you copy will still load it on your own site.`;
     }
 
-    setStatus(usable ? `Font: ${google.name}` : `${google.name} is blocked on this site`);
+    setStatus(usable ? `Font: ${google.name}` : `Couldn't load ${google.name}`);
 }
 
 // "Copy <link>" / "Copy @import" for the current Google Font.

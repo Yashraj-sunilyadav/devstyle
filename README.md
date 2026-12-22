@@ -334,7 +334,7 @@ h1#title {
 }
 ```
 
-Some sites block outside fonts with a Content-Security-Policy. DevStyle tells you when that happens; the copied CSS still works on your own site.
+Fonts are downloaded by the extension and added with the FontFace API, so they also work on sites whose Content-Security-Policy blocks outside fonts (GitHub, for example), without console errors. This is why DevStyle asks for access to `fonts.googleapis.com` and `fonts.gstatic.com`; it doesn't access any other site in the background.
 
 </details>
 

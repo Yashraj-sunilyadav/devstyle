@@ -69,9 +69,128 @@ chrome.commands.onCommand.addListener(async (command, tab) => {
     }
 });
 
+// =====================================================
+// GOOGLE FONTS
+//
+// Many sites (GitHub, for example) have a Content-Security-Policy
+// that blocks fonts from other origins, so a <link> to Google
+// Fonts fails there and fills the console with errors. Instead,
+// the extension downloads the font files itself and the content
+// script adds them with the FontFace API, which takes the bytes
+// directly and is not subject to the page's font-src policy.
+// =====================================================
+
+// Subsets worth downloading when Google splits a font into many
+// files (CJK fonts can have 100+). Others are skipped unless the
+// font has only a few files in total.
+const USEFUL_SUBSETS = new Set(["latin", "latin-ext", "devanagari"]);
+
+const MAX_FONT_FILES = 12;
+
+const fontRequests = new Map();
+
+// Exposed for the end-to-end tests.
+self.devstyleClearFontCache = () => fontRequests.clear();
+
+function fontFetch(url) {
+    // Tests replace this to avoid the network.
+    return (self.devstyleFetch || fetch)(url);
+}
+
+function parseFontFaces(css) {
+    const faces = [];
+    const pattern = /(?:\/\*\s*([\w[\]-]+)\s*\*\/\s*)?@font-face\s*\{([^}]*)\}/g;
+
+    for (const [, subset, body] of css.matchAll(pattern)) {
+        const read = (name) => body.match(new RegExp(`${name}\\s*:\\s*([^;]+);`))?.[1].trim();
+        const src = body.match(/url\(([^)]+)\)/)?.[1].replace(/['"]/g, "");
+
+        if (!src) continue;
+
+        faces.push({
+            subset: subset || "",
+            family: (read("font-family") || "").replace(/['"]/g, ""),
+            style: read("font-style") || "normal",
+            weight: read("font-weight") || "400",
+            unicodeRange: read("unicode-range") || "U+0-10FFFF",
+            src,
+        });
+    }
+
+    if (faces.length <= 6) {
+        return faces;
+    }
+
+    const useful = faces.filter((face) => USEFUL_SUBSETS.has(face.subset));
+
+    return (useful.length ? useful : faces).slice(0, MAX_FONT_FILES);
+}
+
+function toBase64(buffer) {
+    const bytes = new Uint8Array(buffer);
+    let binary = "";
+
+    for (let i = 0; i < bytes.length; i += 0x8000) {
+        binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+    }
+
+    return btoa(binary);
+}
+
+async function downloadGoogleFont(cssUrl) {
+    if (!/^https:\/\/fonts\.googleapis\.com\/css2\?/.test(cssUrl)) {
+        throw new Error("Not a Google Fonts URL");
+    }
+
+    const response = await fontFetch(cssUrl);
+
+    if (!response.ok) {
+        throw new Error(`Google Fonts answered ${response.status}`);
+    }
+
+    const faces = parseFontFaces(await response.text());
+
+    return Promise.all(
+        faces.map(async ({ src, subset, ...face }) => {
+            if (!/^https:\/\/fonts\.gstatic\.com\//.test(src)) {
+                throw new Error("Unexpected font file host");
+            }
+
+            const file = await fontFetch(src);
+
+            if (!file.ok) {
+                throw new Error(`Font file answered ${file.status}`);
+            }
+
+            return { ...face, data: toBase64(await file.arrayBuffer()) };
+        }),
+    );
+}
+
+function getGoogleFont(cssUrl) {
+    if (!fontRequests.has(cssUrl)) {
+        const request = downloadGoogleFont(cssUrl);
+
+        fontRequests.set(cssUrl, request);
+
+        // Don't keep failures: the network may come back.
+        request.catch(() => fontRequests.delete(cssUrl));
+    }
+
+    return fontRequests.get(cssUrl);
+}
+
 // The popup asks the background to start DevStyle so both
 // entry points share the same code.
 chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
+    if (message?.type === "DEVSTYLE_FONT") {
+        getGoogleFont(message.url)
+            .then((faces) => sendResponse({ ok: true, faces }))
+            .catch((error) => sendResponse({ ok: false, error: error.message }));
+
+        return true;
+    }
+
     if (message?.type !== "DEVSTYLE_START") {
         return false;
     }

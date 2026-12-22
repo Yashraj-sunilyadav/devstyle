@@ -22,7 +22,7 @@ for (const file of ["manifest.json", "background.js", "popup.html", "popup.css",
 if (process.env.DEVSTYLE_TEST) {
     const manifestPath = path.join(dist, "manifest.json");
     const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-    manifest.host_permissions = ["http://127.0.0.1/*"];
+    manifest.host_permissions = [...(manifest.host_permissions || []), "http://127.0.0.1/*"];
     fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 4));
 }
 

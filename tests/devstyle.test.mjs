@@ -2,6 +2,7 @@
 // Run with `npm test` (builds first).
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
 import { startServer, launch, startInspector } from "./harness.mjs";
 
 let server, url, context, worker, page;
@@ -471,27 +472,57 @@ test("contrast checker shows the ratio and fixes failing text", async () => {
     assert.match(await contrast.innerText(), /AA ✓/);
 });
 
-// Google Fonts isn't reachable from the test machine, so stand in
-// for it: "ok" serves @font-face rules (using a local font file),
-// "blocked" fails the request like a strict CSP would.
+// Google Fonts isn't reachable from the test machine, so the extension's
+// background worker gets a stand-in fetch: "ok" answers like Google
+// (CSS, then a font file from this machine), "blocked" fails like
+// being offline. Requested URLs are recorded in self.__fontRequests.
+const FONT_FILE = fs
+    .readFileSync("/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf")
+    .toString("base64");
+
 async function fakeGoogleFonts(mode) {
-    await context.unroute("https://fonts.googleapis.com/**").catch(() => {});
-    await context.route("https://fonts.googleapis.com/**", (route) => {
-        if (mode === "blocked") return route.abort();
-        const families = [...new URL(route.request().url()).searchParams.getAll("family")].map(
-            (f) => f.split(":")[0].replace(/\+/g, " "),
-        );
-        return route.fulfill({
-            contentType: "text/css",
-            body: families
-                .map(
-                    (f) =>
-                        `@font-face { font-family: "${f}"; src: local("DejaVu Sans"), local("Arial"); }`,
-                )
-                .join("\n"),
-        });
-    });
+    await worker.evaluate(
+        ({ mode, fontFile }) => {
+            self.devstyleClearFontCache();
+            self.__fontRequests = [];
+            const bytes = Uint8Array.from(atob(fontFile), (c) => c.charCodeAt(0));
+
+            self.devstyleFetch = async (url) => {
+                self.__fontRequests.push(url);
+
+                if (mode === "blocked") throw new TypeError("Failed to fetch");
+
+                if (url.startsWith("https://fonts.googleapis.com/")) {
+                    const css = new URL(url).searchParams
+                        .getAll("family")
+                        .map((param) => {
+                            const [name, axes] = param.split(":");
+                            const range = axes?.match(/wght@(\d+)\.\.(\d+)/);
+                            return `/* latin */
+@font-face { font-family: '${name}'; font-style: normal; font-weight: ${range ? `${range[1]} ${range[2]}` : 400}; src: url(https://fonts.gstatic.com/s/fake/${encodeURIComponent(name)}.ttf) format('truetype'); unicode-range: U+0000-00FF; }`;
+                        })
+                        .join("\n");
+                    return new Response(css, { headers: { "content-type": "text/css" } });
+                }
+
+                return new Response(bytes, { headers: { "content-type": "font/ttf" } });
+            };
+        },
+        { mode, fontFile: FONT_FILE },
+    );
 }
+
+const fontRequests = () => worker.evaluate(() => self.__fontRequests);
+
+const pageHasFont = (family) =>
+    page.waitForFunction(
+        (f) =>
+            [...document.fonts].some(
+                (face) => face.family.replace(/"/g, "") === f && face.status === "loaded",
+            ),
+        family,
+        { timeout: 5000 },
+    );
 
 test("font picker searches, previews and applies Google Fonts", async () => {
     await fakeGoogleFonts("ok");
@@ -519,12 +550,11 @@ test("font picker searches, previews and applies Google Fonts", async () => {
     assert.equal(await inline("#title", "font-family"), '"Plus Jakarta Sans", sans-serif');
 
     // The font is loaded into the page with all its weights.
-    const href = await page.evaluate(
-        () => document.querySelector('link[data-devstyle-font="Plus Jakarta Sans"]')?.href,
-    );
-    assert.equal(
-        href,
-        "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap",
+    await pageHasFont("Plus Jakarta Sans");
+    assert.ok(
+        (await fontRequests()).includes(
+            "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap",
+        ),
     );
 
     // Copy CSS starts with the @import for the font.
@@ -598,10 +628,10 @@ test("all ~1,900 Google Fonts are searchable, and unknown names are checked with
     const option = page.locator("#devstyle-font-list [data-font-index]").first();
     assert.match(await option.innerText(), /Nunito Sans/);
     await page.keyboard.press("Enter");
-    const href = await page.evaluate(
-        () => document.querySelector('link[data-devstyle-font="Nunito Sans"]')?.href,
+    await pageHasFont("Nunito Sans");
+    assert.ok(
+        (await fontRequests()).some((url) => /family=Nunito\+Sans:wght@200\.\.1000/.test(url)),
     );
-    assert.match(href, /family=Nunito\+Sans:wght@200\.\.1000/);
 
     // Names that start with the search rank first.
     await search.click();
@@ -611,24 +641,17 @@ test("all ~1,900 Google Fonts are searchable, and unknown names are checked with
         "Roboto",
     );
 
-    // Only rows on screen are previewed, in small batches (after a short delay).
-    await page.waitForFunction(() => document.querySelector('link[data-devstyle-font="preview"]'));
-    const previewLinks = await page.evaluate(() =>
-        [...document.querySelectorAll('link[data-devstyle-font="preview"]')].map(
-            (l) => new URL(l.href).searchParams.getAll("family").length,
-        ),
-    );
-    assert.ok(previewLinks.length > 0 && previewLinks.every((n) => n <= 20), String(previewLinks));
+    // Only rows scrolled into view are previewed, each as a tiny text= subset,
+    // under its own family name so it never replaces the real font.
+    await pageHasFont("DevStyle Preview Roboto");
+    const previews = (await fontRequests()).filter((url) => url.includes("&text="));
+    assert.ok(previews.length > 0 && previews.length < 40, `${previews.length} previews`);
 
     // A name missing from the catalog is looked up on Google and loaded.
     await search.fill("Brand New Sans");
     await page.locator("#devstyle-font-list [data-font-index]").last().click();
     await page.locator('[data-font-copy="link"]').waitFor();
-    assert.ok(
-        await page.evaluate(() =>
-            Boolean(document.querySelector('link[data-devstyle-font="Brand New Sans"]')),
-        ),
-    );
+    await pageHasFont("Brand New Sans");
     await page.locator("#devstyle-copy").click();
     assert.match(
         await page.evaluate(() => navigator.clipboard.readText()),
@@ -636,7 +659,7 @@ test("all ~1,900 Google Fonts are searchable, and unknown names are checked with
     );
 });
 
-test("font picker warns when a site blocks Google Fonts", async () => {
+test("font picker warns when a font can't be downloaded", async () => {
     await fakeGoogleFonts("blocked");
     await freshPage();
     await select("#title");
@@ -647,10 +670,31 @@ test("font picker warns when a site blocks Google Fonts", async () => {
 
     const warning = page.locator("#devstyle-font-warning");
     await warning.waitFor();
-    assert.match(await warning.innerText(), /blocks Google Fonts/);
+    assert.match(await warning.innerText(), /Couldn't download Lora/);
     // The style is still applied, so it can be copied.
     assert.match(await inline("#title", "font-family"), /^"?Lora"?, serif$/);
-    await context.unroute("https://fonts.googleapis.com/**");
+});
+
+test("Google Fonts work on sites with a strict Content-Security-Policy, without console errors", async () => {
+    await fakeGoogleFonts("ok");
+    await freshPage();
+    const cspErrors = [];
+    page.on("console", (m) => {
+        if (/Content Security Policy/i.test(m.text())) cspErrors.push(m.text());
+    });
+    await page.goto(new URL("/csp", url).href);
+
+    await select("#title");
+    await openCategory("typography");
+    await page.locator("#devstyle-font-search").click();
+    await page.locator("#devstyle-font-search").fill("Inter");
+    await page.keyboard.press("Enter");
+
+    await pageHasFont("Inter");
+    // The panel still works under CSP, previews included.
+    await pageHasFont("DevStyle Preview Inter");
+    assert.equal(await page.locator("#devstyle-font-warning").isVisible(), false);
+    assert.deepEqual(cspErrors, []);
 });
 
 test("no errors were thrown by the page or DevStyle", async () => {
