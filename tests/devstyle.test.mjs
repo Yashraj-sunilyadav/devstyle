@@ -237,6 +237,44 @@ test("typing in the panel doesn't trigger the page's own shortcuts", async () =>
     assert.equal(await page.evaluate(() => window.pageKeydowns), before);
 });
 
+test("nothing runs on a page until DevStyle is started, and starting twice is safe", async () => {
+    await freshPage();
+    assert.equal(await page.evaluate(() => document.querySelector("devstyle-root")), null);
+
+    // Before starting, H does nothing (no content script yet).
+    await page.keyboard.press("h");
+    assert.equal(await page.evaluate(() => document.querySelector("devstyle-root")), null);
+
+    // Start, stop (second call toggles), start again: still one copy.
+    await startInspector(worker, page);
+    await startInspector(worker, page);
+    await select("#title");
+    const counts = await page.evaluate(() => ({
+        roots: document.querySelectorAll("devstyle-root").length,
+        panels: document
+            .querySelector("devstyle-root")
+            .shadowRoot.querySelectorAll("#devstyle-panel").length,
+    }));
+    assert.deepEqual(counts, { roots: 1, panels: 1 });
+});
+
+test("starting on a chrome:// page fails cleanly", async () => {
+    const chromePage = await context.newPage();
+    await chromePage.goto("chrome://version");
+    await chromePage.bringToFront();
+    const result = await worker.evaluate(async () => {
+        const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
+        try {
+            await self.devstyleStart(tab.id);
+            return "started";
+        } catch (error) {
+            return error.message;
+        }
+    });
+    assert.notEqual(result, "started");
+    await chromePage.close();
+});
+
 test("no page errors were logged", () => {
     assert.deepEqual(errors, []);
 });

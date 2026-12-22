@@ -17,6 +17,15 @@ fs.mkdirSync(dist, { recursive: true });
 for (const file of ["manifest.json", "background.js", "popup.html", "popup.css", "popup.js"]) {
     fs.copyFileSync(path.join(src, file), path.join(dist, file));
 }
+// Tests can't click the toolbar button, which is what grants
+// activeTab, so the test build gets host access instead.
+if (process.env.DEVSTYLE_TEST) {
+    const manifestPath = path.join(dist, "manifest.json");
+    const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
+    manifest.host_permissions = ["http://127.0.0.1/*"];
+    fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 4));
+}
+
 fs.cpSync(path.join(src, "icons"), path.join(dist, "icons"), { recursive: true });
 
 // Content script

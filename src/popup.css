@@ -759,3 +759,24 @@ kbd {
         opacity: 0;
     }
 }
+
+/* Shown when DevStyle can't start on the current page */
+.popup-message {
+    margin: 10px 0 0;
+    padding: 9px 10px;
+    border: 1px solid #7f1d1d;
+    border-radius: 8px;
+    background: #450a0a;
+    color: #fecaca;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+.popup-message[hidden] {
+    display: none;
+}
+
+#inspectBtn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}

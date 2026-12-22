@@ -9,7 +9,7 @@
         "lint": "npm run build && eslint src scripts tests dist",
         "format": "prettier --write \"src/**/*.{js,css,html,json}\" \"scripts/**/*.mjs\"",
         "format:check": "prettier --check \"src/**/*.{js,css,html,json}\" \"scripts/**/*.mjs\"",
-        "test": "npm run build && node --test --test-concurrency=1 tests/*.test.mjs"
+        "test": "DEVSTYLE_TEST=1 npm run build && node --test --test-concurrency=1 tests/*.test.mjs"
     },
     "license": "MIT",
     "devDependencies": {
