@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.2
+
+- Popup fits without a scrollbar: 526px tall (Chrome caps popups at 600px), with tighter card height, gaps and padding.
+
 ## 2.4.1
 
 - Popup: back to the original design (brand row, Handy Shortcuts cards, animated "Developed by Yazz" signature), with a theme button (icon only, top right) that cycles Auto → Light → Dark like the panel's. Shortcut cards use the line icons, keys show ⌘/⌥ on Mac, and the whole popup, signature included, has a light version.

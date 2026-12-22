@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "DevStyle",
-    "version": "2.4.1",
+    "version": "2.4.2",
     "description": "Visually edit CSS properties of webpage elements in real time.",
     "permissions": ["activeTab", "scripting", "storage"],
     "icons": {
