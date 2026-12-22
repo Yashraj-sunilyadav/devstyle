@@ -380,11 +380,11 @@ function renderChangesCategory() {
         <section class="devstyle-category" data-category="changes">
             <button class="devstyle-category-header" data-category-toggle="changes" type="button">
                 <span class="devstyle-category-left">
-                    <span class="devstyle-category-icon">🕘</span>
+                    <span class="devstyle-category-icon">${icon("history")}</span>
                     <span>Changes</span>
                     <span class="devstyle-changes-badge" id="devstyle-changes-badge"></span>
                 </span>
-                <span class="devstyle-arrow">⌄</span>
+                <span class="devstyle-arrow">${icon("chevron")}</span>
             </button>
 
             <div class="devstyle-category-content" data-category-content="changes">
@@ -577,10 +577,7 @@ function refreshEditor() {
         category.classList.add("is-open");
 
         const categoryContent = category.querySelector("[data-category-content]");
-        if (categoryContent) categoryContent.style.display = "block";
-
-        const arrow = category.querySelector(".devstyle-arrow");
-        if (arrow) arrow.textContent = "⌃";
+        if (categoryContent) categoryContent.style.display = "grid";
     }
 
     const newContent = uiById("devstyle-content");

@@ -28,7 +28,7 @@ function renderCategories(element) {
                         <span class="devstyle-category-left">
 
                             <span class="devstyle-category-icon">
-                                ${category.icon}
+                                ${icon(category.icon)}
                             </span>
 
                             <span>
@@ -38,9 +38,7 @@ function renderCategories(element) {
                         </span>
 
 
-                        <span class="devstyle-arrow">
-                            ⌄
-                        </span>
+                        <span class="devstyle-arrow">${icon("chevron")}</span>
 
                     </button>
 

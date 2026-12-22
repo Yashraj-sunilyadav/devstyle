@@ -47,11 +47,7 @@ function setupSearch() {
 
                 const content = category.querySelector(".devstyle-category-content");
 
-                const arrow = category.querySelector(".devstyle-arrow");
-
-                content.style.display = "block";
-
-                arrow.textContent = "⌃";
+                content.style.display = "grid";
             }
         });
     });

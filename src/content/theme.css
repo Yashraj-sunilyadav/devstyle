@@ -1,0 +1,956 @@
+/* =====================================================
+   DEVSTYLE DESIGN SYSTEM
+   Loaded after content.css. Defines the theme tokens and
+   the panel's look: calm, dense and precise, like pro
+   design tools. Flat sections with hairline dividers,
+   28px controls, borders that appear on hover, one accent.
+===================================================== */
+
+/* ---------- Tokens: dark (default) ---------- */
+
+:host {
+    --ds-font:
+        "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue",
+        Arial, sans-serif;
+    --ds-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+    --ds-bg: #1e1e21;
+    --ds-bg-2: #18181b;
+    --ds-surface: #2a2a2e;
+    --ds-surface-2: #313136;
+    --ds-surface-3: #3a3a40;
+    --ds-border-subtle: #2a2a2e;
+    --ds-border: #38383e;
+    --ds-border-strong: #4b4b52;
+
+    --ds-text: #f1f1f3;
+    --ds-text-2: #d2d2d7;
+    --ds-text-3: #a2a2ab;
+    --ds-text-4: #75757e;
+
+    --ds-primary: #f1f1f3;
+    --ds-primary-hover: #ffffff;
+    --ds-on-primary: #111114;
+
+    --ds-accent: #7c80ff;
+    --ds-accent-text: #a5a8ff;
+    --ds-accent-soft: rgba(124, 128, 255, 0.16);
+    --ds-accent-gradient: linear-gradient(135deg, #7dd3fc 0%, #818cf8 50%, #c084fc 100%);
+
+    --ds-info-bg: #1c2346;
+    --ds-info-text: #aab6ff;
+    --ds-danger: #ef4444;
+    --ds-danger-bg: #36161a;
+    --ds-danger-text: #ff9e9e;
+    --ds-danger-border: #6a2429;
+    --ds-success-bg: #11301f;
+    --ds-success-text: #7fe0a8;
+    --ds-warning-bg: #36280c;
+    --ds-warning-text: #f5c86a;
+
+    --ds-contrast-rgb: 255, 255, 255;
+
+    --ds-radius-sm: 5px;
+    --ds-radius: 7px;
+    --ds-radius-lg: 12px;
+
+    --ds-shadow:
+        0 0 0 1px rgba(0, 0, 0, 0.45), 0 24px 64px rgba(0, 0, 0, 0.5), 0 6px 16px rgba(0, 0, 0, 0.3);
+    --ds-shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.35);
+
+    --ds-ease: cubic-bezier(0.2, 0, 0, 1);
+
+    color-scheme: dark;
+}
+
+/* ---------- Tokens: light ---------- */
+
+:host([data-theme="light"]) {
+    --ds-bg: #ffffff;
+    --ds-bg-2: #f7f7f8;
+    --ds-surface: #f1f1f3;
+    --ds-surface-2: #e9e9ec;
+    --ds-surface-3: #e0e0e4;
+    --ds-border-subtle: #ececef;
+    --ds-border: #e0e0e5;
+    --ds-border-strong: #c7c7ce;
+
+    --ds-text: #141417;
+    --ds-text-2: #393940;
+    --ds-text-3: #66666f;
+    --ds-text-4: #92929b;
+
+    --ds-primary: #141417;
+    --ds-primary-hover: #2b2b30;
+    --ds-on-primary: #ffffff;
+
+    --ds-accent: #5558f2;
+    --ds-accent-text: #4447d9;
+    --ds-accent-soft: rgba(85, 88, 242, 0.12);
+
+    --ds-info-bg: #eef0ff;
+    --ds-info-text: #3b42c2;
+    --ds-danger-bg: #fff1f1;
+    --ds-danger-text: #c0262d;
+    --ds-danger-border: #f4c4c6;
+    --ds-success-bg: #ebfaf1;
+    --ds-success-text: #13784a;
+    --ds-warning-bg: #fff6e3;
+    --ds-warning-text: #956000;
+
+    --ds-contrast-rgb: 0, 0, 0;
+
+    --ds-shadow:
+        0 0 0 1px rgba(16, 16, 24, 0.08), 0 24px 60px rgba(16, 16, 24, 0.16),
+        0 6px 16px rgba(16, 16, 24, 0.08);
+    --ds-shadow-pop: 0 10px 30px rgba(16, 16, 24, 0.14), 0 0 0 1px rgba(16, 16, 24, 0.08);
+
+    color-scheme: light;
+}
+
+/* =====================================================
+   PANEL
+===================================================== */
+
+#devstyle-panel {
+    border: none;
+    border-radius: var(--ds-radius-lg);
+    background: var(--ds-bg);
+    box-shadow: var(--ds-shadow);
+    color: var(--ds-text);
+    font-family: var(--ds-font);
+    font-size: 12px;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    letter-spacing: -0.003em;
+    animation: ds-panel-in 0.22s var(--ds-ease);
+}
+
+#devstyle-panel.devstyle-editing-state {
+    box-shadow:
+        0 0 0 1.5px var(--ds-accent),
+        var(--ds-shadow);
+}
+
+#devstyle-panel button,
+#devstyle-panel input,
+#devstyle-panel select {
+    font-family: inherit;
+}
+
+#devstyle-panel :focus-visible {
+    outline: 2px solid var(--ds-accent);
+    outline-offset: 1px;
+}
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+#devstyle-panel .devstyle-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 0 8px 0 12px;
+    border-bottom: 1px solid var(--ds-border-subtle);
+    background: var(--ds-bg);
+    cursor: grab;
+}
+
+#devstyle-panel .devstyle-header:active {
+    cursor: grabbing;
+}
+
+#devstyle-panel .devstyle-brand {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 7px;
+    margin: 0;
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+#devstyle-panel .devstyle-logo {
+    display: block;
+    flex-shrink: 0;
+    border-radius: 6px;
+}
+
+#devstyle-panel .devstyle-selected-element {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+}
+
+.devstyle-chip {
+    /* Inline text (not flex) so it reads as one name: "h1#title". */
+    display: inline-block;
+    max-width: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+    text-overflow: ellipsis;
+    vertical-align: middle;
+    padding: 3px 7px;
+    border-radius: var(--ds-radius-sm);
+    background: var(--ds-surface);
+    font-family: var(--ds-mono);
+    font-size: 11px;
+    line-height: 1.3;
+    white-space: nowrap;
+}
+
+.devstyle-chip-tag {
+    color: var(--ds-accent-text);
+    font-weight: 600;
+}
+
+.devstyle-chip-meta {
+    color: var(--ds-text-3);
+}
+
+#devstyle-panel .devstyle-header-actions {
+    display: flex;
+    flex-shrink: 0;
+    gap: 2px;
+}
+
+#devstyle-panel .devstyle-header-button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    padding: 0;
+    border: none;
+    border-radius: var(--ds-radius);
+    background: transparent;
+    color: var(--ds-text-3);
+    cursor: pointer;
+    transition:
+        background 0.12s,
+        color 0.12s;
+}
+
+#devstyle-panel .devstyle-header-button:hover {
+    background: var(--ds-surface);
+    color: var(--ds-text);
+}
+
+/* =====================================================
+   SEGMENTED CONTROLS (state bar, export format)
+===================================================== */
+
+#devstyle-panel .devstyle-state-bar,
+#devstyle-panel .devstyle-export-formats {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border-radius: var(--ds-radius);
+    background: var(--ds-surface);
+}
+
+#devstyle-panel .devstyle-state-bar {
+    margin: 10px 12px 0;
+}
+
+#devstyle-panel .devstyle-state-bar button,
+#devstyle-panel .devstyle-export-formats button {
+    height: 24px;
+    border: none;
+    border-radius: var(--ds-radius-sm);
+    background: transparent;
+    color: var(--ds-text-3);
+    font-size: 11px;
+    font-weight: 550;
+    transition:
+        background 0.14s var(--ds-ease),
+        color 0.14s;
+}
+
+#devstyle-panel .devstyle-state-bar button:hover,
+#devstyle-panel .devstyle-export-formats button:hover {
+    color: var(--ds-text);
+}
+
+#devstyle-panel .devstyle-state-bar button.is-active,
+#devstyle-panel .devstyle-export-formats button.is-active {
+    background: var(--ds-bg);
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.18),
+        0 0 0 1px rgba(var(--ds-contrast-rgb), 0.06);
+    color: var(--ds-text);
+}
+
+#devstyle-panel .devstyle-state-dot {
+    top: 5px;
+    right: 6px;
+    background: var(--ds-accent);
+}
+
+#devstyle-panel .devstyle-state-note {
+    margin: 8px 12px 0;
+    border-radius: var(--ds-radius);
+    background: var(--ds-accent-soft);
+    color: var(--ds-accent-text);
+    font-size: 11px;
+}
+
+/* =====================================================
+   SEARCH
+===================================================== */
+
+#devstyle-panel .devstyle-search-wrap {
+    position: relative;
+    margin: 10px 12px 6px;
+    padding: 0;
+    border: none;
+    background: none;
+}
+
+#devstyle-panel .devstyle-search-icon {
+    position: absolute;
+    top: 50%;
+    left: 9px;
+    display: flex;
+    transform: translateY(-50%);
+    color: var(--ds-text-4);
+    pointer-events: none;
+}
+
+#devstyle-panel #devstyle-search-input {
+    width: 100%;
+    height: 30px;
+    padding: 0 10px 0 30px;
+    border: 1px solid transparent;
+    border-radius: var(--ds-radius);
+    background: var(--ds-surface);
+    color: var(--ds-text);
+    font-size: 12px;
+    box-sizing: border-box;
+    transition:
+        border-color 0.12s,
+        background 0.12s;
+}
+
+#devstyle-panel #devstyle-search-input::placeholder {
+    color: var(--ds-text-4);
+}
+
+#devstyle-panel #devstyle-search-input:hover {
+    border-color: var(--ds-border);
+}
+
+#devstyle-panel #devstyle-search-input:focus {
+    border-color: var(--ds-accent);
+    background: var(--ds-bg);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ds-accent-soft);
+}
+
+/* =====================================================
+   SECTIONS (flat, hairline dividers)
+===================================================== */
+
+#devstyle-panel .devstyle-content {
+    padding: 0 0 8px;
+    background: var(--ds-bg);
+    scrollbar-color: var(--ds-border) transparent;
+    scrollbar-width: thin;
+}
+
+#devstyle-panel .devstyle-category {
+    margin: 0;
+    border: none;
+    border-bottom: 1px solid var(--ds-border-subtle);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    overflow: visible;
+}
+
+#devstyle-panel .devstyle-category-header {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    height: 38px;
+    min-height: 38px;
+    margin: 0;
+    padding: 0 12px;
+    border: none;
+    border-radius: 0;
+    background: var(--ds-bg);
+    color: var(--ds-text);
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: left;
+}
+
+#devstyle-panel .devstyle-category-header:hover {
+    background: var(--ds-bg);
+    color: var(--ds-text);
+}
+
+#devstyle-panel .devstyle-category-header:hover .devstyle-arrow {
+    color: var(--ds-text);
+}
+
+#devstyle-panel .devstyle-category-left {
+    gap: 9px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#devstyle-panel .devstyle-category-icon {
+    display: grid;
+    place-items: center;
+    width: 16px;
+    min-width: 16px;
+    height: 16px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: none;
+    color: var(--ds-text-3);
+    font-size: 0;
+}
+
+#devstyle-panel .devstyle-category.is-open .devstyle-category-icon {
+    color: var(--ds-accent-text);
+}
+
+#devstyle-panel .devstyle-arrow {
+    display: grid;
+    place-items: center;
+    width: 20px;
+    height: 20px;
+    color: var(--ds-text-4);
+    font-size: 0;
+    transition:
+        transform 0.18s var(--ds-ease),
+        color 0.12s;
+}
+
+#devstyle-panel .devstyle-category.is-open .devstyle-arrow {
+    transform: rotate(180deg);
+}
+
+/* Section body: a 2-column grid. Number fields sit side by
+   side (Width | Height); everything else spans the row. */
+#devstyle-panel .devstyle-category-content {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 8px;
+    row-gap: 10px;
+    padding: 2px 12px 14px;
+    border: none;
+    background: transparent;
+    animation: ds-reveal 0.18s var(--ds-ease);
+}
+
+#devstyle-panel .devstyle-category-content > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+#devstyle-panel
+    .devstyle-category-content
+    > .devstyle-field:has(> .devstyle-input-row > .devstyle-unit) {
+    grid-column: span 1;
+}
+
+#devstyle-panel.devstyle-compact .devstyle-category.is-open .devstyle-category-content {
+    display: grid;
+}
+
+/* Sticky "current section" highlight from the scroll tracker */
+#devstyle-panel .devstyle-category.active-sticky .devstyle-category-header {
+    box-shadow: 0 1px 0 var(--ds-border-subtle);
+}
+
+/* =====================================================
+   FIELDS
+===================================================== */
+
+#devstyle-panel .devstyle-field {
+    margin: 0;
+}
+
+#devstyle-panel .devstyle-field label {
+    display: block;
+    margin: 0 0 5px;
+    color: var(--ds-text-3);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0;
+}
+
+#devstyle-panel .devstyle-field input[type="text"],
+#devstyle-panel .devstyle-field input[type="number"],
+#devstyle-panel .devstyle-field select,
+#devstyle-panel .devstyle-font-picker input {
+    height: 28px;
+    min-height: 28px;
+    padding: 0 8px;
+    border: 1px solid transparent;
+    border-radius: var(--ds-radius);
+    background: var(--ds-surface);
+    color: var(--ds-text);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+    box-shadow: none;
+    box-sizing: border-box;
+    transition:
+        border-color 0.12s,
+        background 0.12s,
+        box-shadow 0.12s;
+}
+
+#devstyle-panel .devstyle-field input[type="text"]:hover,
+#devstyle-panel .devstyle-field input[type="number"]:hover,
+#devstyle-panel .devstyle-field select:hover,
+#devstyle-panel .devstyle-font-picker input:hover {
+    border-color: var(--ds-border);
+}
+
+#devstyle-panel .devstyle-field input[type="text"]:focus,
+#devstyle-panel .devstyle-field input[type="number"]:focus,
+#devstyle-panel .devstyle-field select:focus,
+#devstyle-panel .devstyle-font-picker input:focus {
+    border-color: var(--ds-accent);
+    background: var(--ds-bg);
+    outline: none;
+    box-shadow: 0 0 0 3px var(--ds-accent-soft);
+}
+
+#devstyle-panel .devstyle-field select {
+    padding-right: 26px;
+    appearance: none;
+    cursor: pointer;
+    /* Chevron drawn with gradients: a data: image would be
+       blocked by a strict Content-Security-Policy (img-src). */
+    background-image:
+        linear-gradient(45deg, transparent 50%, var(--ds-text-4) 50%),
+        linear-gradient(135deg, var(--ds-text-4) 50%, transparent 50%);
+    background-position:
+        calc(100% - 13px) 55%,
+        calc(100% - 9px) 55%;
+    background-size: 4px 4px;
+    background-repeat: no-repeat;
+}
+
+#devstyle-panel .devstyle-field select option {
+    background: var(--ds-bg);
+    color: var(--ds-text);
+}
+
+/* Unit inside the field (240 px), not a separate box */
+#devstyle-panel .devstyle-input-row {
+    position: relative;
+    gap: 6px;
+}
+
+#devstyle-panel .devstyle-input-row:has(> .devstyle-unit) input[type="number"] {
+    width: 100%;
+    padding-right: 26px;
+}
+
+#devstyle-panel .devstyle-unit {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    width: auto;
+    min-width: 0;
+    height: auto;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--ds-text-4);
+    font-size: 10.5px;
+    transform: translateY(-50%);
+    pointer-events: none;
+}
+
+/* Drag a number field's label to change its value */
+#devstyle-panel .devstyle-field.is-scrubbable > label {
+    cursor: ew-resize;
+    user-select: none;
+}
+
+#devstyle-panel .devstyle-field.is-scrubbable > label:hover {
+    color: var(--ds-text);
+}
+
+#devstyle-panel.is-scrubbing,
+#devstyle-panel.is-scrubbing * {
+    cursor: ew-resize !important;
+}
+
+/* Color field */
+#devstyle-panel .devstyle-field input[type="color"] {
+    width: 28px;
+    min-width: 28px;
+    height: 28px;
+    padding: 3px;
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    background: var(--ds-surface);
+}
+
+#devstyle-panel .devstyle-eyedropper {
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: var(--ds-radius);
+    background: transparent;
+    color: var(--ds-text-3);
+}
+
+#devstyle-panel .devstyle-eyedropper:hover {
+    background: var(--ds-surface);
+    color: var(--ds-text);
+}
+
+#devstyle-panel .devstyle-swatch {
+    width: 16px;
+    height: 16px;
+    border: 1px solid rgba(var(--ds-contrast-rgb), 0.16);
+    transition: transform 0.12s var(--ds-ease);
+}
+
+/* Option buttons inside flex/grid/box sections */
+#devstyle-panel .devstyle-category-content button:not(.devstyle-header-button) {
+    transition:
+        background 0.12s,
+        border-color 0.12s,
+        color 0.12s,
+        transform 0.08s;
+}
+
+#devstyle-panel button:active:not(:disabled) {
+    transform: scale(0.97);
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+#devstyle-panel .devstyle-footer {
+    padding: 10px 12px 10px;
+    border-top: 1px solid var(--ds-border-subtle);
+    background: var(--ds-bg);
+}
+
+#devstyle-panel .devstyle-history-bar {
+    gap: 2px;
+    margin-bottom: 8px;
+}
+
+#devstyle-panel .devstyle-icon-button {
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: none;
+    border-radius: var(--ds-radius);
+    background: transparent;
+    color: var(--ds-text-2);
+}
+
+#devstyle-panel .devstyle-icon-button:hover:not(:disabled) {
+    background: var(--ds-surface);
+}
+
+#devstyle-panel .devstyle-change-count {
+    padding-left: 6px;
+    color: var(--ds-text-3);
+    font-size: 11px;
+}
+
+#devstyle-panel .devstyle-text-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 28px;
+    padding: 0 9px;
+    border: none;
+    border-radius: var(--ds-radius);
+    background: transparent;
+    color: var(--ds-text-2);
+    font-size: 11px;
+    font-weight: 550;
+}
+
+#devstyle-panel .devstyle-text-button:hover:not(:disabled) {
+    background: var(--ds-surface);
+}
+
+#devstyle-panel .devstyle-export-formats {
+    margin-bottom: 8px;
+}
+
+#devstyle-panel .devstyle-copy-row {
+    gap: 6px;
+}
+
+#devstyle-panel .devstyle-copy {
+    height: 32px;
+    border-radius: var(--ds-radius);
+    background: var(--ds-primary);
+    color: var(--ds-on-primary);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: -0.005em;
+    transition:
+        background 0.12s,
+        transform 0.08s;
+}
+
+#devstyle-panel .devstyle-copy:hover {
+    background: var(--ds-primary-hover);
+}
+
+#devstyle-panel .devstyle-copy-secondary {
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    background: transparent;
+    color: var(--ds-text);
+    font-size: 12px;
+    font-weight: 550;
+}
+
+/* Copy confirmation */
+#devstyle-panel .devstyle-copy.is-done,
+#devstyle-panel .devstyle-copy-secondary.is-done {
+    background: #16a34a;
+    border-color: #16a34a;
+    color: #ffffff;
+}
+
+#devstyle-panel .devstyle-status {
+    margin-top: 7px;
+    color: var(--ds-text-4);
+    font-size: 10.5px;
+}
+
+/* =====================================================
+   CHANGES / CONTRAST / SHADOW details on the new tokens
+===================================================== */
+
+#devstyle-panel .devstyle-change-row {
+    border-radius: var(--ds-radius);
+    background: var(--ds-surface);
+}
+
+#devstyle-panel .devstyle-change-prop {
+    color: var(--ds-accent-text);
+    font-family: var(--ds-mono);
+}
+
+#devstyle-panel .devstyle-changes-badge:not(:empty) {
+    background: var(--ds-accent);
+}
+
+#devstyle-panel .devstyle-contrast,
+#devstyle-panel .devstyle-shadow-layer {
+    border: 1px solid var(--ds-border-subtle);
+    border-radius: var(--ds-radius);
+    background: var(--ds-bg-2);
+}
+
+#devstyle-panel .devstyle-shadow-slider input[type="range"],
+#devstyle-panel .devstyle-shadow-color-row input[type="range"] {
+    accent-color: var(--ds-accent);
+}
+
+#devstyle-panel .devstyle-font-list {
+    border: none;
+    border-radius: var(--ds-radius-lg);
+    background: var(--ds-bg);
+    box-shadow: var(--ds-shadow-pop);
+}
+
+#devstyle-panel .devstyle-font-option.is-active,
+#devstyle-panel .devstyle-font-option:hover {
+    background: var(--ds-accent-soft);
+}
+
+/* =====================================================
+   INSPECT MODE: badge + hovered element label
+===================================================== */
+
+#devstyle-highlight {
+    border: 1.5px solid var(--ds-accent);
+    border-radius: 2px;
+    background: var(--ds-accent-soft);
+    transition:
+        left 0.06s linear,
+        top 0.06s linear,
+        width 0.06s linear,
+        height 0.06s linear;
+}
+
+#devstyle-highlight-label {
+    position: absolute;
+    bottom: 100%;
+    left: -1.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 4px;
+    padding: 3px 6px 3px 3px;
+    border-radius: var(--ds-radius-sm);
+    background: var(--ds-bg);
+    box-shadow: var(--ds-shadow-pop);
+    color: var(--ds-text);
+    font-family: var(--ds-font);
+    white-space: nowrap;
+}
+
+#devstyle-highlight-label.is-below {
+    top: 100%;
+    bottom: auto;
+    margin-top: 4px;
+    margin-bottom: 0;
+}
+
+#devstyle-highlight-label .devstyle-chip {
+    padding: 2px 5px;
+}
+
+.devstyle-highlight-size {
+    color: var(--ds-text-3);
+    font-family: var(--ds-mono);
+    font-size: 10.5px;
+}
+
+#devstyle-inspect-badge {
+    position: fixed;
+    top: 14px;
+    left: 50%;
+    z-index: 2147483647;
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 8px 7px 7px;
+    border-radius: 999px;
+    background: var(--ds-bg);
+    box-shadow: var(--ds-shadow-pop);
+    color: var(--ds-text);
+    font-family: var(--ds-font);
+    font-size: 12px;
+    -webkit-font-smoothing: antialiased;
+    transform: translateX(-50%);
+    animation: ds-badge-in 0.24s var(--ds-ease);
+    pointer-events: none;
+}
+
+#devstyle-inspect-badge .devstyle-logo {
+    border-radius: 999px;
+}
+
+.devstyle-inspect-name {
+    font-size: 13px;
+    font-weight: 650;
+    letter-spacing: -0.01em;
+}
+
+.devstyle-inspect-divider {
+    width: 1px;
+    height: 14px;
+    background: var(--ds-border);
+}
+
+.devstyle-inspect-hint {
+    color: var(--ds-text-3);
+}
+
+#devstyle-inspect-badge kbd {
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: var(--ds-surface);
+    color: var(--ds-text-2);
+    font-family: var(--ds-font);
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+/* Saved-changes banner and toast use the tokens too */
+#devstyle-saved-banner,
+#devstyle-toast {
+    border: none;
+    background: var(--ds-bg);
+    box-shadow: var(--ds-shadow);
+    color: var(--ds-text);
+    font-family: var(--ds-font);
+}
+
+/* =====================================================
+   MOTION
+===================================================== */
+
+@keyframes ds-panel-in {
+    from {
+        opacity: 0;
+        transform: translateY(6px) scale(0.985);
+    }
+}
+
+@keyframes ds-reveal {
+    from {
+        opacity: 0;
+        transform: translateY(-3px);
+    }
+}
+
+@keyframes ds-badge-in {
+    from {
+        opacity: 0;
+        transform: translate(-50%, -6px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #devstyle-panel,
+    #devstyle-panel *,
+    #devstyle-inspect-badge,
+    #devstyle-highlight {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* Box model center: size on its own line, "content" above it */
+#devstyle-panel .devstyle-box-content {
+    flex-direction: column;
+    gap: 1px;
+    min-height: 40px;
+    padding: 4px 2px;
+    background: var(--ds-accent-soft);
+    color: var(--ds-text-2);
+    font-size: 9px;
+    line-height: 1.2;
+}
+
+#devstyle-panel .devstyle-box-content strong {
+    color: var(--ds-text);
+    font-family: var(--ds-mono);
+    font-size: 9.5px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* Flexbox / Grid dropdowns sit side by side */
+#devstyle-panel [data-category="flex"] .devstyle-category-content > .devstyle-field:has(> select),
+#devstyle-panel [data-category="grid"] .devstyle-category-content > .devstyle-field:has(> select) {
+    grid-column: span 1;
+}

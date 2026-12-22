@@ -31,7 +31,11 @@ fs.cpSync(path.join(src, "icons"), path.join(dist, "icons"), { recursive: true }
 // Content script
 const contentDir = path.join(src, "content");
 const order = JSON.parse(fs.readFileSync(path.join(contentDir, "build-order.json"), "utf8"));
-const css = fs.readFileSync(path.join(contentDir, "content.css"), "utf8");
+// content.css holds the components; theme.css (the design system and
+// theme tokens) comes after it so its rules win.
+const css = ["content.css", "theme.css"]
+    .map((file) => fs.readFileSync(path.join(contentDir, file), "utf8"))
+    .join("\n");
 
 const body = order
     .map((file) => `// ---- ${file} ----\n${fs.readFileSync(path.join(contentDir, file), "utf8")}`)

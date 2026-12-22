@@ -1,5 +1,7 @@
 [
     "state.js",
+    "icons.js",
+    "theme.js",
     "changes.js",
     "states.js",
     "shadow.js",
@@ -9,6 +11,7 @@
     "google-fonts-data.js",
     "fonts.js",
     "shadow-editor.js",
+    "scrub.js",
     "shortcuts.js",
     "categories.js",
     "inspector.js",

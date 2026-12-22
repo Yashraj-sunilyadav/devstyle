@@ -49,49 +49,26 @@ function showEditor(element) {
 
     panel.innerHTML = `
 
-        <header
-            class="devstyle-header"
-            id="devstyle-drag-handle"
-        >
-
-            <div class="devstyle-header-main">
-
-                <div class="devstyle-brand">
-                    DevStyle
-                </div>
-
-
-                <div
-                    class="devstyle-selected-element"
-                    id="devstyle-selected-element"
-                >
-                    ${getElementName(element)}
-                </div>
-
+        <header class="devstyle-header" id="devstyle-drag-handle">
+            <div class="devstyle-brand" title="DevStyle">
+                ${logoSVG(22)}
+                <span class="devstyle-brand-name">DevStyle</span>
             </div>
 
+            <div class="devstyle-selected-element" id="devstyle-selected-element">
+                ${renderElementChip(element)}
+            </div>
 
             <div class="devstyle-header-actions">
-
-                <button
-                    id="devstyle-minimize"
-                    class="devstyle-header-button"
-                    title="Compact mode"
-                >
-                    −
-                </button>
-
-
-                <button
-                    id="devstyle-close"
-                    class="devstyle-header-button"
-                    title="Close"
-                >
-                    ×
-                </button>
-
+                <button id="devstyle-pick" class="devstyle-header-button" type="button"
+                    title="Pick another element (H)" aria-label="Pick another element">${icon("pick")}</button>
+                <button id="devstyle-theme" class="devstyle-header-button" type="button"
+                    title="Theme" aria-label="Change theme">${icon(THEME_ICONS[themePreference])}</button>
+                <button id="devstyle-minimize" class="devstyle-header-button" type="button"
+                    title="Compact mode" aria-label="Compact mode">${icon("compact")}</button>
+                <button id="devstyle-close" class="devstyle-header-button" type="button"
+                    title="Close (Esc)" aria-label="Close DevStyle">${icon("close")}</button>
             </div>
-
         </header>
 
 
@@ -102,9 +79,7 @@ function showEditor(element) {
             id="devstyle-search-wrap"
         >
 
-            <span class="devstyle-search-icon">
-                ⌕
-            </span>
+            <span class="devstyle-search-icon">${icon("search", 14)}</span>
 
 
             <input
@@ -130,10 +105,10 @@ function showEditor(element) {
         <footer class="devstyle-footer">
 
             <div class="devstyle-history-bar">
-                <button id="devstyle-undo" class="devstyle-icon-button" title="Undo (Ctrl+Z)" type="button">↶</button>
-                <button id="devstyle-redo" class="devstyle-icon-button" title="Redo (Ctrl+Shift+Z)" type="button">↷</button>
+                <button id="devstyle-undo" class="devstyle-icon-button" title="Undo (Ctrl+Z)" aria-label="Undo" type="button">${icon("undo")}</button>
+                <button id="devstyle-redo" class="devstyle-icon-button" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" type="button">${icon("redo")}</button>
                 <span id="devstyle-change-count" class="devstyle-change-count">No changes yet</span>
-                <button id="devstyle-reset-element" class="devstyle-text-button" title="Undo every change on this element" type="button">Reset element</button>
+                <button id="devstyle-reset-element" class="devstyle-text-button" title="Undo every change on this element" type="button">${icon("reset", 14)}<span>Reset</span></button>
             </div>
 
             <div class="devstyle-export-formats" role="group" aria-label="Copy format">
@@ -198,6 +173,20 @@ function showEditor(element) {
 // =====================================================
 // ELEMENT NAME
 // =====================================================
+
+// Header chip: tag in the accent color, then #id and .classes.
+function renderElementChip(element) {
+    const tag = element.tagName.toLowerCase();
+    const id = element.id ? `#${element.id}` : "";
+    const classes = [...element.classList]
+        .filter((name) => !name.startsWith("devstyle"))
+        .slice(0, 3)
+        .map((name) => `.${name}`)
+        .join("");
+    const full = `<${tag}>${id}${classes}`;
+
+    return `<span class="devstyle-chip" title="${escapeAttribute(full)}"><span class="devstyle-chip-tag">${escapeHTML(tag)}</span><span class="devstyle-chip-meta">${escapeHTML(id + classes)}</span></span>`;
+}
 
 function getElementName(element) {
     let name = `<${element.tagName.toLowerCase()}>`;

@@ -71,10 +71,14 @@ async function copyChangedCSS(element) {
         return;
     }
 
-    await copyText(
-        withFontImports(output, [element]),
-        `${EXPORT_FORMATS[exportFormat].label} copied!${fontHint([element])}`,
-    );
+    if (
+        await copyText(
+            withFontImports(output, [element]),
+            `${EXPORT_FORMATS[exportFormat].label} copied!${fontHint([element])}`,
+        )
+    ) {
+        flashCopied(uiById("devstyle-copy"));
+    }
 }
 
 // CSS exports start with the @import for any Google Fonts used.
@@ -116,10 +120,14 @@ async function copyAllChangedCSS() {
 
     const elements = getChangedElements();
 
-    await copyText(
+    const copied = await copyText(
         withFontImports(blocks.join("\n\n"), elements),
         `Copied ${blocks.length} ${label} ${blocks.length === 1 ? "rule" : "rules"}!${fontHint(elements)}`,
     );
+
+    if (copied) {
+        flashCopied(uiById("devstyle-copy-all"));
+    }
 }
 
 // withContext: include the selector (used by "Copy all", where
@@ -418,13 +426,16 @@ async function copyText(text, successMessage) {
         }
 
         setStatus(successMessage);
+        return true;
     } catch (error) {
         try {
             copyWithTextarea(text);
             setStatus(successMessage);
+            return true;
         } catch {
             console.error("Failed to copy CSS:", error);
             setStatus("Could not copy. Check clipboard permissions.");
+            return false;
         }
     }
 }

@@ -2,7 +2,7 @@ const categories = [
     {
         id: "layout",
         name: "Layout",
-        icon: "📐",
+        icon: "layout",
 
         properties: [
             {
@@ -67,7 +67,7 @@ const categories = [
     {
         id: "typography",
         name: "Typography",
-        icon: "🔤",
+        icon: "type",
 
         properties: [
             {
@@ -135,7 +135,7 @@ const categories = [
     {
         id: "appearance",
         name: "Appearance",
-        icon: "🎨",
+        icon: "palette",
 
         properties: [
             {
@@ -156,7 +156,7 @@ const categories = [
     {
         id: "border",
         name: "Border",
-        icon: "🧱",
+        icon: "border",
 
         properties: [
             {
@@ -192,7 +192,7 @@ const categories = [
     {
         id: "spacing",
         name: "Spacing",
-        icon: "📦",
+        icon: "spacing",
 
         properties: [
             {
@@ -218,7 +218,7 @@ const categories = [
     {
         id: "effects",
         name: "Effects",
-        icon: "✨",
+        icon: "effects",
 
         properties: [
             {
@@ -231,7 +231,7 @@ const categories = [
     {
         id: "box-model",
         name: "Box Model",
-        icon: "▣",
+        icon: "box",
 
         properties: [
             {

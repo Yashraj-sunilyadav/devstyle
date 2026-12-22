@@ -892,6 +892,97 @@ test("measure tool: Alt+hover distances, own spacing, Alt+click to pin, Esc to c
     await page.keyboard.press("Escape");
 });
 
+// ---------------------------------------------------------------
+// v2.4 UI
+// ---------------------------------------------------------------
+
+test("inspect mode shows the DevStyle badge and a label on the hovered element", async () => {
+    await freshPage();
+    await startInspector(worker, page);
+
+    const badge = page.locator("#devstyle-inspect-badge");
+    await badge.waitFor();
+    assert.match(await badge.innerText(), /DevStyle[\s\S]*Click an element/);
+    assert.equal(await badge.locator("svg.devstyle-logo").count(), 1);
+
+    await page.locator(".card").hover({ position: { x: 150, y: 5 } });
+    assert.match(
+        await page.locator("#devstyle-highlight-label").innerText(),
+        /div\.card[\s\S]*\d+ × \d+/,
+    );
+
+    await page.keyboard.press("Escape");
+    assert.equal(await badge.count(), 0);
+});
+
+test("theme follows the system, cycles auto → light → dark, and is remembered", async () => {
+    await freshPage();
+    await page.emulateMedia({ colorScheme: "light" });
+    await select("#title");
+
+    const theme = () => page.evaluate(() => document.querySelector("devstyle-root").dataset.theme);
+    assert.equal(await theme(), "light");
+
+    await page.locator("#devstyle-theme").click(); // light
+    assert.equal(await theme(), "light");
+    await page.locator("#devstyle-theme").click(); // dark
+    assert.equal(await theme(), "dark");
+    assert.match(await page.locator("#devstyle-theme").getAttribute("title"), /dark/);
+
+    // Panel colors come from the theme tokens.
+    const bg = await page
+        .locator("#devstyle-panel")
+        .evaluate((el) => getComputedStyle(el).backgroundColor);
+    assert.equal(bg, "rgb(30, 30, 33)");
+
+    await freshPage({ keepStorage: true });
+    await select("#title");
+    assert.equal(await theme(), "dark");
+    await page.emulateMedia({ colorScheme: "dark" });
+});
+
+test("drag a number label to change the value; Shift+arrow steps by 10", async () => {
+    await freshPage();
+    await select(".card");
+    await openCategory("layout");
+
+    const field = page.locator('#devstyle-panel input[data-property="width"]');
+    const label = field.locator("xpath=ancestor::div[contains(@class,'devstyle-field')]/label");
+
+    // Let the panel and section open animations finish first.
+    await page.waitForTimeout(300);
+    const box = await label.boundingBox();
+    await page.mouse.move(box.x + 10, box.y + box.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(box.x + 30, box.y + box.height / 2, { steps: 4 });
+    await page.mouse.up();
+
+    // 20px of drag = +10 (2px per step), from 200px.
+    assert.equal(await inline(".card", "width"), "210px");
+
+    // The whole drag is one undo step.
+    await page.locator("#devstyle-undo").click();
+    assert.equal(await inline(".card", "width"), "");
+    await page.locator("#devstyle-redo").click();
+    assert.equal(await inline(".card", "width"), "210px");
+
+    await field.focus();
+    await page.keyboard.press("Shift+ArrowUp");
+    assert.equal(await inline(".card", "width"), "220px");
+});
+
+test("copy buttons confirm with a check", async () => {
+    await freshPage();
+    await select("#title");
+    await openCategory("layout");
+    await setNumber("width", 300);
+    await page.locator("#devstyle-copy").click();
+    await page.locator("#devstyle-copy.is-done", { hasText: "Copied" }).waitFor({ timeout: 1000 });
+    await page
+        .locator("#devstyle-copy:not(.is-done)", { hasText: "Copy CSS" })
+        .waitFor({ timeout: 3000 });
+});
+
 test("no errors were thrown by the page or DevStyle", async () => {
     await page.waitForTimeout(300);
     assert.deepEqual(errors, []);

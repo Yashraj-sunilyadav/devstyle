@@ -1,0 +1,18 @@
+<!-- Mark 4 for 16 and 32 px: full-bleed square, large spark, accent dot. -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="m4s-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#30303c"/>
+      <stop offset="1" stop-color="#07070a"/>
+    </linearGradient>
+    <linearGradient id="m4s-accent" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#7dd3fc"/>
+      <stop offset="0.5" stop-color="#818cf8"/>
+      <stop offset="1" stop-color="#c084fc"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="28" fill="url(#m4s-bg)"/>
+  <rect x="2" y="2" width="124" height="124" rx="26" fill="none" stroke="#ffffff" stroke-opacity="0.22" stroke-width="4"/>
+  <path d="M60 14 C63 46 76 59 106 62 C76 65 63 78 60 110 C57 78 44 65 14 62 C44 59 57 46 60 14 Z" fill="#ffffff"/>
+  <circle cx="103" cy="103" r="15" fill="url(#m4s-accent)"/>
+</svg>

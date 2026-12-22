@@ -5,11 +5,14 @@
 
 let exportFormatLoaded = false;
 
+let highlightLabel = null;
+
 chrome.runtime.onMessage.addListener((message) => {
     if (message.type === "START_INSPECT") {
         if (!exportFormatLoaded) {
             exportFormatLoaded = true;
             loadExportFormat();
+            loadThemePreference();
         }
 
         startInspector();
@@ -52,7 +55,35 @@ function createHighlight() {
 
     highlight.id = "devstyle-highlight";
 
+    // Label on the hovered element: tag, #id/.class and size.
+    highlightLabel = document.createElement("div");
+    highlightLabel.id = "devstyle-highlight-label";
+    highlight.appendChild(highlightLabel);
+
     mountUI(highlight);
+
+    showInspectBadge();
+}
+
+// Floating DevStyle badge while picking an element.
+function showInspectBadge() {
+    if (uiById("devstyle-inspect-badge")) {
+        return;
+    }
+
+    const badge = document.createElement("div");
+
+    badge.id = "devstyle-inspect-badge";
+    badge.setAttribute("role", "status");
+    badge.innerHTML = `
+        ${logoSVG(22)}
+        <span class="devstyle-inspect-name">DevStyle</span>
+        <span class="devstyle-inspect-divider" aria-hidden="true"></span>
+        <span class="devstyle-inspect-hint">Click an element to edit it</span>
+        <kbd>Esc</kbd>
+    `;
+
+    mountUI(badge);
 }
 
 // =====================================================
@@ -83,6 +114,13 @@ function handleMouseMove(event) {
     highlight.style.width = `${rect.width}px`;
 
     highlight.style.height = `${rect.height}px`;
+
+    if (highlightLabel) {
+        highlightLabel.innerHTML = `${renderElementChip(element)}<span class="devstyle-highlight-size">${Math.round(rect.width)} × ${Math.round(rect.height)}</span>`;
+
+        // Below the element when there's no room above it.
+        highlightLabel.classList.toggle("is-below", rect.top < 30);
+    }
 }
 
 // =====================================================
@@ -132,5 +170,8 @@ function stopInspector() {
         highlight.remove();
 
         highlight = null;
+        highlightLabel = null;
     }
+
+    uiById("devstyle-inspect-badge")?.remove();
 }

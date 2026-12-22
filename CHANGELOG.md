@@ -1,5 +1,26 @@
 # Changelog
 
+## 2.4.0
+
+### Design
+- New design system in `src/content/theme.css`: theme tokens for every color, a modern system font stack instead of Arial, consistent radii and spacing.
+- Interface modeled on professional design tools: flat sections with hairline dividers, 28px controls with borders on hover, units inside fields, related fields side by side (Width | Height, Flexbox dropdowns), one accent color.
+- Line-icon set (`icons.js`) replaces the emoji section icons and text buttons.
+- Header: logo, the selected element as a chip, and icon buttons for pick another element, theme, compact and close.
+- **Light theme**, following the system by default; switch Auto / Light / Dark in the panel or popup.
+- **Inspect mode** shows a DevStyle badge at the top of the page and a label with tag, class and size on the hovered element.
+- Popup redesigned around a 56px logo, with platform-aware shortcut keys and the theme switch.
+- **Logo Mark 4**: Mark 1 with no outer margin and a 40% larger spark, now the extension icon. Mark 1 is kept.
+- Motion: panel and sections animate in, buttons press; all off with reduced motion.
+
+### Added
+- Drag a number field's label to change its value (Shift ×10, Alt ×0.1); Shift+↑/↓ changes it by 10. A drag is one undo step.
+- Copy buttons confirm with "✓ Copied".
+
+### Fixed
+- The dropdown arrow is drawn with CSS gradients; an inline `data:` image would have been blocked on strict-CSP sites.
+- The element name reads as one line for screen readers ("h1#title").
+
 ## 2.3.0
 
 ### Added

@@ -24,9 +24,7 @@ function renderFlexCategory(element) {
 
                 <span class="devstyle-category-left">
 
-                    <span class="devstyle-category-icon">
-                        ↔
-                    </span>
+                    <span class="devstyle-category-icon">${icon("flex")}</span>
 
                     <span>
                         Flexbox
@@ -34,9 +32,7 @@ function renderFlexCategory(element) {
 
                 </span>
 
-                <span class="devstyle-arrow">
-                    ⌄
-                </span>
+                <span class="devstyle-arrow">${icon("chevron")}</span>
 
             </button>
 

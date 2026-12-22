@@ -62,49 +62,7 @@ document.addEventListener(
         if (key === "h" && panel) {
             event.preventDefault();
 
-            // -------------------------------------
-            // 1. CLOSE LAYOUT INSPECTOR
-            // -------------------------------------
-
-            if (typeof stopUniversalLayoutInspector === "function") {
-                stopUniversalLayoutInspector();
-            }
-
-            if (typeof clearLayoutHighlight === "function") {
-                clearLayoutHighlight();
-            }
-
-            // -------------------------------------
-            // 2. STOP MOVE MODE
-            // -------------------------------------
-
-            if (movingElement) {
-                stopElementMove();
-            }
-
-            // -------------------------------------
-            // 3. STOP RESIZE MODE
-            // -------------------------------------
-
-            if (typeof resizingElement !== "undefined" && resizingElement) {
-                if (typeof stopElementResize === "function") {
-                    stopElementResize();
-                }
-            }
-
-            // -------------------------------------
-            // 4. STOP CURRENT INSPECTOR
-            // -------------------------------------
-
-            if (inspecting) {
-                stopInspector();
-            }
-
-            // -------------------------------------
-            // 5. START NORMAL INSPECT MODE
-            // -------------------------------------
-
-            startInspector();
+            pickAnotherElement();
 
             return;
         }
@@ -227,3 +185,23 @@ document.addEventListener(
     },
     true,
 );
+
+// H and the header's pick button: stop any mode, then pick again.
+function pickAnotherElement() {
+    stopUniversalLayoutInspector();
+    clearLayoutHighlight();
+
+    if (movingElement) {
+        stopElementMove();
+    }
+
+    if (resizingElement) {
+        stopElementResize();
+    }
+
+    if (inspecting) {
+        stopInspector();
+    }
+
+    startInspector();
+}

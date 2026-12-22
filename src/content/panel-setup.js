@@ -13,6 +13,10 @@ function setupPanel(element) {
 
     setupMinimize();
 
+    uiById("devstyle-pick").addEventListener("click", pickAnotherElement);
+
+    uiById("devstyle-theme").addEventListener("click", cycleTheme);
+
     uiById("devstyle-close").addEventListener("click", () => {
         resetEditingState();
         removePanel();
@@ -35,6 +39,8 @@ function setupPanel(element) {
     setupFontPicker(element);
 
     setupShadowEditor(element);
+
+    setupNumberScrubbing();
 
     const resizeButton = uiById("devstyle-resize-button");
 
@@ -68,22 +74,16 @@ function setupCategoryToggles() {
 
             const content = category.querySelector("[data-category-content]");
 
-            const arrow = category.querySelector(".devstyle-arrow");
-
             const isOpen = category.classList.contains("is-open");
 
             if (isOpen) {
                 category.classList.remove("is-open");
 
                 content.style.display = "none";
-
-                arrow.textContent = "⌄";
             } else {
                 category.classList.add("is-open");
 
-                content.style.display = "block";
-
-                arrow.textContent = "⌃";
+                content.style.display = "grid";
 
                 /*
                  * Put the newly opened category

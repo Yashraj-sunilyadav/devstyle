@@ -39,9 +39,7 @@ function renderUniversalLayoutCategory(element) {
 
                 <span class="devstyle-category-left">
 
-                    <span class="devstyle-category-icon">
-                        ▦
-                    </span>
+                    <span class="devstyle-category-icon">${icon("tree")}</span>
 
                     <span>
                         Layout Inspector
@@ -50,9 +48,7 @@ function renderUniversalLayoutCategory(element) {
                 </span>
 
 
-                <span class="devstyle-arrow">
-                    ⌄
-                </span>
+                <span class="devstyle-arrow">${icon("chevron")}</span>
 
             </button>
 

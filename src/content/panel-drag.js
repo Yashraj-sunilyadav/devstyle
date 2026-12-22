@@ -85,17 +85,18 @@ function stopDragging() {
 function setupMinimize() {
     const button = uiById("devstyle-minimize");
 
+    const update = () => {
+        const compact = panel.classList.contains("devstyle-compact");
+
+        button.innerHTML = icon(compact ? "expand" : "compact");
+        button.title = compact ? "Expand editor" : "Compact mode";
+        button.setAttribute("aria-label", button.title);
+    };
+
     button.addEventListener("click", () => {
-        const minimized = panel.classList.toggle("devstyle-compact");
-
-        if (minimized) {
-            button.textContent = "+";
-
-            button.title = "Expand editor";
-        } else {
-            button.textContent = "−";
-
-            button.title = "Compact editor";
-        }
+        panel.classList.toggle("devstyle-compact");
+        update();
     });
+
+    update();
 }

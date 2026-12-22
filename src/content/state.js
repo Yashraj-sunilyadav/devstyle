@@ -75,6 +75,8 @@ function getUIRoot() {
 
     document.documentElement.appendChild(uiHost);
 
+    applyTheme();
+
     return uiRoot;
 }
 

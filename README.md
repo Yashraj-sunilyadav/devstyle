@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="docs/brand/mark-1.svg" width="96" height="96" alt="DevStyle logo">
+<img src="docs/brand/mark-4.svg" width="104" height="104" alt="DevStyle logo">
 
 # DevStyle
 
@@ -8,7 +8,7 @@
 
 Select an element. Change the CSS. See the result instantly.
 
-![Version](https://img.shields.io/badge/version-2.3.0-black)
+![Version](https://img.shields.io/badge/version-2.4.0-black)
 ![Manifest](https://img.shields.io/badge/Manifest-V3-blue)
 ![Status](https://img.shields.io/badge/status-active%20development-yellow)
 ![License](https://img.shields.io/badge/license-MIT-green)
@@ -28,6 +28,15 @@ Select an element. Change the CSS. See the result instantly.
   Suggested flow: Ctrl+Shift+E → click a card → drag width → change color → Ctrl+Z → Copy CSS.
 -->
 <!-- ![DevStyle demo](docs/demo.gif) -->
+
+<p align="center">
+  <img src="docs/screenshots/panel-dark.png" width="360" alt="DevStyle panel, dark theme">
+  &nbsp;
+  <img src="docs/screenshots/panel-light.png" width="360" alt="DevStyle panel, light theme">
+</p>
+<p align="center">
+  <img src="docs/screenshots/inspect-mode.png" width="740" alt="Inspect mode with the DevStyle badge and element label">
+</p>
 
 ## 📚 Table of Contents
 
@@ -91,6 +100,8 @@ flowchart TD
 | ♿ Contrast checker | ✅ | Live WCAG AA/AAA check for text, with a one-click fix |
 | 🔤 Font picker | ✅ | Search all ~1,900 Google Fonts plus the page's and system fonts, previewed live; loads the font and exports its `@import` |
 | 🛡️ Style isolation | ✅ | Panel lives in a Shadow DOM, so websites can't break its look |
+| 🌗 Light & dark themes | ✅ | Follows your system, or pick Light / Dark |
+| 🎚️ Pro inputs | ✅ | Drag a field's label to change its value, Shift+↑/↓ for steps of 10 |
 | ⌨️ Keyboard Shortcuts | ✅ | Fast keyboard-driven workflow |
 | 🎨 Design System Generator | 🔜 | Analyze and generate website design systems |
 
@@ -409,6 +420,16 @@ flowchart LR
 
 ---
 
+## 🎨 Interface
+
+The panel follows the conventions of professional design tools: flat sections separated by hairlines, compact 28px controls whose borders appear on hover, units inside the fields (`240 px`), related fields side by side, one accent color, and a line-icon set instead of emoji.
+
+- **Header:** logo, the selected element as a chip (`div.card`), and buttons to pick another element, switch theme, go compact, and close.
+- **Inspect mode:** a DevStyle badge at the top of the page, and a label on the hovered element with its size.
+- **Number fields:** drag the label left or right to change the value (Shift = ×10, Alt = ×0.1), or use Shift+↑/↓.
+- **Themes:** Auto (follows your system), Light or Dark, from the panel header or the popup.
+- Copy buttons confirm with ✓, sections open with a short animation, and all motion turns off when your system asks for reduced motion.
+
 ## ⌨️ Keyboard Shortcuts
 
 | Shortcut (Win/Linux) | Shortcut (macOS) | Action |
@@ -421,6 +442,7 @@ flowchart LR
 | `Ctrl + Shift + Z` / `Ctrl + Y` | `Cmd + Shift + Z` | Redo |
 | `Alt` + hover | `Option` + hover | Measure distances to the selected element |
 | `Alt` + click | `Option` + click | Pin the measurement (`Esc` clears it) |
+| `Shift` + `↑` / `↓` | `Shift` + `↑` / `↓` | Change a number field by 10 |
 
 Letter shortcuts are ignored while you type in a field and never fire together with `Ctrl`, `Cmd` or `Alt`.
 
@@ -621,7 +643,7 @@ If DevStyle is useful to you:
 
 ## 🎨 Logo
 
-The logo lives in [`docs/brand/`](docs/brand/) as SVG: **Mark 1** (Spark Select, used for the extension), **Mark 2** (Curly Spark) and **Mark 3** (Frame D). See them side by side in [`logo-marks.png`](docs/brand/logo-marks.png). To switch the extension icon, run `npm run icons -- 2` (or `3`), then `npm run build`.
+The logo lives in [`docs/brand/`](docs/brand/) as SVG: **Mark 4** (Spark Select with a larger spark, used for the extension), **Mark 1** (the original Spark Select), **Mark 2** (Curly Spark) and **Mark 3** (Frame D). See them side by side in [`logo-marks.png`](docs/brand/logo-marks.png). To switch the extension icon, run `npm run icons -- 1` (or `2`, `3`), then `npm run build`.
 
 ## 📄 License
 
