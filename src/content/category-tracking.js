@@ -44,28 +44,37 @@ function setupResponsiveStickyCategory() {
         return;
     }
 
+    // Keep a reference to this panel: the global `panel` changes
+    // (or becomes null) when the panel is re-rendered or closed.
+    const observedPanel = panel;
+
     const resizeObserver = new ResizeObserver(() => {
-        const width = panel.getBoundingClientRect().width;
+        if (!observedPanel.isConnected) {
+            resizeObserver.disconnect();
+            return;
+        }
+
+        const width = observedPanel.getBoundingClientRect().width;
 
         // Large / normal panel
         if (width >= 340) {
-            panel.classList.remove("devstyle-small-panel");
+            observedPanel.classList.remove("devstyle-small-panel");
 
-            panel.classList.remove("devstyle-medium-panel");
+            observedPanel.classList.remove("devstyle-medium-panel");
         }
 
         // Medium panel
         else if (width >= 290) {
-            panel.classList.remove("devstyle-small-panel");
+            observedPanel.classList.remove("devstyle-small-panel");
 
-            panel.classList.add("devstyle-medium-panel");
+            observedPanel.classList.add("devstyle-medium-panel");
         }
 
         // Small panel
         else {
-            panel.classList.remove("devstyle-medium-panel");
+            observedPanel.classList.remove("devstyle-medium-panel");
 
-            panel.classList.add("devstyle-small-panel");
+            observedPanel.classList.add("devstyle-small-panel");
         }
     });
 

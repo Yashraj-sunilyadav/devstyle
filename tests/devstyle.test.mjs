@@ -21,6 +21,13 @@ async function freshPage() {
     page?.close();
     page = await context.newPage();
     page.on("pageerror", (e) => errors.push(e.message));
+    // Errors thrown by the content script (an isolated world) don't
+    // reach "pageerror", so listen for them over CDP as well.
+    const cdp = await context.newCDPSession(page);
+    await cdp.send("Runtime.enable");
+    cdp.on("Runtime.exceptionThrown", (e) =>
+        errors.push(e.exceptionDetails.exception?.description || e.exceptionDetails.text),
+    );
     page.on("console", (m) => {
         if (m.type() === "error") errors.push(m.text());
     });
@@ -275,6 +282,21 @@ test("starting on a chrome:// page fails cleanly", async () => {
     await chromePage.close();
 });
 
-test("no page errors were logged", () => {
+test("closing and reopening after edits keeps working", async () => {
+    await freshPage();
+    await select(".card");
+    await openCategory("layout");
+    await page.locator('#devstyle-panel input[data-property="width"]').fill("240");
+    await page.locator("#devstyle-undo").click();
+    await page.locator("#devstyle-redo").click();
+    await page.locator("#devstyle-close").click();
+    await page.setViewportSize({ width: 1000, height: 700 });
+    await select("#title");
+    assert.match(await page.locator("#devstyle-change-count").innerText(), /1 element edited/);
+    await page.setViewportSize({ width: 1280, height: 720 });
+});
+
+test("no errors were thrown by the page or DevStyle", async () => {
+    await page.waitForTimeout(300);
     assert.deepEqual(errors, []);
 });

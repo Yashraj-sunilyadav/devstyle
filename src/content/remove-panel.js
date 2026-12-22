@@ -84,6 +84,8 @@ function removePanel() {
     // REMOVE PANEL
     // =========================================
 
+    panel._devstyleResizeObserver?.disconnect();
+
     panel.remove();
 
     panel = null;
