@@ -4,6 +4,7 @@
     "tailwind.js",
     "color.js",
     "color-tools.js",
+    "fonts.js",
     "shortcuts.js",
     "categories.js",
     "inspector.js",

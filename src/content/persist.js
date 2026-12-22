@@ -98,6 +98,10 @@ function reapplySavedChanges(saved) {
 
     const applied = applyInlineValues(list, { rememberOriginals: true });
 
+    loadFontsForValues(
+        list.filter(({ prop }) => prop === "font-family").map(({ value }) => value.value),
+    );
+
     updateChangeUI();
 
     return { applied, missing };

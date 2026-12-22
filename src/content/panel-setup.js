@@ -27,6 +27,8 @@ function setupPanel(element) {
 
     setupColorTools(element);
 
+    setupFontPicker(element);
+
     const resizeButton = uiById("devstyle-resize-button");
 
     if (resizeButton) {

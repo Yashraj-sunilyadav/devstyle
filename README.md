@@ -84,6 +84,7 @@ flowchart TD
 | 💾 Saved changes | ✅ | Edits are saved per page and can be re-applied after a reload |
 | 💧 Eyedropper & page palette | ✅ | Pick any color on screen, or reuse the site's own colors |
 | ♿ Contrast checker | ✅ | Live WCAG AA/AAA check for text, with a one-click fix |
+| 🔤 Font picker | ✅ | Search 80 Google Fonts plus the page's and system fonts, previewed live; loads the font and exports its `@import` |
 | 🛡️ Style isolation | ✅ | Panel lives in a Shadow DOM, so websites can't break its look |
 | ⌨️ Keyboard Shortcuts | ✅ | Fast keyboard-driven workflow |
 | 🎨 Design System Generator | 🔜 | Analyze and generate website design systems |
@@ -308,6 +309,31 @@ Switch the format with the **CSS / Tailwind / React** toggle above the Copy butt
 | React | `style={{ width: "256px", color: "#ef4444" }}` |
 
 Tailwind values that match the default theme become named classes (`p-4`, `text-sm`, `rounded-lg`, `text-red-500`); anything else becomes an exact arbitrary value (`w-[237px]`, `text-[#1a2b3c]`), so the result always looks the same. Color names follow the Tailwind v3 palette.
+
+</details>
+
+<details>
+<summary><strong>🔤 Font Picker</strong></summary>
+<br>
+
+**Typography → Font Family** is a searchable list. Each name is shown in its own font.
+
+- **On this page:** fonts the website already uses
+- **Google Fonts:** 80 popular fonts (Inter, Poppins, Plus Jakarta Sans, Playfair Display, JetBrains Mono, …). Search by name or by type: `serif`, `mono`, `display`, `script`
+- **System:** Arial, Georgia, system-ui, …
+- Type any other name and pick **Use "…"** for fonts not in the list
+
+Use ↑ ↓ and Enter to choose, Esc to cancel. Picking a Google Font loads it into the page with all its weights. **Copy CSS** then starts with the matching `@import`, and the field has **Copy &lt;link&gt;** / **Copy @import** buttons for Tailwind or React projects:
+
+```css
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap");
+
+h1#title {
+    font-family: "Inter", sans-serif;
+}
+```
+
+Some sites block outside fonts with a Content-Security-Policy. DevStyle tells you when that happens; the copied CSS still works on your own site.
 
 </details>
 

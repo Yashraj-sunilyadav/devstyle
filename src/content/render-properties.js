@@ -164,58 +164,7 @@ function renderProperty(element, property) {
     // =========================================
 
     if (property.type === "font") {
-        const fonts = [
-            "Arial",
-            "Inter",
-            "Roboto",
-            "Poppins",
-            "Verdana",
-            "Helvetica",
-            "Georgia",
-            "Times New Roman",
-            "Courier New",
-            "sans-serif",
-            "serif",
-            "monospace",
-        ];
-
-        const currentFont = value.split(",")[0].replace(/"/g, "").trim();
-
-        return `
-            <div
-                class="devstyle-field"
-                data-property-name="${searchText}"
-            >
-
-                <label>
-                    ${property.label}
-                </label>
-
-                <select
-                    data-property="${property.property}"
-                >
-
-                    ${fonts
-                        .map(
-                            (font) => `
-                            <option
-                                value="${font}"
-                                ${
-                                    currentFont.toLowerCase() === font.toLowerCase()
-                                        ? "selected"
-                                        : ""
-                                }
-                            >
-                                ${font}
-                            </option>
-                        `,
-                        )
-                        .join("")}
-
-                </select>
-
-            </div>
-        `;
+        return renderFontField(element, property, value);
     }
 
     // =========================================

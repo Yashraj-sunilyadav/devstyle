@@ -33,7 +33,9 @@ async function freshPage({ keepStorage = false } = {}) {
         errors.push(e.exceptionDetails.exception?.description || e.exceptionDetails.text),
     );
     page.on("console", (m) => {
-        if (m.type() === "error") errors.push(m.text());
+        // The "blocked Google Fonts" test fails those requests on purpose.
+        const expected = m.location().url?.startsWith("https://fonts.googleapis.com/");
+        if (m.type() === "error" && !expected) errors.push(m.text());
     });
     await page.goto(url);
     return page;
@@ -467,6 +469,128 @@ test("contrast checker shows the ratio and fixes failing text", async () => {
     const ratio = parseFloat((await contrast.innerText()).match(/([\d.]+):1/)[1]);
     assert.ok(ratio >= 3, `ratio ${ratio}`);
     assert.match(await contrast.innerText(), /AA ✓/);
+});
+
+// Google Fonts isn't reachable from the test machine, so stand in
+// for it: "ok" serves @font-face rules (using a local font file),
+// "blocked" fails the request like a strict CSP would.
+async function fakeGoogleFonts(mode) {
+    await context.unroute("https://fonts.googleapis.com/**").catch(() => {});
+    await context.route("https://fonts.googleapis.com/**", (route) => {
+        if (mode === "blocked") return route.abort();
+        const families = [...new URL(route.request().url()).searchParams.getAll("family")].map(
+            (f) => f.split(":")[0].replace(/\+/g, " "),
+        );
+        return route.fulfill({
+            contentType: "text/css",
+            body: families
+                .map(
+                    (f) =>
+                        `@font-face { font-family: "${f}"; src: local("DejaVu Sans"), local("Arial"); }`,
+                )
+                .join("\n"),
+        });
+    });
+}
+
+test("font picker searches, previews and applies Google Fonts", async () => {
+    await fakeGoogleFonts("ok");
+    await freshPage();
+    await select("#title");
+    await openCategory("typography");
+
+    const search = page.locator("#devstyle-font-search");
+    await search.click();
+    await search.fill("jakarta");
+
+    const options = page.locator("#devstyle-font-list [data-font-index]");
+    assert.match(await options.first().innerText(), /Plus Jakarta Sans/);
+
+    // Each option is previewed in its own font.
+    assert.match(
+        await options
+            .first()
+            .locator(".devstyle-font-name")
+            .evaluate((el) => el.style.fontFamily),
+        /Plus Jakarta Sans/,
+    );
+
+    await page.keyboard.press("Enter");
+    assert.equal(await inline("#title", "font-family"), '"Plus Jakarta Sans", sans-serif');
+
+    // The font is loaded into the page with all its weights.
+    const href = await page.evaluate(
+        () => document.querySelector('link[data-devstyle-font="Plus Jakarta Sans"]')?.href,
+    );
+    assert.equal(
+        href,
+        "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200..800&display=swap",
+    );
+
+    // Copy CSS starts with the @import for the font.
+    await page.locator("#devstyle-copy").click();
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    assert.match(
+        copied,
+        /^@import url\("https:\/\/fonts\.googleapis\.com\/css2\?family=Plus\+Jakarta\+Sans:wght@200\.\.800&display=swap"\);\n\n/,
+    );
+    assert.match(copied, /font-family: "Plus Jakarta Sans", sans-serif;/);
+
+    // The field also offers the <link> tag.
+    await page.locator('[data-font-copy="link"]').click();
+    assert.match(
+        await page.evaluate(() => navigator.clipboard.readText()),
+        /^<link href="https:\/\/fonts\.googleapis\.com\/css2\?family=Plus\+Jakarta\+Sans/,
+    );
+    assert.equal(await page.locator("#devstyle-font-warning").isVisible(), false);
+});
+
+test("font picker lists page and system fonts, filters by category, and accepts custom names", async () => {
+    await fakeGoogleFonts("ok");
+    await freshPage();
+    await select("#title");
+    await openCategory("typography");
+
+    const search = page.locator("#devstyle-font-search");
+    await search.click();
+    const groups = await page.locator(".devstyle-font-group").allTextContents();
+    assert.deepEqual(
+        groups.map((g) => g.trim()),
+        ["On this page", "Google Fonts", "System"],
+    );
+
+    await search.fill("mono");
+    const names = await page.locator("#devstyle-font-list .devstyle-font-name").allInnerTexts();
+    assert.ok(names.includes("JetBrains Mono") && names.includes("Fira Code"), names.join(", "));
+
+    await search.fill("My Brand Font");
+    const last = page.locator("#devstyle-font-list [data-font-index]").last();
+    assert.match(await last.innerText(), /Use “My Brand Font”/);
+    await last.click();
+    assert.equal(await inline("#title", "font-family"), '"My Brand Font"');
+
+    // Esc puts back the current font name.
+    await search.click();
+    await search.fill("xyz");
+    await page.keyboard.press("Escape");
+    assert.equal(await search.inputValue(), "My Brand Font");
+});
+
+test("font picker warns when a site blocks Google Fonts", async () => {
+    await fakeGoogleFonts("blocked");
+    await freshPage();
+    await select("#title");
+    await openCategory("typography");
+    await page.locator("#devstyle-font-search").click();
+    await page.locator("#devstyle-font-search").fill("Lora");
+    await page.keyboard.press("Enter");
+
+    const warning = page.locator("#devstyle-font-warning");
+    await warning.waitFor();
+    assert.match(await warning.innerText(), /blocks Google Fonts/);
+    // The style is still applied, so it can be copied.
+    assert.match(await inline("#title", "font-family"), /^"?Lora"?, serif$/);
+    await context.unroute("https://fonts.googleapis.com/**");
 });
 
 test("no errors were thrown by the page or DevStyle", async () => {

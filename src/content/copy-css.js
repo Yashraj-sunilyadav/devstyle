@@ -71,7 +71,35 @@ async function copyChangedCSS(element) {
         return;
     }
 
-    await copyText(output, `${EXPORT_FORMATS[exportFormat].label} copied!`);
+    await copyText(
+        withFontImports(output, [element]),
+        `${EXPORT_FORMATS[exportFormat].label} copied!${fontHint([element])}`,
+    );
+}
+
+// CSS exports start with the @import for any Google Fonts used.
+// Tailwind and React output can't hold one, so the status line
+// points to the font's own Copy buttons instead.
+function withFontImports(output, elements) {
+    if (exportFormat !== "css") {
+        return output;
+    }
+
+    const fonts = getGoogleFontsInChanges(elements);
+
+    if (!fonts.length) {
+        return output;
+    }
+
+    return `@import url("${googleFontUrl(fonts)}");\n\n${output}`;
+}
+
+function fontHint(elements) {
+    if (exportFormat === "css" || !getGoogleFontsInChanges(elements).length) {
+        return "";
+    }
+
+    return " Copy the font link from Typography.";
 }
 
 async function copyAllChangedCSS() {
@@ -86,9 +114,11 @@ async function copyAllChangedCSS() {
 
     const label = EXPORT_FORMATS[exportFormat].label;
 
+    const elements = getChangedElements();
+
     await copyText(
-        blocks.join("\n\n"),
-        `Copied ${blocks.length} ${label} ${blocks.length === 1 ? "rule" : "rules"}!`,
+        withFontImports(blocks.join("\n\n"), elements),
+        `Copied ${blocks.length} ${label} ${blocks.length === 1 ? "rule" : "rules"}!${fontHint(elements)}`,
     );
 }
 
