@@ -42,6 +42,10 @@ function setupPanel(element) {
 
     setupNumberScrubbing();
 
+    setupElementTools(element);
+
+    setupCodeSection(element);
+
     const resizeButton = uiById("devstyle-resize-button");
 
     if (resizeButton) {

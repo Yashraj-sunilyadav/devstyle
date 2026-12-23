@@ -111,6 +111,11 @@ async function copyAllChangedCSS() {
         .map((element) => buildExport(element, exportFormat, true))
         .filter(Boolean);
 
+    // Free CSS from the Code section is plain CSS in any format.
+    if (hasPageCSS()) {
+        blocks.push(`/* Page CSS */\n${pageCSS.trim()}`);
+    }
+
     if (!blocks.length) {
         setStatus("No changes to copy yet");
         return;

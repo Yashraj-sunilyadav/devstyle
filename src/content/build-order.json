@@ -32,5 +32,8 @@
     "box-model.js",
     "move.js",
     "resize.js",
-    "measure.js"
+    "measure.js",
+    "code-editor.js",
+    "dom-edits.js",
+    "assets.js"
 ]

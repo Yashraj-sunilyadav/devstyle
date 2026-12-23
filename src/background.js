@@ -191,6 +191,20 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         return true;
     }
 
+    if (message?.type === "DEVSTYLE_ASSET") {
+        fetchAssetFile(message.url)
+            .then(sendResponse)
+            .catch((error) => sendResponse({ ok: false, error: error.message }));
+
+        return true;
+    }
+
+    if (message?.type === "DEVSTYLE_ASSET_PERMISSION") {
+        askForAllSites().then((granted) => sendResponse({ granted }));
+
+        return true;
+    }
+
     if (message?.type !== "DEVSTYLE_START") {
         return false;
     }
@@ -201,3 +215,79 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
 
     return true;
 });
+
+// =====================================================
+// PAGE ASSETS
+//
+// The asset downloader reads files on other sites through here.
+// That needs the optional "all sites" permission, which Chrome
+// only lets an extension page ask for, so a small window opens
+// with an Allow button the first time.
+// =====================================================
+
+const ALL_SITES = { origins: ["<all_urls>"] };
+
+const MAX_ASSET_BYTES = 100 * 1024 * 1024;
+
+async function fetchAssetFile(url) {
+    if (!/^https?:\/\//.test(url)) {
+        return { ok: false, error: "Only web addresses can be downloaded" };
+    }
+
+    if (!(await chrome.permissions.contains(ALL_SITES))) {
+        return { ok: false, needsPermission: true };
+    }
+
+    const response = await (self.devstyleFetch || fetch)(url, { credentials: "omit" });
+
+    if (!response.ok) {
+        return { ok: false, error: `HTTP ${response.status}` };
+    }
+
+    const buffer = await response.arrayBuffer();
+
+    if (buffer.byteLength > MAX_ASSET_BYTES) {
+        return { ok: false, error: "File is too large" };
+    }
+
+    return {
+        ok: true,
+        data: toBase64(buffer),
+        contentType: response.headers.get("content-type") || "",
+    };
+}
+
+let permissionWindow = null;
+
+async function askForAllSites() {
+    if (await chrome.permissions.contains(ALL_SITES)) {
+        return true;
+    }
+
+    if (!permissionWindow) {
+        permissionWindow = new Promise((resolve) => {
+            chrome.windows.create(
+                { url: "permission.html", type: "popup", width: 440, height: 400, focused: true },
+                (win) => {
+                    const finish = (granted) => {
+                        chrome.windows.onRemoved.removeListener(onClosed);
+                        chrome.runtime.onMessage.removeListener(onAnswer);
+                        permissionWindow = null;
+                        resolve(granted);
+                    };
+                    const onClosed = async (id) => {
+                        if (id === win?.id) finish(await chrome.permissions.contains(ALL_SITES));
+                    };
+                    const onAnswer = (message) => {
+                        if (message?.type === "DEVSTYLE_PERMISSION_ANSWER")
+                            finish(Boolean(message.granted));
+                    };
+                    chrome.windows.onRemoved.addListener(onClosed);
+                    chrome.runtime.onMessage.addListener(onAnswer);
+                },
+            );
+        });
+    }
+
+    return permissionWindow;
+}

@@ -10,6 +10,10 @@
 // =====================================================
 
 function removePanel() {
+    if (textEditing) {
+        finishTextEdit(true);
+    }
+
     // =========================================
     // STOP UNIVERSAL LAYOUT INSPECTOR
     // =========================================

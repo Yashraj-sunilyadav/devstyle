@@ -9,6 +9,8 @@
 //
 // An entry is a list of { element, prop, before, after }
 // where before/after are { value, priority } inline values.
+// Edits that are not styles (text, HTML, removed elements,
+// page CSS) carry dom: true and their own undo()/redo().
 // =====================================================
 
 // element -> Map(prop -> original inline value)
@@ -149,6 +151,7 @@ function recordHistory(changes, mergeKey) {
 
             if (existing) {
                 existing.after = change.after;
+                if (change.dom) existing.redo = change.redo;
             } else {
                 last.changes.push(change);
             }
@@ -208,7 +211,8 @@ function undoChange() {
     }
 
     for (const change of [...entry.changes].reverse()) {
-        writeStyle(change.element, change.prop, change.before, change.state);
+        if (change.dom) change.undo();
+        else writeStyle(change.element, change.prop, change.before, change.state);
     }
 
     redoStack.push(entry);
@@ -227,7 +231,8 @@ function redoChange() {
     }
 
     for (const change of entry.changes) {
-        writeStyle(change.element, change.prop, change.after, change.state);
+        if (change.dom) change.redo();
+        else writeStyle(change.element, change.prop, change.after, change.state);
     }
 
     // Never merge new edits into a redone entry.
@@ -287,6 +292,13 @@ function getResetList(element) {
 function resetElement(element) {
     const list = getResetList(element);
 
+    if (resetDomEdit(element)) {
+        applyInlineValues(list);
+        refreshEditor();
+        setStatus("Element reset");
+        return;
+    }
+
     if (!list.length) {
         setStatus("This element has no changes");
         return;
@@ -306,7 +318,9 @@ function resetAllChanges() {
         .filter((element) => element.isConnected)
         .flatMap((element) => getResetList(element));
 
-    const count = applyInlineValues(list);
+    let count = applyInlineValues(list);
+
+    count += resetAllDomEdits();
 
     refreshEditor();
 
@@ -343,14 +357,21 @@ function getChangedProperties(element) {
 function getChangedElements() {
     const elements = new Set([...originalStyles.keys(), ...stateStyles.keys()]);
 
-    return [...elements].filter(
+    const styled = [...elements].filter(
         (element) =>
             getChangedProperties(element).length || getChangedStateProperties(element).length,
     );
+
+    // Elements whose text or HTML was edited count too.
+    return [...new Set([...styled, ...getDomEditedElements()])];
 }
 
 function countChanges(element) {
-    return getChangedProperties(element).length + getChangedStateProperties(element).length;
+    return (
+        getChangedProperties(element).length +
+        getChangedStateProperties(element).length +
+        (isDomEdited(element) ? 1 : 0)
+    );
 }
 
 // =====================================================
@@ -404,6 +425,16 @@ function renderChangesList(element) {
 
     let html = "";
 
+    if (isDomEdited(element)) {
+        html += `
+            <div class="devstyle-change-row">
+                <code class="devstyle-change-prop">content</code>
+                <span class="devstyle-change-values"><span class="devstyle-change-new">text / HTML edited</span></span>
+                <button type="button" class="devstyle-change-reset" data-reset-dom title="Put back the original content">↺</button>
+            </div>
+        `;
+    }
+
     if (changed.length) {
         html += changed
             .map(
@@ -428,7 +459,7 @@ function renderChangesList(element) {
                 `,
             )
             .join("");
-    } else {
+    } else if (!isDomEdited(element)) {
         html += `<div class="devstyle-changes-empty">No changes on this element yet.</div>`;
     }
 
@@ -493,11 +524,13 @@ function updateChangeUI() {
     if (undoButton) undoButton.disabled = undoStack.length === 0;
     if (redoButton) redoButton.disabled = redoStack.length === 0;
     if (resetButton) resetButton.disabled = changedCount === 0;
-    if (copyAllButton) copyAllButton.disabled = totalElements === 0;
+    if (copyAllButton) copyAllButton.disabled = totalElements === 0 && !hasPageCSS();
 
     updateContrast();
 
     updateStateBar(selectedElement);
+
+    updateElementTools();
 
     const list = uiById("devstyle-changes-list");
 
@@ -517,6 +550,13 @@ function updateChangeUI() {
                 button.dataset.resetState || null,
             );
         });
+    });
+
+    list.querySelector("[data-reset-dom]")?.addEventListener("click", () => {
+        if (resetDomEdit(selectedElement)) {
+            refreshEditor();
+            setStatus("Content reset");
+        }
     });
 
     list.querySelectorAll("[data-select-changed]").forEach((button) => {

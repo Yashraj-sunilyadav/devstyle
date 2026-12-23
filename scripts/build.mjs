@@ -14,7 +14,15 @@ fs.rmSync(dist, { recursive: true, force: true });
 fs.mkdirSync(dist, { recursive: true });
 
 // Static files
-for (const file of ["manifest.json", "background.js", "popup.html", "popup.css", "popup.js"]) {
+for (const file of [
+    "manifest.json",
+    "background.js",
+    "popup.html",
+    "popup.css",
+    "popup.js",
+    "permission.html",
+    "permission.js",
+]) {
     fs.copyFileSync(path.join(src, file), path.join(dist, file));
 }
 // Tests can't click the toolbar button, which is what grants

@@ -3,7 +3,7 @@
 **A visual CSS editor for Chrome.** Select an element, adjust its styles on the page, and copy the result into your project.
 
 ![Chrome extension](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)
-![Version](https://img.shields.io/badge/version-2.4.2-blue)
+![Version](https://img.shields.io/badge/version-2.5.0-blue)
 
 ## What DevStyle does
 
@@ -31,7 +31,25 @@ DevStyle puts a compact inspector on top of the active webpage. It helps fronten
 - **Color tools:** inspect page colors, check text contrast, and get contrast suggestions.
 - **Fonts:** browse system and Google Fonts, preview choices, and use the selected font in the page.
 
-Changes are tracked so you can undo, redo, reset a property, reset an element, or reset all changes. DevStyle can save and restore edits for a page.
+### Edit content
+
+- **Text:** double-click any text inside the selected element (or press **Text**) and type. Enter finishes, Shift+Enter adds a line, Esc cancels.
+- **HTML:** the **HTML** section shows the element's markup. Change tags, classes, attributes or content and press **Apply** (or Ctrl+Enter). Changing the tag swaps the element.
+- **Hide and remove:** **Hide** sets `display: none`; **Remove** takes the element out of the page. Both are listed under **Hidden elements**, where a switch turns each one back on, or **Show all** restores everything.
+
+### Write CSS
+
+- The **Code** section is a CSS editor with syntax highlighting.
+- **This element:** the element's styles as declarations, applied as you type and kept in step with the visual controls.
+- **Whole page:** your own CSS for the page with any selectors, like a user stylesheet. It's saved with your changes and added to **Copy all**.
+
+### Download page assets
+
+- **Assets** lists the images, SVGs (including inline `<svg>` drawings), icons, videos and fonts the page uses, with previews and filters.
+- Download one file, the selected files, or everything as a ZIP.
+- Files on other sites need one-time permission to read files from any site (optional; Chrome asks the first time).
+
+Changes are tracked so you can undo, redo, reset a property, reset an element, or reset all changes. DevStyle can save and restore edits for a page, including text and HTML edits, removed elements and page CSS.
 
 ### Export your work
 
@@ -45,7 +63,7 @@ Always review generated output against your project’s conventions before commi
 
 1. Download or clone this repository.
 2. Open `chrome://extensions` in Chrome and enable **Developer mode**.
-3. Select **Load unpacked** and choose the repository folder.
+3. Run `npm install` and `npm run build`, then select **Load unpacked** and choose the `dist` folder. (Or unzip a release's extension zip and choose that folder.)
 4. Open a regular webpage and click DevStyle, or use `Ctrl+Shift+E` (`⌘+Shift+E` on macOS).
 5. Select an element, make edits, then copy the CSS or other available export.
 
@@ -59,13 +77,15 @@ DevStyle injects into the current tab after you invoke it. Browser-internal page
 | `H` | Pick another element |
 | `M` | Move the selected element |
 | `Esc` | Cancel the active mode |
+| Double-click text | Edit the text (Enter to finish, Esc to cancel) |
+| `Ctrl+Enter` in the HTML editor | Apply the HTML |
 | `Ctrl+Z` / `⌘+Z` | Undo |
 | `Ctrl+Shift+Z` / `⌘+Shift+Z` | Redo |
 | Hold `Alt` and hover | Measure spacing and dimensions; click to pin |
 
 ## Privacy and permissions
 
-DevStyle uses Chrome Manifest V3 and requests `activeTab`, `scripting`, and `storage`. Page inspection begins when you invoke the extension; it does not inject its content script on every page load. The extension uses storage for its saved editing state. Google Fonts features require access to Google Fonts hosts.
+DevStyle uses Chrome Manifest V3 and requests `activeTab`, `scripting`, and `storage`. Page inspection begins when you invoke the extension; it does not inject its content script on every page load. The extension uses storage for its saved editing state. Google Fonts features require access to Google Fonts hosts. The asset downloader can optionally ask for access to all sites, only to read files on other sites that you choose to download; nothing is sent anywhere.
 
 Read the full [DevStyle Privacy Policy](PRIVACY.md).
 
@@ -88,14 +108,25 @@ Bug reports, feature ideas, and pull requests are welcome. Include the Chrome ve
 ## Repository layout
 
 ```text
-├── background.js   # Extension service worker
-├── content.js      # Inspector and in-page editor
-├── manifest.json   # Manifest V3 configuration
-├── popup.html      # Toolbar popup
-├── popup.css       # Popup styles
-├── popup.js        # Popup behavior
-└── icons/          # Extension icons
+├── src/
+│   ├── manifest.json     # Manifest V3 configuration
+│   ├── background.js     # Service worker: starts DevStyle, Google Fonts, asset downloads
+│   ├── popup.*           # Toolbar popup
+│   ├── permission.*      # Window that asks for the optional "all sites" permission
+│   ├── icons/
+│   └── content/          # The in-page editor, one file per feature
+│       ├── build-order.json
+│       ├── editor.js, changes.js, persist.js, copy-css.js, ...
+│       ├── dom-edits.js  # Text and HTML editing, hide / remove
+│       ├── code-editor.js# CSS code editor
+│       ├── assets.js     # Page asset downloader
+│       └── content.css, theme.css
+├── scripts/build.mjs     # Builds dist/ (joins src/content into content.js)
+├── tests/                # End-to-end tests in Chrome (Playwright)
+└── dist/                 # Built extension: load this folder in Chrome
 ```
+
+To work on it: `npm install`, then `npm run build` and load `dist/` with **Load unpacked**. `npm test` runs the tests, `npm run lint` checks the code.
 
 ---
 

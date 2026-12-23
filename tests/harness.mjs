@@ -10,6 +10,13 @@ const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), "..")
 export async function startServer() {
     const html = fs.readFileSync(path.join(root, "tests/fixture.html"));
     const server = http.createServer((req, res) => {
+        if (req.url.startsWith("/assets/")) {
+            const color = req.url.includes("bg") ? "#f59e0b" : "#10b981";
+            res.writeHead(200, { "content-type": "image/svg+xml" });
+            res.end(`<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="${color}"/></svg>`);
+            return;
+        }
+
         const headers = { "content-type": "text/html" };
 
         // Same kind of policy as GitHub: fonts only from this site.

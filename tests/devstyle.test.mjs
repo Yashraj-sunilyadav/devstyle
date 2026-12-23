@@ -983,6 +983,209 @@ test("copy buttons confirm with a check", async () => {
         .waitFor({ timeout: 3000 });
 });
 
+// ---------- v2.5: text, HTML, hide/remove, code, assets ----------
+
+const text = (selector) => page.locator(selector).first().innerText();
+
+test("double-click edits text, with undo and redo", async () => {
+    await freshPage();
+    await select(".card");
+    await page.locator(".card .a").dblclick();
+    await page.keyboard.type("Hello");
+    await page.keyboard.press("Enter");
+    assert.equal(await text(".card .a"), "Hello");
+    assert.equal(await page.locator(".card .a").getAttribute("contenteditable"), null);
+
+    await page.keyboard.press("Control+z");
+    assert.equal(await text(".card .a"), "One");
+    await page.keyboard.press("Control+Shift+z");
+    assert.equal(await text(".card .a"), "Hello");
+
+    // Esc cancels an edit.
+    await page.locator(".card .b").dblclick();
+    await page.keyboard.type("Nope");
+    await page.keyboard.press("Escape");
+    assert.equal(await text(".card .b"), "Two");
+    assert.ok(await page.locator("#devstyle-panel").isVisible());
+});
+
+test("the Text button edits the selected element", async () => {
+    await freshPage();
+    await select("#title");
+    await page.locator("#devstyle-edit-text").click();
+    await page.keyboard.type("New title");
+    await page.keyboard.press("Enter");
+    assert.equal(await text("#title"), "New title");
+    await openCategory("changes");
+    assert.match(await page.locator("#devstyle-changes-list").innerText(), /text \/ HTML edited/);
+    await page.locator("[data-reset-dom]").click();
+    assert.equal(await text("#title"), "Hello DevStyle");
+});
+
+test("HTML editor applies markup, keeps styles tracked and undoes", async () => {
+    await freshPage();
+    await select(".card");
+    await openCategory("html");
+    const code = page.locator("#devstyle-html-code");
+    assert.match(await code.inputValue(), /^<div class="card" style="color: rgb\(0, 0, 255\);">/);
+
+    await code.fill('<div class="card featured" style="color: rgb(255, 0, 0);"><b>Bold</b></div>');
+    await page.locator("#devstyle-html-apply").click();
+    assert.equal(await page.locator(".card").getAttribute("class"), "card featured");
+    assert.equal(await page.locator(".card").innerHTML(), "<b>Bold</b>");
+    assert.equal(await inline(".card", "color"), "rgb(255, 0, 0)");
+
+    await page.keyboard.press("Control+z");
+    await page.keyboard.press("Control+z");
+    assert.equal(await page.locator(".card").getAttribute("class"), "card");
+    assert.match(await page.locator(".card").innerHTML(), /One/);
+});
+
+test("HTML editor can change the tag and rejects two outer elements", async () => {
+    await freshPage();
+    await select("#title");
+    await openCategory("html");
+    const code = page.locator("#devstyle-html-code");
+
+    await code.fill("<p>a</p><p>b</p>");
+    await page.locator("#devstyle-html-apply").click();
+    assert.match(await status(), /exactly one outer element/);
+
+    await code.fill('<h2 id="title">Smaller</h2>');
+    await page.locator("#devstyle-html-apply").click();
+    assert.equal(await page.locator("#title").evaluate((el) => el.tagName), "H2");
+    assert.match(await page.locator("#devstyle-selected-element").innerText(), /h2/);
+
+    await page.keyboard.press("Control+z");
+    assert.equal(await page.locator("#title").evaluate((el) => el.tagName), "H1");
+});
+
+test("hide, show again from the hidden list, remove and put back", async () => {
+    await freshPage();
+    await select(".intro");
+    await page.locator("#devstyle-hide-element").click();
+    assert.equal(await page.locator(".intro").first().isVisible(), false);
+    assert.equal(await page.locator("#devstyle-hide-element").innerText(), "Show");
+
+    await openCategory("hidden");
+    assert.match(await page.locator("#devstyle-hidden-list").innerText(), /HIDDEN[\s\S]*p/i);
+    await page.locator("[data-hidden-toggle]").click();
+    assert.equal(await page.locator(".intro").first().isVisible(), true);
+
+    await page.locator("#devstyle-remove-element").click();
+    assert.equal(await page.locator(".intro").count(), 1);
+    // The panel moves on to the parent.
+    assert.match(await page.locator("#devstyle-selected-element").innerText(), /body/);
+    await openCategory("hidden");
+    assert.match(await page.locator("#devstyle-hidden-list").innerText(), /REMOVED/i);
+
+    await page.locator("#devstyle-show-all").click();
+    assert.equal(await page.locator(".intro").count(), 2);
+    assert.equal(
+        await page.locator("p.intro").first().evaluate((el) => el.nextElementSibling.textContent),
+        "Para two",
+    );
+});
+
+test("code editor: element CSS applies live and is undoable", async () => {
+    await freshPage();
+    await select("#title");
+    await openCategory("code");
+    const code = page.locator("#devstyle-css-code");
+    await code.fill("letter-spacing: 4px;\nbackground: rgb(1, 2, 3) !important;");
+    await page.waitForTimeout(600);
+    assert.equal(await inline("#title", "letter-spacing"), "4px");
+    assert.equal(
+        await page.locator("#title").evaluate((el) => el.style.getPropertyPriority("background")),
+        "important",
+    );
+
+    await code.fill("letter-spacing: 4px;");
+    await page.waitForTimeout(600);
+    assert.equal(await inline("#title", "background"), "");
+
+    await page.locator("#devstyle-undo").click();
+    assert.equal(await inline("#title", "background"), "rgb(1, 2, 3)");
+});
+
+test("code editor: whole-page CSS applies, is copied and saved", async () => {
+    await freshPage();
+    await select("#title");
+    await openCategory("code");
+    await page.locator('[data-code-scope="page"]').click();
+    await page.locator("#devstyle-css-code").fill(".intro { color: rgb(0, 128, 0); }");
+    await page.waitForTimeout(700);
+    assert.equal(
+        await page.locator(".intro").first().evaluate((el) => getComputedStyle(el).color),
+        "rgb(0, 128, 0)",
+    );
+
+    await page.locator("#devstyle-copy-all").click();
+    const copied = await page.evaluate(() => navigator.clipboard.readText());
+    assert.match(copied, /Page CSS[\s\S]*\.intro \{ color: rgb\(0, 128, 0\); \}/);
+
+    await page.waitForTimeout(600);
+    await page.reload();
+    await startInspector(worker, page);
+    await page.locator("#devstyle-saved-banner [data-saved-action=apply]").click();
+    assert.equal(
+        await page.locator(".intro").first().evaluate((el) => getComputedStyle(el).color),
+        "rgb(0, 128, 0)",
+    );
+});
+
+test("text edits and removed elements are saved and re-applied", async () => {
+    await freshPage();
+    await select("#title");
+    await page.locator("#devstyle-edit-text").click();
+    await page.keyboard.type("Saved title");
+    await page.keyboard.press("Enter");
+    await page.locator("#devstyle-pick").click();
+    await page.locator("#cta").click();
+    await page.locator("#devstyle-remove-element").click();
+    await page.waitForTimeout(700);
+
+    await page.reload();
+    await startInspector(worker, page);
+    const banner = page.locator("#devstyle-saved-banner");
+    assert.match(await banner.innerText(), /2 saved changes/);
+    await banner.locator("[data-saved-action=apply]").click();
+    assert.equal(await text("#title"), "Saved title");
+    assert.equal(await page.locator("#cta").count(), 0);
+});
+
+test("assets dialog lists page files and downloads a ZIP", async () => {
+    await freshPage();
+    await select("#title");
+    await page.locator("#devstyle-open-assets").click();
+    const names = await page.locator(".devstyle-asset-name").allInnerTexts();
+    assert.ok(names.includes("pic.svg"), names.join());
+    assert.ok(names.includes("bg.svg"), names.join());
+    assert.ok(names.some((n) => /^logo-\d+\.svg$/.test(n)), names.join());
+
+    const [download] = await Promise.all([
+        page.waitForEvent("download"),
+        page.locator("#devstyle-assets-zip").click(),
+    ]);
+    assert.match(download.suggestedFilename(), /assets\.zip$/);
+    const bytes = fs.readFileSync(await download.path());
+    assert.equal(bytes.subarray(0, 2).toString(), "PK");
+    const listing = bytes.toString("latin1");
+    assert.match(listing, /svg\/pic\.svg/);
+    assert.match(listing, /svg\/bg\.svg/);
+    assert.match(await page.locator("#devstyle-assets-note").innerText(), /Saved .*assets\.zip · 3 files/);
+
+    // One file downloads as itself.
+    const [single] = await Promise.all([
+        page.waitForEvent("download"),
+        page.locator(".devstyle-asset", { hasText: "pic.svg" }).locator("[data-asset-download]").click(),
+    ]);
+    assert.equal(single.suggestedFilename(), "pic.svg");
+    assert.match(fs.readFileSync(await single.path(), "utf8"), /<rect/);
+
+    await page.keyboard.press("Escape");
+});
+
 test("no errors were thrown by the page or DevStyle", async () => {
     await page.waitForTimeout(300);
     assert.deepEqual(errors, []);

@@ -74,6 +74,8 @@ function showEditor(element) {
 
         ${renderStateBar()}
 
+        ${renderElementTools()}
+
         <div
             class="devstyle-search-wrap"
             id="devstyle-search-wrap"

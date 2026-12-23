@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.5.0
+
+### Added
+- **Edit text:** double-click text inside the selected element, or press **Text** in the new tool row, and type on the page. Enter finishes, Shift+Enter adds a line, Esc cancels.
+- **HTML editor:** a new **HTML** section with the element's markup in a highlighted editor; Apply (or Ctrl+Enter) writes it back. Classes, attributes and content change in place; a changed `style` attribute goes through the style tracker; a different tag swaps the element.
+- **Hide and remove elements**, and a **Hidden elements** list with a switch for each and **Show all**.
+- **CSS code editor** (**Code** section): edit the element's styles as CSS, or write CSS for the whole page with any selectors. Page CSS is saved and included in **Copy all**.
+- **Page assets:** list and download the page's images, SVGs (inline ones too), icons, videos and fonts, one by one or as a ZIP. Files on other sites use the new optional "all sites" permission, asked for once in a small window.
+- Text, HTML, removed elements and page CSS are undoable, shown in Changes, saved with the page and re-applied with the rest.
+
 ## 2.4.2
 
 - Popup fits without a scrollbar: 526px tall (Chrome caps popups at 600px), with tighter card height, gaps and padding.

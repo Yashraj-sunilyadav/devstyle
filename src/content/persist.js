@@ -48,10 +48,20 @@ async function saveChanges() {
 
     const key = getPageStorageKey();
 
+    // Text/HTML edits, removed elements and page CSS.
+    const dom = serializeDomEdits();
+
     try {
-        if (entries.length) {
+        if (entries.length || dom.html.length || dom.removed.length || hasPageCSS()) {
             await chrome.storage.local.set({
-                [key]: { savedAt: Date.now(), title: document.title, entries },
+                [key]: {
+                    savedAt: Date.now(),
+                    title: document.title,
+                    entries,
+                    html: dom.html,
+                    removed: dom.removed,
+                    pageCSS: hasPageCSS() ? pageCSS : "",
+                },
             });
         } else {
             await chrome.storage.local.remove(key);
@@ -112,7 +122,18 @@ function reapplySavedChanges(saved) {
         }
     }
 
-    const applied = applyInlineValues(list, { rememberOriginals: true });
+    let applied = applyInlineValues(list, { rememberOriginals: true });
+
+    // Content edits first need the elements found by their original
+    // selectors, so they go after styles (which don't change those).
+    const dom = reapplyDomEdits(saved);
+    applied += dom.applied;
+    missing += dom.missing;
+
+    if (saved.pageCSS) {
+        changePageCSS(saved.pageCSS);
+        applied++;
+    }
 
     loadFontsForValues(
         list.filter(({ prop }) => prop === "font-family").map(({ value }) => value.value),
@@ -142,20 +163,25 @@ async function offerSavedChanges() {
 
     const saved = await loadSavedChanges();
 
-    if (!saved?.entries?.length) {
+    if (!saved || (!saved.entries?.length && !countSavedDomEdits(saved) && !saved.pageCSS)) {
         return;
     }
 
-    const count = saved.entries.reduce(
-        (total, entry) =>
-            total +
-            Object.keys(entry.styles).length +
-            Object.values(entry.states || {}).reduce(
-                (n, props) => n + Object.keys(props).length,
-                0,
-            ),
-        0,
-    );
+    saved.entries ||= [];
+
+    const count =
+        (saved.pageCSS ? 1 : 0) +
+        countSavedDomEdits(saved) +
+        saved.entries.reduce(
+            (total, entry) =>
+                total +
+                Object.keys(entry.styles).length +
+                Object.values(entry.states || {}).reduce(
+                    (n, props) => n + Object.keys(props).length,
+                    0,
+                ),
+            0,
+        );
 
     showSavedBanner(saved, count);
 }
@@ -174,7 +200,7 @@ function showSavedBanner(saved, count) {
     banner.innerHTML = `
         <div class="devstyle-saved-text">
             <strong>${count} saved change${count === 1 ? "" : "s"} on this page</strong>
-            <span>${saved.entries.length} element${saved.entries.length === 1 ? "" : "s"} · ${escapeHTML(when)}</span>
+            <span>${escapeHTML(when)}</span>
         </div>
         <div class="devstyle-saved-actions">
             <button type="button" data-saved-action="apply" class="is-primary">Re-apply</button>
