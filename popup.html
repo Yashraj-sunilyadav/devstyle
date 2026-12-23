@@ -7,68 +7,134 @@
         <link rel="stylesheet" href="popup.css" />
     </head>
     <body>
-        <main class="popup">
-            <header class="hero">
-                <img class="hero-logo" src="icons/icon128.png" width="56" height="56" alt="" />
-                <div>
-                    <h1>DevStyle <span class="version">v2.4</span></h1>
-                    <p>Visual CSS editor for any website</p>
-                </div>
-            </header>
+        <div class="popup">
+            <!-- =========================
+                 BRAND
+            ========================== -->
 
-            <button id="inspectBtn" class="primary" type="button">
-                <span>Inspect element</span>
-                <span class="keys" data-shortcut="start"></span>
+            <div class="brand">
+                <img class="brand-icon" src="icons/icon128.png" width="44" height="44" alt="" />
+
+                <div class="brand-text">
+                    <h2>DevStyle <span class="version">V2.4</span></h2>
+                    <p>Visual CSS Editor</p>
+                </div>
+
+                <!-- Theme: Auto → Light → Dark (shared with the panel) -->
+                <button
+                    id="themeBtn"
+                    class="theme-toggle"
+                    type="button"
+                    title="Theme: match system"
+                    aria-label="Theme: match system"
+                ></button>
+            </div>
+
+            <!-- =========================
+                 INSPECT BUTTON
+            ========================== -->
+
+            <button id="inspectBtn" type="button">
+                <span>Inspect Element</span>
+                <span class="key-group" data-shortcut="start"></span>
             </button>
 
             <p id="popupMessage" class="popup-message" role="alert" hidden></p>
 
-            <section aria-labelledby="shortcuts-title">
-                <h2 id="shortcuts-title">Shortcuts</h2>
+            <div class="popup-divider"></div>
 
-                <ul class="shortcuts">
-                    <li>
-                        <span>Pick another element</span><span class="keys"><kbd>H</kbd></span>
-                    </li>
-                    <li>
-                        <span>Move element</span><span class="keys"><kbd>M</kbd></span>
-                    </li>
-                    <li>
-                        <span>Measure distances</span>
-                        <span class="keys"><kbd data-mod="alt">Alt</kbd><span>+ hover</span></span>
-                    </li>
-                    <li>
-                        <span>Undo / redo</span>
-                        <span class="keys"><kbd data-mod="ctrl">Ctrl</kbd><kbd>Z</kbd></span>
-                    </li>
-                    <li>
-                        <span>Cancel / close</span><span class="keys"><kbd>Esc</kbd></span>
-                    </li>
-                </ul>
-            </section>
+            <!-- =========================
+                 SHORTCUTS
+            ========================== -->
 
-            <section aria-labelledby="theme-title">
-                <h2 id="theme-title">Theme</h2>
+            <div class="section-title">Handy Shortcuts</div>
 
-                <div class="segmented" role="group" aria-labelledby="theme-title">
-                    <button type="button" data-theme-choice="auto">Auto</button>
-                    <button type="button" data-theme-choice="light">Light</button>
-                    <button type="button" data-theme-choice="dark">Dark</button>
+            <div class="shortcut-list">
+                <div class="shortcut-row">
+                    <div class="shortcut-info">
+                        <div class="shortcut-icon" data-icon="move"></div>
+                        <div>
+                            <strong>Move Element</strong>
+                            <span>Drag the selected element</span>
+                        </div>
+                    </div>
+                    <kbd>M</kbd>
                 </div>
-            </section>
 
-            <footer>
+                <div class="shortcut-row">
+                    <div class="shortcut-info">
+                        <div class="shortcut-icon" data-icon="pick"></div>
+                        <div>
+                            <strong>Select Element</strong>
+                            <span>Choose another element</span>
+                        </div>
+                    </div>
+                    <kbd>H</kbd>
+                </div>
+
+                <div class="shortcut-row">
+                    <div class="shortcut-info">
+                        <div class="shortcut-icon" data-icon="close"></div>
+                        <div>
+                            <strong>Cancel Mode</strong>
+                            <span>Stop move or inspect mode</span>
+                        </div>
+                    </div>
+                    <kbd>Esc</kbd>
+                </div>
+
+                <div class="shortcut-row">
+                    <div class="shortcut-info">
+                        <div class="shortcut-icon" data-icon="undo"></div>
+                        <div>
+                            <strong>Undo / Redo</strong>
+                            <span>Add Shift to redo</span>
+                        </div>
+                    </div>
+                    <div class="key-group">
+                        <kbd data-mod="ctrl">Ctrl</kbd>
+                        <span>+</span>
+                        <kbd>Z</kbd>
+                    </div>
+                </div>
+
+                <div class="shortcut-row">
+                    <div class="shortcut-info">
+                        <div class="shortcut-icon" data-icon="measure"></div>
+                        <div>
+                            <strong>Measure</strong>
+                            <span>Hold and hover, click to pin</span>
+                        </div>
+                    </div>
+                    <kbd data-mod="alt">Alt</kbd>
+                </div>
+
+                <div class="shortcut-row">
+                    <div class="shortcut-info">
+                        <div class="shortcut-icon" data-icon="bolt"></div>
+                        <div>
+                            <strong>Quick Inspect</strong>
+                            <span>Start DevStyle anywhere</span>
+                        </div>
+                    </div>
+                    <div class="key-group" data-shortcut="start"></div>
+                </div>
+            </div>
+
+            <!-- =========================
+                 DEVELOPER SIGNATURE
+            ========================== -->
+
+            <div class="developer-footer">
                 <a
                     href="https://github.com/Yashraj-sunilyadav/devstyle"
                     target="_blank"
                     rel="noopener noreferrer"
                 >
-                    GitHub
+                    Developed by Yazz
                 </a>
-                <span aria-hidden="true">·</span>
-                <span>Developed by Yazz</span>
-            </footer>
-        </main>
+            </div>
+        </div>
 
         <script src="popup.js"></script>
     </body>
