@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "DevStyle",
-    "version": "2.2.0",
+    "version": "2.3.0",
     "description": "Visually edit CSS properties of webpage elements in real time.",
     "permissions": ["activeTab", "scripting", "storage"],
     "icons": {
@@ -31,5 +31,6 @@
             "48": "icons/icon48.png",
             "128": "icons/icon128.png"
         }
-    }
+    },
+    "host_permissions": ["https://fonts.googleapis.com/*", "https://fonts.gstatic.com/*"]
 }
