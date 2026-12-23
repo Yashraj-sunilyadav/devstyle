@@ -1442,6 +1442,66 @@ test("More properties: edit a value and add a new property", async () => {
     );
 });
 
+// ---------- v2.7: full page image, design system ----------
+
+test("Export: full page image downloads one tall PNG", async () => {
+    await freshPage();
+    await page.evaluate(() => (document.body.style.minHeight = "2400px"));
+    await select("#title");
+    await openTab("export");
+    const [download] = await Promise.all([
+        page.waitForEvent("download", { timeout: 60000 }),
+        page.locator("#devstyle-export-screenshot").click(),
+    ]);
+    assert.match(download.suggestedFilename(), /-full-page\.png$/);
+    const png = fs.readFileSync(await download.path());
+    assert.equal(png.subarray(1, 4).toString(), "PNG");
+    const height = png.readUInt32BE(20);
+    assert.ok(height >= 2400, `height ${height}`);
+    // DevStyle is back after the capture.
+    assert.ok(await page.locator("#devstyle-panel").isVisible());
+    assert.match(await page.locator("#devstyle-export-note").innerText(), /Saved .*full-page\.png/);
+});
+
+test("Export: design system as DESIGN.md, ZIP and preview", async () => {
+    await freshPage();
+    await select("#title");
+    await openTab("export");
+    await page.locator("#devstyle-design-copy-md").click();
+    const md = await clipboard();
+    for (const heading of [
+        "## Colors",
+        "### Action colors",
+        "## Typography",
+        "## Spacing",
+        "## Shape and depth",
+        "## Icons",
+        "## Layout and page skeleton",
+        "### Page structure",
+        "## Components",
+        "## Instructions for an AI",
+    ]) {
+        assert.ok(md.includes(heading), `missing ${heading}`);
+    }
+    assert.match(md, /\| Display \/ H1 \| .* \| "Hello DevStyle" \|/);
+
+    const [zip] = await Promise.all([
+        page.waitForEvent("download"),
+        page.locator("#devstyle-design-download").click(),
+    ]);
+    assert.match(zip.suggestedFilename(), /-design-system\.zip$/);
+    const listing = fs.readFileSync(await zip.path()).toString("latin1");
+    for (const name of ["DESIGN.md", "tokens.json", "variables.css", "tailwind.config.js"]) {
+        assert.ok(listing.includes(name), `zip is missing ${name}`);
+    }
+
+    await page.locator("#devstyle-design-preview").click();
+    assert.ok(await page.locator("#devstyle-design .ds-swatch").first().isVisible());
+    assert.ok(await page.locator("#devstyle-design .ds-block").first().isVisible());
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator("#devstyle-design").count(), 0);
+});
+
 test("no errors were thrown by the page or DevStyle", async () => {
     await page.waitForTimeout(300);
     assert.deepEqual(errors, []);

@@ -1,5 +1,17 @@
 # Changelog
 
+## 2.7.0
+
+### Added
+- **Design system export** (Export tab): reads the page and writes an AI-ready `DESIGN.md` covering colors by role with action and hover colors, fonts and type roles, spacing, radius, borders, shadows, icons (style, sizes, colors, icon set), the page skeleton (sections, containers, grids, breakpoints), component CSS for buttons, inputs, cards and links, and the site's CSS variables. **Copy for AI**, **Preview**, or a ZIP with `tokens.json`, `variables.css` and `tailwind.config.js`.
+- **Full page image** (Export tab): scrolls and stitches the page into one PNG, hiding DevStyle and repeating fixed/sticky elements.
+- Edit tab: Decoration, Case and Align buttons, italic toggle, opacity slider, filter presets, per-side border editor, **More properties** with **Add property**.
+
+### Changed
+- Typography, Appearance and Border use label-left rows like a design tool.
+- Code tab is an editor: file tabs, toolbar, line numbers, status line.
+- The CSS editor keeps shorthands as typed; Tailwind output joins padding and margin (`p-6`).
+
 ## 2.6.0
 
 ### Panel redesign

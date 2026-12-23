@@ -30,7 +30,13 @@ for (const file of [
 if (process.env.DEVSTYLE_TEST) {
     const manifestPath = path.join(dist, "manifest.json");
     const manifest = JSON.parse(fs.readFileSync(manifestPath, "utf8"));
-    manifest.host_permissions = [...(manifest.host_permissions || []), "http://127.0.0.1/*"];
+    // <all_urls> stands in for activeTab, which needs a real click,
+    // so the full-page capture can be tested.
+    manifest.host_permissions = [
+        ...(manifest.host_permissions || []),
+        "http://127.0.0.1/*",
+        "<all_urls>",
+    ];
     fs.writeFileSync(manifestPath, JSON.stringify(manifest, null, 4));
 }
 

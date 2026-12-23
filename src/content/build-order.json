@@ -38,5 +38,7 @@
     "assets.js",
     "bootstrap.js",
     "panel-ui.js",
-    "rich-controls.js"
+    "rich-controls.js",
+    "screenshot.js",
+    "design-system.js"
 ]

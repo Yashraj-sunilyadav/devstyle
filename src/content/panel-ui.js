@@ -4,8 +4,8 @@
 // Edit   - the visual controls
 // Code   - the code in CSS / Tailwind / Bootstrap / React,
 //          CSS you can type, and the HTML editor
-// Export - download assets (selected element or the whole
-//          page), design system (coming)
+// Export - assets (selected element or the whole page), a full
+//          page image, and the design system
 // =====================================================
 
 // "edit" | "code" | "export", kept while the panel re-renders.
@@ -149,8 +149,18 @@ function renderExportTab(element) {
                 </div>
             </section>
 
-            <section class="devstyle-export-card is-soon">
-                <header><span class="devstyle-export-icon">${icon("palette")}</span><div><h3>Design system <span class="devstyle-soon">Soon</span></h3><p>Colors, type, spacing and components as tokens and an AI-ready DESIGN.md.</p></div></header>
+            <section class="devstyle-export-card">
+                <header><span class="devstyle-export-icon">${icon("image")}</span><div><h3>Full page image</h3><p>A PNG of the whole page, top to bottom.</p></div></header>
+                <button type="button" class="devstyle-mini-primary devstyle-export-wide" id="devstyle-export-screenshot">${icon("download", 14)}<span>Download PNG</span></button>
+            </section>
+
+            <section class="devstyle-export-card">
+                <header><span class="devstyle-export-icon">${icon("palette")}</span><div><h3>Design system</h3><p>Fonts, colors and action colors, icons, spacing, shapes, the page skeleton and components, written for AI.</p></div></header>
+                <div class="devstyle-export-actions">
+                    <button type="button" class="devstyle-copy" id="devstyle-design-copy-md" title="Copy DESIGN.md to paste into an AI">Copy for AI</button>
+                    <button type="button" class="devstyle-copy-secondary" id="devstyle-design-preview">Preview</button>
+                    <button type="button" class="devstyle-icon-button" id="devstyle-design-download" title="Download DESIGN.md, tokens, CSS variables and Tailwind config" aria-label="Download design system">${icon("download")}</button>
+                </div>
             </section>
 
             <div class="devstyle-export-note" id="devstyle-export-note" role="status"></div>
@@ -160,6 +170,10 @@ function renderExportTab(element) {
 
 function setupExportTab(element) {
     uiById("devstyle-open-assets")?.addEventListener("click", openAssetsDialog);
+    uiById("devstyle-export-screenshot")?.addEventListener("click", downloadFullPageImage);
+    uiById("devstyle-design-copy-md")?.addEventListener("click", copyDesignMarkdown);
+    uiById("devstyle-design-preview")?.addEventListener("click", openDesignPreview);
+    uiById("devstyle-design-download")?.addEventListener("click", downloadDesignSystem);
 
     // Counting walks the page, so it runs after the tab is drawn.
     requestAnimationFrame(() => fillExportAssetCounts(element));
