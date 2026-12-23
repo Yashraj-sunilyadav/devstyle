@@ -48,6 +48,19 @@ async function select(selector) {
     await page.locator("#devstyle-panel").waitFor();
 }
 
+async function waitForSavedChanges(timeout = 5000) {
+    const end = Date.now() + timeout;
+    while (Date.now() < end) {
+        const saved = await worker.evaluate(async () => {
+            const all = await chrome.storage.local.get(null);
+            return Object.keys(all).some((key) => key.startsWith("devstyle:page:"));
+        });
+        if (saved) return;
+        await page.waitForTimeout(100);
+    }
+    throw new Error("Changes were not saved in time");
+}
+
 async function openTab(tab) {
     const button = page.locator(`[data-panel-tab="${tab}"]`);
     if ((await button.getAttribute("aria-selected")) !== "true") {
@@ -407,7 +420,8 @@ test("changes are saved and can be re-applied after a reload", async () => {
     await select("#title");
     await openCategory("layout");
     await setNumber("width", 333);
-    await page.waitForTimeout(700); // save is debounced
+    // The save is debounced: wait until it's in storage.
+    await waitForSavedChanges();
 
     // Reload the page: the edit is gone until re-applied.
     await freshPage({ keepStorage: true });
