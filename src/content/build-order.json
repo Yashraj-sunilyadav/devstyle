@@ -35,5 +35,7 @@
     "measure.js",
     "code-editor.js",
     "dom-edits.js",
-    "assets.js"
+    "assets.js",
+    "bootstrap.js",
+    "panel-ui.js"
 ]

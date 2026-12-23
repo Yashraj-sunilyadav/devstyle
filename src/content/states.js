@@ -175,19 +175,37 @@ function setEditingState(state) {
     setStatus(editingState ? `Editing :${editingState} styles` : "Editing normal styles");
 }
 
+const STATE_HINTS = {
+    normal: "How it looks normally",
+    hover: "Mouse over it",
+    focus: "Selected with keyboard or click",
+    active: "While pressed",
+};
+
+// A small "Normal ▾" picker next to the element name.
 function renderStateBar() {
     const buttons = [null, ...EDIT_STATES]
         .map((state) => {
+            const key = state || "normal";
             const label = state ? `:${state}` : "Normal";
-            return `<button type="button" data-edit-state="${state || "normal"}">${label}<span class="devstyle-state-dot" aria-hidden="true"></span></button>`;
+            return `<button type="button" role="menuitemradio" data-edit-state="${key}">
+                <span class="devstyle-state-check">${icon("check", 13)}</span>
+                <span class="devstyle-state-label"><b>${label}</b><small>${STATE_HINTS[key]}</small></span>
+                <span class="devstyle-state-dot" aria-hidden="true"></span>
+            </button>`;
         })
         .join("");
 
     return `
-        <div class="devstyle-state-bar" role="group" aria-label="Which state to edit" id="devstyle-state-bar">
-            ${buttons}
+        <div class="devstyle-state-picker">
+            <button type="button" class="devstyle-state-pill" id="devstyle-state-toggle"
+                aria-haspopup="menu" aria-expanded="false" title="Which state to edit">
+                <span id="devstyle-state-current">Normal</span>${icon("chevron", 12)}
+            </button>
+            <div class="devstyle-menu devstyle-state-menu" id="devstyle-state-bar" role="menu" hidden>
+                ${buttons}
+            </div>
         </div>
-        <div class="devstyle-state-note" id="devstyle-state-note" hidden></div>
     `;
 }
 
@@ -229,6 +247,14 @@ function updateStateBar(element) {
     });
 
     panel?.classList.toggle("devstyle-editing-state", Boolean(editingState));
+
+    const current = uiById("devstyle-state-current");
+
+    if (current) {
+        current.textContent = editingState ? `:${editingState}` : "Normal";
+        current.parentElement.classList.toggle("is-state", Boolean(editingState));
+        current.parentElement.classList.toggle("has-changes", states.size > 0);
+    }
 
     const note = uiById("devstyle-state-note");
 

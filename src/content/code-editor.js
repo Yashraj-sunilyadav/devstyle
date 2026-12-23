@@ -241,34 +241,33 @@ function parseDeclarations(text) {
     return declarations;
 }
 
+// cssText keeps shorthands (padding: 24px), so this reads the
+// way it was written instead of as a list of longhands.
 function formatInlineStyle(element) {
-    const lines = [];
-
-    for (const prop of element.style) {
-        const value = element.style.getPropertyValue(prop);
-        const priority = element.style.getPropertyPriority(prop);
-        lines.push(`${prop}: ${value}${priority ? " !important" : ""};`);
-    }
-
-    return lines.join("\n");
+    return parseDeclarations(element.style.cssText)
+        .map(({ prop, value, priority }) => `${prop}: ${value}${priority ? " !important" : ""};`)
+        .join("\n");
 }
 
 // What to write so the element's inline style becomes `text`.
+// The browser expands shorthands on a scratch element, and the
+// two are compared property by property.
 function diffInlineStyle(element, text) {
-    const wanted = new Map(parseDeclarations(text).map((d) => [d.prop, d]));
+    const scratch = document.createElement("div");
+
+    scratch.style.cssText = text.replace(/\/\*[\s\S]*?\*\//g, "");
+
     const list = [];
 
-    for (const prop of [...element.style]) {
-        if (!wanted.has(prop)) {
-            list.push({ element, prop, value: { value: "", priority: "" } });
-        }
-    }
-
-    for (const [prop, { value, priority }] of wanted) {
+    for (const prop of new Set([...element.style, ...scratch.style])) {
         const now = readInline(element, prop);
+        const wanted = {
+            value: scratch.style.getPropertyValue(prop),
+            priority: scratch.style.getPropertyPriority(prop),
+        };
 
-        if (now.value !== value || now.priority !== priority) {
-            list.push({ element, prop, value: { value, priority } });
+        if (now.value !== wanted.value || now.priority !== wanted.priority) {
+            list.push({ element, prop, value: wanted });
         }
     }
 
@@ -329,46 +328,141 @@ function hasPageCSS() {
     return pageCSS.trim() !== "";
 }
 
-// ---------- Code section ----------
+// ---------- Code tab ----------
 
-function renderCodeCategory(element) {
-    const value = codeScope === "page" ? pageCSS : formatInlineStyle(element);
+// "styles" | "html"
+let codeView = "styles";
+
+// What the read-only output shows: "element" | "all"
+let codeOutputScope = "element";
+
+function renderCodeTab(element) {
+    const sub = (id, label) =>
+        `<button type="button" role="tab" data-code-view="${id}" class="${codeView === id ? "is-active" : ""}">${label}</button>`;
 
     return `
-        <section class="devstyle-category" data-category="code">
-            <button class="devstyle-category-header" data-category-toggle="code" type="button">
-                <span class="devstyle-category-left">
-                    <span class="devstyle-category-icon">${icon("braces")}</span>
-                    <span>Code</span>
-                    <span class="devstyle-changes-badge" id="devstyle-code-badge">${hasPageCSS() ? "page" : ""}</span>
-                </span>
-                <span class="devstyle-arrow">${icon("chevron")}</span>
-            </button>
-
-            <div class="devstyle-category-content" data-category-content="code">
-                <div class="devstyle-segmented" role="tablist" aria-label="Code scope">
-                    <button type="button" role="tab" data-code-scope="element" class="${codeScope === "element" ? "is-active" : ""}">This element</button>
-                    <button type="button" role="tab" data-code-scope="page" class="${codeScope === "page" ? "is-active" : ""}">Whole page</button>
-                </div>
-                <div class="devstyle-code-field">
-                    ${renderCodeEditor(
-                        "devstyle-css-code",
-                        value,
-                        codeScope === "page" ? "css" : "css-inline",
-                        codeScope === "page"
-                            ? "/* Any CSS for this page */\n.header {\n  background: #111;\n}"
-                            : "color: red;\npadding: 12px;",
-                    )}
-                </div>
-                <div class="devstyle-code-hint" id="devstyle-code-hint">
-                    ${codeScope === "page" ? "Applies to this page as you type. Saved with your changes." : "Applies as you type. Same changes as the controls above."}
+        <div class="devstyle-code-tab">
+            <div class="devstyle-code-top">
+                <div class="devstyle-segmented devstyle-code-views" role="tablist" aria-label="Code view">
+                    ${sub("styles", "Styles")}
+                    ${sub("html", "HTML")}
                 </div>
             </div>
-        </section>
+            ${codeView === "html" ? renderHTMLEditor(element) : renderStylesView(element)}
+        </div>
     `;
 }
 
-function setupCodeSection(element) {
+function renderStylesView(element) {
+    const editable = exportFormat === "css";
+
+    const scopes = editable
+        ? [
+              ["element", "This element"],
+              ["page", "Whole page"],
+          ]
+        : [
+              ["element", "This element"],
+              ["all", "All changes"],
+          ];
+    const active = editable ? codeScope : codeOutputScope;
+
+    const scopeButtons = scopes
+        .map(
+            ([id, label]) =>
+                `<button type="button" data-code-scope="${id}" class="${active === id ? "is-active" : ""}">${label}</button>`,
+        )
+        .join("");
+
+    let body;
+
+    if (editable) {
+        const value = codeScope === "page" ? pageCSS : formatInlineStyle(element);
+
+        body = `
+            ${renderCodeEditor(
+                "devstyle-css-code",
+                value,
+                codeScope === "page" ? "css" : "css-inline",
+                codeScope === "page"
+                    ? "/* Any CSS for this page */\n.header {\n  background: #111;\n}"
+                    : "color: red;\npadding: 12px;",
+            )}
+            <div class="devstyle-code-hint" id="devstyle-code-hint">
+                ${codeScope === "page" ? "Your own CSS for this page, applied as you type and saved." : "Type CSS for this element. It applies as you type, like the Edit controls."}
+            </div>
+        `;
+    } else {
+        const output = getCodeOutput(element);
+
+        body = output
+            ? `<pre class="devstyle-code-output" id="devstyle-code-output"><code>${highlightOutput(output)}</code></pre>
+               <div class="devstyle-code-hint">Converted from your changes. Switch to CSS to type code.</div>`
+            : `<div class="devstyle-code-empty">No changes ${codeOutputScope === "all" ? "on this page" : "on this element"} yet. Edit styles, or switch to CSS to type them.</div>`;
+    }
+
+    return `
+        <div class="devstyle-code-bar">
+            ${renderFormatChips()}
+        </div>
+        <div class="devstyle-code-subbar">
+            <div class="devstyle-scope" role="group" aria-label="Scope">${scopeButtons}</div>
+            <button type="button" class="devstyle-text-button" id="devstyle-code-copy" title="Copy">${icon("copy", 14)}<span>Copy</span></button>
+        </div>
+        <div class="devstyle-code-field">${body}</div>
+    `;
+}
+
+function getCodeOutput(element) {
+    if (codeOutputScope === "all") {
+        return getChangedElements()
+            .map((el) => buildExport(el, exportFormat, true))
+            .filter(Boolean)
+            .join("\n\n");
+    }
+
+    return buildExport(element, exportFormat, false);
+}
+
+function highlightOutput(code) {
+    if (exportFormat === "bootstrap") return highlightHTML(code);
+    if (exportFormat === "css") return highlightCSS(code);
+
+    return escapeCode(code)
+        .replace(/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)/g, '<span class="ds-tok-comment">$1</span>')
+        .replace(/("[^"\n]*")/g, '<span class="ds-tok-string">$1</span>');
+}
+
+function setupCodeTab(element) {
+    panel.querySelectorAll("[data-code-view]").forEach((button) => {
+        button.addEventListener("click", () => {
+            if (button.dataset.codeView === codeView) return;
+            codeView = button.dataset.codeView;
+            refreshEditor();
+        });
+    });
+
+    if (codeView === "html") {
+        setupHTMLEditor(element);
+        return;
+    }
+
+    panel.querySelectorAll("[data-code-scope]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const scope = button.dataset.codeScope;
+            if (exportFormat === "css") {
+                if (scope === codeScope) return;
+                codeScope = scope;
+            } else {
+                if (scope === codeOutputScope) return;
+                codeOutputScope = scope;
+            }
+            refreshEditor();
+        });
+    });
+
+    uiById("devstyle-code-copy")?.addEventListener("click", () => copyCodeView(element));
+
     const textarea = uiById("devstyle-css-code");
 
     if (!textarea) return;
@@ -395,35 +489,59 @@ function setupCodeSection(element) {
         }, CODE_APPLY_DELAY_MS);
     });
 
-    panel.querySelectorAll("[data-code-scope]").forEach((button) => {
-        button.addEventListener("click", () => {
-            if (button.dataset.codeScope === codeScope) return;
-            codeScope = button.dataset.codeScope;
-            refreshEditor();
-            uiById("devstyle-css-code")?.focus();
-        });
-    });
-
     if (editingState && codeScope === "element") {
         uiById("devstyle-code-hint").textContent =
             `Code edits the normal state, not :${editingState}.`;
     }
 }
 
+async function copyCodeView(element) {
+    let text;
+
+    if (exportFormat !== "css") {
+        text = getCodeOutput(element);
+    } else if (codeScope === "page") {
+        text = pageCSS;
+    } else {
+        // A full rule with the selector is what you paste into a project.
+        text =
+            buildCSSRule(element) ||
+            `${getUniqueSelector(element)} {\n${formatInlineStyle(element).replace(/^/gm, "    ")}\n}`;
+    }
+
+    if (!text.trim()) {
+        setStatus("Nothing to copy yet");
+        return;
+    }
+
+    if (await copyText(text, `${EXPORT_FORMATS[exportFormat].label} copied`)) {
+        flashCopied(uiById("devstyle-code-copy")?.querySelector("span"));
+    }
+}
+
 // Keeps the editor in step with changes from the controls,
 // unless you're typing in it.
 function refreshCodeSection() {
+    if (!selectedElement || panelTab !== "code" || codeView !== "styles") return;
+
     const textarea = uiById("devstyle-css-code");
 
-    if (!textarea || !selectedElement || uiRoot?.activeElement === textarea) return;
+    if (textarea) {
+        if (uiRoot?.activeElement === textarea) return;
 
-    const value = codeScope === "page" ? pageCSS : formatInlineStyle(selectedElement);
+        const value = codeScope === "page" ? pageCSS : formatInlineStyle(selectedElement);
 
-    if (textarea.value !== value) {
-        textarea.value = value;
-        textarea.dispatchEvent(new Event("devstyle-refresh"));
+        if (textarea.value !== value) {
+            textarea.value = value;
+            textarea.dispatchEvent(new Event("devstyle-refresh"));
+        }
+
+        return;
     }
 
-    const badge = uiById("devstyle-code-badge");
-    if (badge) badge.textContent = hasPageCSS() ? "page" : "";
+    const output = uiById("devstyle-code-output");
+
+    if (output) {
+        output.querySelector("code").innerHTML = highlightOutput(getCodeOutput(selectedElement));
+    }
 }

@@ -51,17 +51,11 @@ function showEditor(element) {
 
         <header class="devstyle-header" id="devstyle-drag-handle">
             <div class="devstyle-brand" title="DevStyle">
-                ${logoSVG(22)}
+                ${logoSVG(20)}
                 <span class="devstyle-brand-name">DevStyle</span>
             </div>
 
-            <div class="devstyle-selected-element" id="devstyle-selected-element">
-                ${renderElementChip(element)}
-            </div>
-
             <div class="devstyle-header-actions">
-                <button id="devstyle-pick" class="devstyle-header-button" type="button"
-                    title="Pick another element (H)" aria-label="Pick another element">${icon("pick")}</button>
                 <button id="devstyle-theme" class="devstyle-header-button" type="button"
                     title="Theme" aria-label="Change theme">${icon(THEME_ICONS[themePreference])}</button>
                 <button id="devstyle-minimize" class="devstyle-header-button" type="button"
@@ -71,70 +65,47 @@ function showEditor(element) {
             </div>
         </header>
 
+        <div class="devstyle-target">
+            <button id="devstyle-pick" class="devstyle-target-pick" type="button"
+                title="Pick another element (H)" aria-label="Pick another element">${icon("pick")}</button>
+            <div class="devstyle-selected-element" id="devstyle-selected-element">
+                ${renderElementChip(element)}
+            </div>
+            ${renderStateBar()}
+        </div>
+        <div class="devstyle-state-note" id="devstyle-state-note" hidden></div>
 
-        ${renderStateBar()}
+        ${renderPanelTabs()}
 
-        ${renderElementTools()}
+        <div class="devstyle-tab-panel" data-tab-panel="edit" ${panelTab === "edit" ? "" : "hidden"}>
+            <div class="devstyle-search-wrap" id="devstyle-search-wrap">
+                <span class="devstyle-search-icon">${icon("search", 14)}</span>
+                <input id="devstyle-search-input" type="text" placeholder="Search CSS property..." autocomplete="off">
+            </div>
 
-        <div
-            class="devstyle-search-wrap"
-            id="devstyle-search-wrap"
-        >
-
-            <span class="devstyle-search-icon">${icon("search", 14)}</span>
-
-
-            <input
-                id="devstyle-search-input"
-                type="text"
-                placeholder="Search CSS property..."
-                autocomplete="off"
-            >
-
+            <main id="devstyle-content" class="devstyle-content">
+                ${renderCategories(element)}
+            </main>
         </div>
 
+        <div class="devstyle-tab-panel devstyle-tab-scroll" data-tab-panel="code" ${panelTab === "code" ? "" : "hidden"}>
+            ${panelTab === "code" ? renderCodeTab(element) : ""}
+        </div>
 
-        <main
-            id="devstyle-content"
-            class="devstyle-content"
-        >
-
-            ${renderCategories(element)}
-
-        </main>
-
+        <div class="devstyle-tab-panel devstyle-tab-scroll" data-tab-panel="export" ${panelTab === "export" ? "" : "hidden"}>
+            ${panelTab === "export" ? renderExportTab(element) : ""}
+        </div>
 
         <footer class="devstyle-footer">
-
             <div class="devstyle-history-bar">
                 <button id="devstyle-undo" class="devstyle-icon-button" title="Undo (Ctrl+Z)" aria-label="Undo" type="button">${icon("undo")}</button>
                 <button id="devstyle-redo" class="devstyle-icon-button" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" type="button">${icon("redo")}</button>
-                <span id="devstyle-change-count" class="devstyle-change-count">No changes yet</span>
+                <div class="devstyle-footer-text">
+                    <span id="devstyle-change-count" class="devstyle-change-count">No changes yet</span>
+                    <span id="devstyle-status" class="devstyle-status" role="status"></span>
+                </div>
                 <button id="devstyle-reset-element" class="devstyle-text-button" title="Undo every change on this element" type="button">${icon("reset", 14)}<span>Reset</span></button>
             </div>
-
-            <div class="devstyle-export-formats" role="group" aria-label="Copy format">
-                <button type="button" data-export-format="css">CSS</button>
-                <button type="button" data-export-format="tailwind">Tailwind</button>
-                <button type="button" data-export-format="react">React</button>
-            </div>
-
-            <div class="devstyle-copy-row">
-                <button id="devstyle-copy" class="devstyle-copy" type="button" title="Copy this element's changes as a CSS rule">
-                    Copy CSS
-                </button>
-                <button id="devstyle-copy-all" class="devstyle-copy-secondary" type="button" title="Copy every edited element as one stylesheet">
-                    Copy all
-                </button>
-            </div>
-
-            <div
-                id="devstyle-status"
-                class="devstyle-status"
-            >
-                Changes are applied instantly
-            </div>
-
         </footer>
 
     `;

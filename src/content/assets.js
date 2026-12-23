@@ -61,8 +61,14 @@ function urlsFromCSSValue(value, base) {
     );
 }
 
-function collectAssets() {
+// root: the whole page, or one element and what's inside it.
+function collectAssets(root = document) {
     const found = new Map();
+    const whole = root === document;
+    const within = (selector) => [
+        ...(!whole && root.matches(selector) ? [root] : []),
+        ...root.querySelectorAll(selector),
+    ];
 
     const add = (url, kind, extra = {}) => {
         if (!url || url.startsWith("blob:") || /^about:|^javascript:/i.test(url)) return;
@@ -80,7 +86,7 @@ function collectAssets() {
         found.set(url, { url, kind: finalKind, ...extra });
     };
 
-    for (const img of document.images) {
+    for (const img of within("img")) {
         add(img.currentSrc || img.src, "image", {
             width: img.naturalWidth || undefined,
             height: img.naturalHeight || undefined,
@@ -91,17 +97,15 @@ function collectAssets() {
         );
     }
 
-    document
-        .querySelectorAll("picture source[srcset], img[data-src], img[data-srcset]")
-        .forEach((node) => {
-            urlsFromSrcset(
-                node.getAttribute("srcset") || node.dataset.srcset,
-                document.baseURI,
-            ).forEach((url) => add(url, "image"));
-            if (node.dataset.src) add(absoluteURL(node.dataset.src), "image");
-        });
+    within("picture source[srcset], img[data-src], img[data-srcset]").forEach((node) => {
+        urlsFromSrcset(
+            node.getAttribute("srcset") || node.dataset.srcset,
+            document.baseURI,
+        ).forEach((url) => add(url, "image"));
+        if (node.dataset.src) add(absoluteURL(node.dataset.src), "image");
+    });
 
-    document.querySelectorAll("video").forEach((video) => {
+    within("video").forEach((video) => {
         add(absoluteURL(video.currentSrc || video.getAttribute("src") || ""), "video", {
             width: video.videoWidth || undefined,
             height: video.videoHeight || undefined,
@@ -112,21 +116,23 @@ function collectAssets() {
             .forEach((source) => add(absoluteURL(source.getAttribute("src")), "video"));
     });
 
-    document
-        .querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="mask-icon"]')
-        .forEach((link) => {
-            add(absoluteURL(link.getAttribute("href")), "icon");
-        });
+    if (whole) {
+        document
+            .querySelectorAll(
+                'link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="mask-icon"]',
+            )
+            .forEach((link) => add(absoluteURL(link.getAttribute("href")), "icon"));
 
-    document
-        .querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]')
-        .forEach((meta) => {
-            add(absoluteURL(meta.getAttribute("content")), "image", { note: "Share image" });
-        });
+        document
+            .querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]')
+            .forEach((meta) =>
+                add(absoluteURL(meta.getAttribute("content")), "image", { note: "Share image" }),
+            );
+    }
 
-    // Inline <svg> drawings (skip tiny <use> references to sprites).
+    // Inline <svg> drawings.
     let svgIndex = 0;
-    document.querySelectorAll("svg").forEach((svg) => {
+    within("svg").forEach((svg) => {
         if (isDevStyleUI(svg) || svg.parentElement?.closest("svg")) return;
         if (svg.querySelectorAll("*").length < 1) return;
 
@@ -135,10 +141,19 @@ function collectAssets() {
         const markup = copy.outerHTML;
         const box = svg.getBoundingClientRect();
         const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
+        const base =
+            (
+                svg.getAttribute("aria-label") ||
+                svg.id ||
+                svg.getAttribute("class")?.split(" ")[0] ||
+                "icon"
+            )
+                .replace(/[^\w-]+/g, "-")
+                .slice(0, 40) || "icon";
 
         if (markup.length > 80) {
             add(url, "svg", {
-                name: `${(svg.getAttribute("aria-label") || svg.id || svg.getAttribute("class")?.split(" ")[0] || "icon").replace(/[^\w-]+/g, "-").slice(0, 40) || "icon"}-${++svgIndex}.svg`,
+                name: `${base}-${++svgIndex}.svg`,
                 width: Math.round(box.width) || undefined,
                 height: Math.round(box.height) || undefined,
                 inline: true,
@@ -147,7 +162,11 @@ function collectAssets() {
     });
 
     // CSS backgrounds (computed, so classes and stylesheets count).
-    const elements = document.body ? document.body.getElementsByTagName("*") : [];
+    const elements = whole
+        ? document.body
+            ? document.body.getElementsByTagName("*")
+            : []
+        : [root, ...root.getElementsByTagName("*")];
     const limit = Math.min(elements.length, MAX_ELEMENTS_SCANNED);
 
     for (let i = 0; i < limit; i++) {
@@ -169,6 +188,14 @@ function collectAssets() {
                 urlsFromCSSValue(mask).forEach((url) => add(url, "auto"));
             }
         }
+    }
+
+    if (!whole) {
+        return [...found.values()].map((asset, index) => ({
+            ...asset,
+            id: index,
+            name: asset.name || fileNameFor(asset),
+        }));
     }
 
     // Fonts from stylesheets we can read...
@@ -350,7 +377,7 @@ function saveBlob(blob, name) {
     setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
-async function downloadAssets(assets) {
+async function downloadAssets(assets, label = "assets") {
     if (!assets.length) return;
 
     const host = location.hostname.replace(/^www\./, "") || "page";
@@ -411,12 +438,12 @@ async function downloadAssets(assets) {
     await Promise.all([worker(), worker(), worker(), worker()]);
 
     if (files.length) {
-        saveBlob(new Blob([makeZip(files)], { type: "application/zip" }), `${host}-assets.zip`);
+        saveBlob(new Blob([makeZip(files)], { type: "application/zip" }), `${host}-${label}.zip`);
     }
 
     setAssetsNote(
         files.length
-            ? `Saved ${host}-assets.zip · ${files.length} file${files.length === 1 ? "" : "s"}, ${formatBytes(total)}${failed ? ` · ${failed} couldn't be downloaded` : ""}`
+            ? `Saved ${host}-${label}.zip · ${files.length} file${files.length === 1 ? "" : "s"}, ${formatBytes(total)}${failed ? ` · ${failed} couldn't be downloaded` : ""}`
             : "None of these files could be downloaded",
     );
 
@@ -509,9 +536,18 @@ function makeZip(files) {
 
 // ---------- dialog ----------
 
+// Progress goes to the assets dialog when it's open, otherwise
+// to the Export tab and the panel's status line.
 function setAssetsNote(text) {
     const note = uiById("devstyle-assets-note");
-    if (note) note.textContent = text;
+
+    if (note) {
+        note.textContent = text;
+        return;
+    }
+
+    setExportNote(text);
+    if (text) setStatus(text, 4000);
 }
 
 function visibleAssets() {
@@ -523,7 +559,8 @@ function visibleAssets() {
 function openAssetsDialog() {
     closeAssetsDialog();
 
-    assetList = collectAssets();
+    pageAssetsCache = null;
+    assetList = getPageAssets();
     assetSelection.clear();
     assetFilter = "all";
 

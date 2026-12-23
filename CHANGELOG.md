@@ -1,5 +1,21 @@
 # Changelog
 
+## 2.6.0
+
+### Panel redesign
+- Three tabs: **Edit** (visual controls), **Code** (code in every format, the CSS and HTML editors) and **Export** (copy, download, assets).
+- The element sits in its own row with a **Normal ▾** state menu (Normal, :hover, :focus, :active, each with a short hint and a dot when it has changes) instead of the full-width state bar.
+- The eye (hide) and a ⋯ menu (Edit text, Remove element, Page assets) sit on the tab row above search. The Text button is gone: double-click text to edit it.
+- The footer is one slim row: undo, redo, the change count (status messages slide in over it) and Reset.
+
+### Added
+- **Bootstrap 5 export**: utility classes for display, flex, spacing, gap, font weight/style/size, text alignment and case, position, sizing, radius, opacity, overflow, z-index and more; anything without a utility stays in a `style` attribute.
+- **Code tab** shows the converted code for this element or all changes, read-only for Tailwind / Bootstrap / React, editable for CSS.
+- **Export tab**: copy or download code as a file (.css / .html / .jsx / .txt), download the selected element's images and SVGs, all SVGs, or all images on the page as a ZIP, and browse all assets. Design system export is marked as coming soon.
+
+### Changed
+- The CSS editor shows styles the way you write them (`padding: 24px`, not four longhands).
+
 ## 2.5.0
 
 ### Added

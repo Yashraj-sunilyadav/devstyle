@@ -6,12 +6,13 @@
 // just that element.
 // =====================================================
 
-// "css" | "tailwind" | "react". Remembered across pages.
+// "css" | "tailwind" | "bootstrap" | "react". Remembered across pages.
 let exportFormat = "css";
 
 const EXPORT_FORMATS = {
     css: { label: "CSS", button: "Copy CSS" },
     tailwind: { label: "Tailwind", button: "Copy Tailwind" },
+    bootstrap: { label: "Bootstrap", button: "Copy Bootstrap" },
     react: { label: "React", button: "Copy React style" },
 };
 
@@ -57,7 +58,12 @@ function updateExportFormatUI() {
 
 function setupExportFormat() {
     panel.querySelectorAll("[data-export-format]").forEach((button) => {
-        button.addEventListener("click", () => setExportFormat(button.dataset.exportFormat));
+        button.addEventListener("click", () => {
+            if (button.dataset.exportFormat === exportFormat) return;
+            setExportFormat(button.dataset.exportFormat);
+            // The Code tab shows a different view per format.
+            if (panelTab === "code") refreshEditor();
+        });
     });
 
     updateExportFormatUI();
@@ -144,6 +150,10 @@ function buildExport(element, format, withContext) {
 
     if (format === "react") {
         return buildReactExport(element, withContext);
+    }
+
+    if (format === "bootstrap") {
+        return buildBootstrapExport(element, withContext);
     }
 
     return buildCSSRule(element);

@@ -3,13 +3,21 @@
 **A visual CSS editor for Chrome.** Select an element, adjust its styles on the page, and copy the result into your project.
 
 ![Chrome extension](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)
-![Version](https://img.shields.io/badge/version-2.5.0-blue)
+![Version](https://img.shields.io/badge/version-2.6.0-blue)
 
 ## What DevStyle does
 
 DevStyle puts a compact inspector on top of the active webpage. It helps frontend developers explore layout and styling by changing CSS in place, seeing the result immediately, and exporting the changes in a format they can use in their codebase.
 
 ## Features
+
+The panel has three tabs: **Edit** for the visual controls, **Code** for the code, and **Export** for copying and downloading. The element you're editing sits at the top with a **Normal ▾** menu to switch to `:hover`, `:focus` or `:active`.
+
+<p>
+  <img src="docs/screenshots/panel-light.png" width="250" alt="Edit tab">
+  <img src="docs/screenshots/code-tab.png" width="250" alt="Code tab">
+  <img src="docs/screenshots/export-tab.png" width="250" alt="Export tab">
+</p>
 
 ### Inspect and navigate
 
@@ -19,7 +27,7 @@ DevStyle puts a compact inspector on top of the active webpage. It helps fronten
 - Inspect a visible layout tree and highlight its elements on the page.
 - Drag the DevStyle panel to a convenient position and resize it.
 
-### Edit styles live
+### Edit tab
 
 - **Layout:** dimensions, position, offsets, and stacking order.
 - **Typography:** family, size, weight, color, alignment, line height, and letter spacing.
@@ -27,35 +35,26 @@ DevStyle puts a compact inspector on top of the active webpage. It helps fronten
 - **Spacing:** margin, padding, and gap, with a visual box model and measurements.
 - **Flexbox and Grid:** inspect and edit the relevant container properties when the selected element uses those layouts.
 - **Element controls:** move and resize elements directly on the page.
-- **Interactive states:** preview and edit supported hover, focus, and active styles.
+- **States:** pick `:hover`, `:focus` or `:active` from the **Normal ▾** menu to preview and edit that state.
 - **Color tools:** inspect page colors, check text contrast, and get contrast suggestions.
 - **Fonts:** browse system and Google Fonts, preview choices, and use the selected font in the page.
+- **Text:** double-click any text inside the selected element and type. Enter finishes, Shift+Enter adds a line, Esc cancels.
+- **Hide and remove:** the eye button hides the element (`display: none`); **Remove** in the ⋯ menu takes it out of the page. Both are listed under **Hidden elements**, where a switch turns each one back on, or **Show all** restores everything.
 
-### Edit content
+### Code tab
 
-- **Text:** double-click any text inside the selected element (or press **Text**) and type. Enter finishes, Shift+Enter adds a line, Esc cancels.
-- **HTML:** the **HTML** section shows the element's markup. Change tags, classes, attributes or content and press **Apply** (or Ctrl+Enter). Changing the tag swaps the element.
-- **Hide and remove:** **Hide** sets `display: none`; **Remove** takes the element out of the page. Both are listed under **Hidden elements**, where a switch turns each one back on, or **Show all** restores everything.
+- Pick a format: **CSS**, **Tailwind**, **Bootstrap** or **React**.
+- **CSS** is editable, with syntax highlighting: type CSS for **this element** (applied as you type, in step with the Edit controls) or for the **whole page** with any selectors, like a user stylesheet.
+- **Tailwind**, **Bootstrap** and **React** show your changes converted, for this element or all changes, with a Copy button. Bootstrap uses utility classes (`d-flex`, `p-3`, `fw-bold`, `rounded-pill`…) and keeps the rest as a `style` attribute.
+- **HTML:** the element's markup. Change tags, classes, attributes or content and press **Apply** (or Ctrl+Enter). Changing the tag swaps the element.
 
-### Write CSS
+### Export tab
 
-- The **Code** section is a CSS editor with syntax highlighting.
-- **This element:** the element's styles as declarations, applied as you type and kept in step with the visual controls.
-- **Whole page:** your own CSS for the page with any selectors, like a user stylesheet. It's saved with your changes and added to **Copy all**.
+- **Code:** copy this element's changes or all of them in any format, or download them as a file.
+- **Assets:** download the images and SVGs inside the selected element, all SVGs or all images on the page (as a ZIP), or browse every asset (images, SVGs, icons, videos, fonts) with previews and filters. Files on other sites need one-time permission to read files from any site (optional; Chrome asks the first time).
+- **Design system:** coming soon.
 
-### Download page assets
-
-- **Assets** lists the images, SVGs (including inline `<svg>` drawings), icons, videos and fonts the page uses, with previews and filters.
-- Download one file, the selected files, or everything as a ZIP.
-- Files on other sites need one-time permission to read files from any site (optional; Chrome asks the first time).
-
-Changes are tracked so you can undo, redo, reset a property, reset an element, or reset all changes. DevStyle can save and restore edits for a page, including text and HTML edits, removed elements and page CSS.
-
-### Export your work
-
-- Copy CSS for the selected element’s changes or copy all tracked changes.
-- Choose CSS, Tailwind, or React-style output where available.
-- CSS output uses a unique selector; font imports are included when required.
+Changes are tracked so you can undo, redo, reset a property, reset an element, or reset all changes. DevStyle saves edits for a page, including text and HTML edits, removed elements and page CSS, and offers to re-apply them next time. CSS output uses a unique selector; font imports are included when required.
 
 Always review generated output against your project’s conventions before committing it.
 

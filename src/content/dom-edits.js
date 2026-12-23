@@ -423,28 +423,16 @@ function parseSingleElement(html) {
     return elements[0];
 }
 
-function renderHTMLCategory(element) {
+function renderHTMLEditor(element) {
     return `
-        <section class="devstyle-category" data-category="html">
-            <button class="devstyle-category-header" data-category-toggle="html" type="button">
-                <span class="devstyle-category-left">
-                    <span class="devstyle-category-icon">${icon("code")}</span>
-                    <span>HTML</span>
-                </span>
-                <span class="devstyle-arrow">${icon("chevron")}</span>
-            </button>
-
-            <div class="devstyle-category-content" data-category-content="html">
-                <div class="devstyle-code-field">
-                    ${renderCodeEditor("devstyle-html-code", cleanOuterHTML(element), "html")}
-                </div>
-                <div class="devstyle-code-actions">
-                    <span class="devstyle-code-hint" id="devstyle-html-hint">Edit tags, classes, attributes or text.</span>
-                    <button type="button" class="devstyle-text-button" id="devstyle-html-copy" title="Copy this element's HTML">${icon("copy", 14)}<span>Copy</span></button>
-                    <button type="button" class="devstyle-mini-primary" id="devstyle-html-apply" disabled>Apply</button>
-                </div>
-            </div>
-        </section>
+        <div class="devstyle-code-field">
+            ${renderCodeEditor("devstyle-html-code", cleanOuterHTML(element), "html")}
+        </div>
+        <div class="devstyle-code-actions">
+            <span class="devstyle-code-hint" id="devstyle-html-hint">Edit tags, classes, attributes or text.</span>
+            <button type="button" class="devstyle-text-button" id="devstyle-html-copy" title="Copy this element's HTML">${icon("copy", 14)}<span>Copy</span></button>
+            <button type="button" class="devstyle-mini-primary" id="devstyle-html-apply" disabled>Apply</button>
+        </div>
     `;
 }
 
@@ -692,7 +680,7 @@ function renderHiddenList() {
     if (!list) return;
 
     if (!items.length) {
-        list.innerHTML = `<div class="devstyle-changes-empty">Nothing hidden. Use ${icon("eye", 12)} to hide an element or ${icon("trash", 12)} to remove it; it shows up here so you can turn it back on.</div>`;
+        list.innerHTML = `<div class="devstyle-changes-empty">Nothing hidden. Hide an element with ${icon("eye", 12)} or remove it from the ⋯ menu; it shows up here so you can turn it back on.</div>`;
         return;
     }
 
@@ -728,31 +716,14 @@ function renderHiddenList() {
 // ELEMENT TOOLBAR
 // =====================================================
 
-function renderElementTools() {
-    const tool = (id, iconName, label, title) =>
-        `<button type="button" id="${id}" class="devstyle-tool" title="${title}">${icon(iconName, 15)}<span>${label}</span></button>`;
-
-    return `
-        <div class="devstyle-tools" role="toolbar" aria-label="Element tools">
-            ${tool("devstyle-edit-text", "type", "Text", "Edit text (or double-click text on the page)")}
-            ${tool("devstyle-hide-element", "eye", "Hide", "Hide this element (it can be shown again)")}
-            ${tool("devstyle-remove-element", "trash", "Remove", "Remove this element from the page (it can be put back)")}
-            ${tool("devstyle-open-assets", "image", "Assets", "Download images, SVGs, videos and fonts from this page")}
-        </div>
-    `;
-}
-
 function setupElementTools(element) {
-    uiById("devstyle-edit-text")?.addEventListener("mousedown", (event) => event.preventDefault());
     uiById("devstyle-edit-text")?.addEventListener("click", () => {
         if (textEditing) finishTextEdit(true);
         else startTextEdit(element);
     });
     uiById("devstyle-hide-element")?.addEventListener("click", () => hideElement(element));
     uiById("devstyle-remove-element")?.addEventListener("click", () => removeElement(element));
-    uiById("devstyle-open-assets")?.addEventListener("click", openAssetsDialog);
 
-    setupHTMLEditor(element);
     updateElementTools();
 }
 
@@ -762,10 +733,12 @@ function updateElementTools() {
     if (hideButton && selectedElement) {
         const hidden = isHiddenByDevStyle(selectedElement);
         hideButton.classList.toggle("is-active", hidden);
-        hideButton.querySelector("span").textContent = hidden ? "Show" : "Hide";
+        hideButton.setAttribute("aria-pressed", String(hidden));
+        hideButton.innerHTML = icon(hidden ? "eyeOff" : "eye");
         hideButton.title = hidden
             ? "Show this element again"
             : "Hide this element (it can be shown again)";
+        hideButton.setAttribute("aria-label", hidden ? "Show element" : "Hide element");
     }
 
     renderHiddenList();

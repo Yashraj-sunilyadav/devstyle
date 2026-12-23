@@ -8,11 +8,7 @@
 // =====================================================
 
 function renderCategories(element) {
-    let html =
-        renderChangesCategory() +
-        renderHiddenCategory() +
-        renderHTMLCategory(element) +
-        renderCodeCategory(element);
+    let html = renderChangesCategory() + renderHiddenCategory();
 
     html += categories
         .map((category) => {

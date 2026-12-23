@@ -386,12 +386,14 @@ function setStatus(message, resetAfter = 1800) {
     }
 
     status.textContent = message;
+    status.parentElement?.classList.add("is-status");
 
     clearTimeout(setStatus.timer);
 
     setStatus.timer = setTimeout(() => {
         if (status.isConnected) {
-            status.textContent = "Changes are applied instantly";
+            status.textContent = "";
+            status.parentElement?.classList.remove("is-status");
         }
     }, resetAfter);
 }

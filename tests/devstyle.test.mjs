@@ -48,7 +48,37 @@ async function select(selector) {
     await page.locator("#devstyle-panel").waitFor();
 }
 
+async function openTab(tab) {
+    const button = page.locator(`[data-panel-tab="${tab}"]`);
+    if ((await button.getAttribute("aria-selected")) !== "true") {
+        await button.click();
+    }
+}
+
+// Copy buttons and formats live in the Export tab.
+async function exportClick(selector) {
+    await openTab("export");
+    await page.locator(selector).first().click();
+}
+
+// The state picker is a "Normal ▾" menu.
+async function pickState(state) {
+    await page.locator("#devstyle-state-toggle").click();
+    await page.locator(`[data-edit-state="${state}"]`).click();
+}
+
+async function moreMenu(selector) {
+    await page.locator("#devstyle-more").click();
+    await page.locator(selector).click();
+}
+
+async function openCode(view) {
+    await openTab("code");
+    await page.locator(`[data-code-view="${view}"]`).click();
+}
+
 async function openCategory(id) {
+    await openTab("edit");
     const category = page.locator(`[data-category="${id}"]`);
     if (!(await category.evaluate((el) => el.classList.contains("is-open")))) {
         await page.locator(`[data-category-toggle="${id}"]`).click();
@@ -128,7 +158,7 @@ test("Copy CSS copies only changes, with a unique selector", async () => {
     await openCategory("layout");
     await page.locator('#devstyle-panel input[data-property="width"]').fill("120");
 
-    await page.locator("#devstyle-copy").click();
+    await exportClick("#devstyle-copy");
     await page.waitForFunction(() => true);
     const copied = await page.evaluate(() => navigator.clipboard.readText());
 
@@ -160,7 +190,7 @@ test("Copy all exports every edited element", async () => {
     await openCategory("layout");
     await page.locator('#devstyle-panel input[data-property="width"]').fill("222");
 
-    await page.locator("#devstyle-copy-all").click();
+    await exportClick("#devstyle-copy-all");
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     assert.match(copied, /#title \{\n {4}height: 80px;\n\}/);
     assert.match(copied, /div\.card \{\n {4}width: 222px;\n\}/);
@@ -228,6 +258,7 @@ test("page CSS doesn't reach the panel and DevStyle CSS doesn't reach the page",
         .evaluate((el) => getComputedStyle(el).backgroundColor);
     assert.notEqual(closeButton, "rgb(255, 0, 0)");
 
+    await openTab("export");
     const copyPadding = await page
         .locator("#devstyle-copy")
         .evaluate((el) => getComputedStyle(el).paddingTop);
@@ -324,20 +355,21 @@ test("Tailwind export maps values to theme classes, and the format is remembered
     await openCategory("border");
     await setNumber("borderRadius", 8);
 
-    await page.locator('[data-export-format="tailwind"]').click();
+    await exportClick('[data-export-format="tailwind"]');
     assert.equal((await page.locator("#devstyle-copy").innerText()).trim(), "Copy Tailwind");
-    await page.locator("#devstyle-copy").click();
+    await exportClick("#devstyle-copy");
 
     assert.equal(await clipboard(), "w-64 text-[13px] text-red-500 rounded-lg");
 
     // Close, reopen: Tailwind is still selected.
     await page.locator("#devstyle-close").click();
     await select("#title");
+    await openTab("export");
     assert.equal(
         await page.locator('[data-export-format="tailwind"]').getAttribute("aria-pressed"),
         "true",
     );
-    await page.locator('[data-export-format="css"]').click();
+    await exportClick('[data-export-format="css"]');
 });
 
 test("React export produces a style object with unitless numbers", async () => {
@@ -348,13 +380,13 @@ test("React export produces a style object with unitless numbers", async () => {
     await openCategory("appearance");
     await setNumber("opacity", 0.5);
 
-    await page.locator('[data-export-format="react"]').click();
-    await page.locator("#devstyle-copy").click();
+    await exportClick('[data-export-format="react"]');
+    await exportClick("#devstyle-copy");
     assert.equal(await clipboard(), 'style={{\n    width: "120px",\n    opacity: 0.5,\n}}');
 
-    await page.locator("#devstyle-copy-all").click();
+    await exportClick("#devstyle-copy-all");
     assert.match(await clipboard(), /^\/\/ #title\nstyle=\{\{/);
-    await page.locator('[data-export-format="css"]').click();
+    await exportClick('[data-export-format="css"]');
 });
 
 test("changes are saved and can be re-applied after a reload", async () => {
@@ -558,7 +590,7 @@ test("font picker searches, previews and applies Google Fonts", async () => {
     );
 
     // Copy CSS starts with the @import for the font.
-    await page.locator("#devstyle-copy").click();
+    await exportClick("#devstyle-copy");
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     assert.match(
         copied,
@@ -567,6 +599,7 @@ test("font picker searches, previews and applies Google Fonts", async () => {
     assert.match(copied, /font-family: "Plus Jakarta Sans", sans-serif;/);
 
     // The field also offers the <link> tag.
+    await openTab("edit");
     await page.locator('[data-font-copy="link"]').click();
     assert.match(
         await page.evaluate(() => navigator.clipboard.readText()),
@@ -652,7 +685,7 @@ test("all ~1,900 Google Fonts are searchable, and unknown names are checked with
     await page.locator("#devstyle-font-list [data-font-index]").last().click();
     await page.locator('[data-font-copy="link"]').waitFor();
     await pageHasFont("Brand New Sans");
-    await page.locator("#devstyle-copy").click();
+    await exportClick("#devstyle-copy");
     assert.match(
         await page.evaluate(() => navigator.clipboard.readText()),
         /^@import url\("https:\/\/fonts\.googleapis\.com\/css2\?family=Brand\+New\+Sans&display=swap"\);/,
@@ -716,7 +749,7 @@ test(":hover edits apply only on hover, can be previewed, undone and exported", 
     await page.locator('#devstyle-panel [data-color-text="backgroundColor"]').fill("#2563eb");
 
     // Then :hover.
-    await page.locator('[data-edit-state="hover"]').click();
+    await pickState("hover");
     assert.match(await page.locator("#devstyle-state-note").innerText(), /:hover only/);
     await openCategory("appearance");
     await page.locator('#devstyle-panel [data-color-text="backgroundColor"]').fill("#1d4ed8");
@@ -726,7 +759,7 @@ test(":hover edits apply only on hover, can be previewed, undone and exported", 
     assert.equal(await computed("#cta", "backgroundColor"), "rgb(29, 78, 216)");
 
     // Back to Normal: preview off, normal look again.
-    await page.locator('[data-edit-state="normal"]').click();
+    await pickState("normal");
     assert.equal(await computed("#cta", "backgroundColor"), "rgb(37, 99, 235)");
     assert.ok(
         await page
@@ -740,16 +773,16 @@ test(":hover edits apply only on hover, can be previewed, undone and exported", 
     await page.mouse.move(5, 700);
 
     // CSS export has both rules.
-    await page.locator("#devstyle-copy").click();
+    await exportClick("#devstyle-copy");
     const css = await clipboard();
     assert.match(css, /#cta \{\n {4}background-color: #2563eb;\n\}/);
     assert.match(css, /#cta:hover \{\n {4}background-color: #1d4ed8;\n\}/);
 
     // Tailwind uses the hover: variant.
-    await page.locator('[data-export-format="tailwind"]').click();
-    await page.locator("#devstyle-copy").click();
+    await exportClick('[data-export-format="tailwind"]');
+    await exportClick("#devstyle-copy");
     assert.equal(await clipboard(), "bg-blue-600 hover:bg-blue-700");
-    await page.locator('[data-export-format="css"]').click();
+    await exportClick('[data-export-format="css"]');
 
     // The Changes list shows the state; undo removes the hover edit.
     await openCategory("changes");
@@ -766,7 +799,7 @@ test(":hover edits apply only on hover, can be previewed, undone and exported", 
 test(":focus edits, state resets on a new element, and states are saved", async () => {
     await freshPage();
     await select("#pageInput");
-    await page.locator('[data-edit-state="focus"]').click();
+    await pickState("focus");
     await openCategory("border");
     await page.locator('#devstyle-panel [data-color-text="borderColor"]').fill("#22c55e");
 
@@ -806,10 +839,11 @@ test("shadow builder: presets, layers, sliders, inset, undo and Tailwind export"
     assert.equal(await page.locator("[data-shadow-layer]").count(), 2);
 
     // Matches Tailwind's shadow-md.
-    await page.locator('[data-export-format="tailwind"]').click();
-    await page.locator("#devstyle-copy").click();
+    await exportClick('[data-export-format="tailwind"]');
+    await exportClick("#devstyle-copy");
     assert.equal(await clipboard(), "shadow-md");
-    await page.locator('[data-export-format="css"]').click();
+    await exportClick('[data-export-format="css"]');
+    await openTab("edit");
 
     // Edit layer 1 with the number box; the slider follows.
     const layer = page.locator('[data-shadow-layer="0"]');
@@ -976,7 +1010,7 @@ test("copy buttons confirm with a check", async () => {
     await select("#title");
     await openCategory("layout");
     await setNumber("width", 300);
-    await page.locator("#devstyle-copy").click();
+    await exportClick("#devstyle-copy");
     await page.locator("#devstyle-copy.is-done", { hasText: "Copied" }).waitFor({ timeout: 1000 });
     await page
         .locator("#devstyle-copy:not(.is-done)", { hasText: "Copy CSS" })
@@ -1012,7 +1046,7 @@ test("double-click edits text, with undo and redo", async () => {
 test("the Text button edits the selected element", async () => {
     await freshPage();
     await select("#title");
-    await page.locator("#devstyle-edit-text").click();
+    await moreMenu("#devstyle-edit-text");
     await page.keyboard.type("New title");
     await page.keyboard.press("Enter");
     assert.equal(await text("#title"), "New title");
@@ -1025,7 +1059,7 @@ test("the Text button edits the selected element", async () => {
 test("HTML editor applies markup, keeps styles tracked and undoes", async () => {
     await freshPage();
     await select(".card");
-    await openCategory("html");
+    await openCode("html");
     const code = page.locator("#devstyle-html-code");
     assert.match(await code.inputValue(), /^<div class="card" style="color: rgb\(0, 0, 255\);">/);
 
@@ -1044,7 +1078,7 @@ test("HTML editor applies markup, keeps styles tracked and undoes", async () => 
 test("HTML editor can change the tag and rejects two outer elements", async () => {
     await freshPage();
     await select("#title");
-    await openCategory("html");
+    await openCode("html");
     const code = page.locator("#devstyle-html-code");
 
     await code.fill("<p>a</p><p>b</p>");
@@ -1065,14 +1099,14 @@ test("hide, show again from the hidden list, remove and put back", async () => {
     await select(".intro");
     await page.locator("#devstyle-hide-element").click();
     assert.equal(await page.locator(".intro").first().isVisible(), false);
-    assert.equal(await page.locator("#devstyle-hide-element").innerText(), "Show");
+    assert.equal(await page.locator("#devstyle-hide-element").getAttribute("aria-pressed"), "true");
 
     await openCategory("hidden");
     assert.match(await page.locator("#devstyle-hidden-list").innerText(), /HIDDEN[\s\S]*p/i);
     await page.locator("[data-hidden-toggle]").click();
     assert.equal(await page.locator(".intro").first().isVisible(), true);
 
-    await page.locator("#devstyle-remove-element").click();
+    await moreMenu("#devstyle-remove-element");
     assert.equal(await page.locator(".intro").count(), 1);
     // The panel moves on to the parent.
     assert.match(await page.locator("#devstyle-selected-element").innerText(), /body/);
@@ -1082,7 +1116,10 @@ test("hide, show again from the hidden list, remove and put back", async () => {
     await page.locator("#devstyle-show-all").click();
     assert.equal(await page.locator(".intro").count(), 2);
     assert.equal(
-        await page.locator("p.intro").first().evaluate((el) => el.nextElementSibling.textContent),
+        await page
+            .locator("p.intro")
+            .first()
+            .evaluate((el) => el.nextElementSibling.textContent),
         "Para two",
     );
 });
@@ -1090,7 +1127,7 @@ test("hide, show again from the hidden list, remove and put back", async () => {
 test("code editor: element CSS applies live and is undoable", async () => {
     await freshPage();
     await select("#title");
-    await openCategory("code");
+    await openCode("styles");
     const code = page.locator("#devstyle-css-code");
     await code.fill("letter-spacing: 4px;\nbackground: rgb(1, 2, 3) !important;");
     await page.waitForTimeout(600);
@@ -1111,16 +1148,19 @@ test("code editor: element CSS applies live and is undoable", async () => {
 test("code editor: whole-page CSS applies, is copied and saved", async () => {
     await freshPage();
     await select("#title");
-    await openCategory("code");
+    await openCode("styles");
     await page.locator('[data-code-scope="page"]').click();
     await page.locator("#devstyle-css-code").fill(".intro { color: rgb(0, 128, 0); }");
     await page.waitForTimeout(700);
     assert.equal(
-        await page.locator(".intro").first().evaluate((el) => getComputedStyle(el).color),
+        await page
+            .locator(".intro")
+            .first()
+            .evaluate((el) => getComputedStyle(el).color),
         "rgb(0, 128, 0)",
     );
 
-    await page.locator("#devstyle-copy-all").click();
+    await exportClick("#devstyle-copy-all");
     const copied = await page.evaluate(() => navigator.clipboard.readText());
     assert.match(copied, /Page CSS[\s\S]*\.intro \{ color: rgb\(0, 128, 0\); \}/);
 
@@ -1129,7 +1169,10 @@ test("code editor: whole-page CSS applies, is copied and saved", async () => {
     await startInspector(worker, page);
     await page.locator("#devstyle-saved-banner [data-saved-action=apply]").click();
     assert.equal(
-        await page.locator(".intro").first().evaluate((el) => getComputedStyle(el).color),
+        await page
+            .locator(".intro")
+            .first()
+            .evaluate((el) => getComputedStyle(el).color),
         "rgb(0, 128, 0)",
     );
 });
@@ -1137,12 +1180,12 @@ test("code editor: whole-page CSS applies, is copied and saved", async () => {
 test("text edits and removed elements are saved and re-applied", async () => {
     await freshPage();
     await select("#title");
-    await page.locator("#devstyle-edit-text").click();
+    await moreMenu("#devstyle-edit-text");
     await page.keyboard.type("Saved title");
     await page.keyboard.press("Enter");
     await page.locator("#devstyle-pick").click();
     await page.locator("#cta").click();
-    await page.locator("#devstyle-remove-element").click();
+    await moreMenu("#devstyle-remove-element");
     await page.waitForTimeout(700);
 
     await page.reload();
@@ -1157,11 +1200,14 @@ test("text edits and removed elements are saved and re-applied", async () => {
 test("assets dialog lists page files and downloads a ZIP", async () => {
     await freshPage();
     await select("#title");
-    await page.locator("#devstyle-open-assets").click();
+    await exportClick("#devstyle-open-assets");
     const names = await page.locator(".devstyle-asset-name").allInnerTexts();
     assert.ok(names.includes("pic.svg"), names.join());
     assert.ok(names.includes("bg.svg"), names.join());
-    assert.ok(names.some((n) => /^logo-\d+\.svg$/.test(n)), names.join());
+    assert.ok(
+        names.some((n) => /^logo-\d+\.svg$/.test(n)),
+        names.join(),
+    );
 
     const [download] = await Promise.all([
         page.waitForEvent("download"),
@@ -1173,17 +1219,124 @@ test("assets dialog lists page files and downloads a ZIP", async () => {
     const listing = bytes.toString("latin1");
     assert.match(listing, /svg\/pic\.svg/);
     assert.match(listing, /svg\/bg\.svg/);
-    assert.match(await page.locator("#devstyle-assets-note").innerText(), /Saved .*assets\.zip · 3 files/);
+    assert.match(
+        await page.locator("#devstyle-assets-note").innerText(),
+        /Saved .*assets\.zip · 3 files/,
+    );
 
     // One file downloads as itself.
     const [single] = await Promise.all([
         page.waitForEvent("download"),
-        page.locator(".devstyle-asset", { hasText: "pic.svg" }).locator("[data-asset-download]").click(),
+        page
+            .locator(".devstyle-asset", { hasText: "pic.svg" })
+            .locator("[data-asset-download]")
+            .click(),
     ]);
     assert.equal(single.suggestedFilename(), "pic.svg");
     assert.match(fs.readFileSync(await single.path(), "utf8"), /<rect/);
 
     await page.keyboard.press("Escape");
+});
+
+// ---------- v2.6: tabs, Bootstrap, Export ----------
+
+test("Bootstrap export turns changes into utility classes", async () => {
+    await freshPage();
+    await select(".card");
+    await openCode("styles");
+    await page
+        .locator("#devstyle-css-code")
+        .fill(
+            "display: flex;\njustify-content: space-between;\npadding: 16px;\nfont-weight: 700;\nborder-radius: 999px;\nletter-spacing: 2px;",
+        );
+    await page.waitForTimeout(600);
+
+    await exportClick('[data-export-format="bootstrap"]');
+    await exportClick("#devstyle-copy");
+    const copied = await clipboard();
+    const [classLine, styleLine] = copied.split("\n");
+    assert.deepEqual(classLine.replace(/^class="|"$/g, "").split(" ").sort(), [
+        "d-flex",
+        "fw-bold",
+        "justify-content-between",
+        "p-3",
+        "rounded-pill",
+    ]);
+    assert.equal(styleLine, 'style="letter-spacing: 2px"');
+
+    await exportClick('[data-export-format="css"]');
+});
+
+test("Code tab shows converted code per format, read-only except CSS", async () => {
+    await freshPage();
+    await select("#title");
+    await openCategory("layout");
+    await setNumber("width", 256);
+
+    await openCode("styles");
+    assert.ok(await page.locator("#devstyle-css-code").isVisible());
+
+    await page.locator('[data-export-format="tailwind"]').click();
+    assert.equal(await page.locator("#devstyle-css-code").count(), 0);
+    assert.equal((await page.locator("#devstyle-code-output").innerText()).trim(), "w-64");
+
+    await page.locator('[data-code-scope="all"]').click();
+    assert.match(await page.locator("#devstyle-code-output").innerText(), /#title \*\/\nw-64/);
+
+    await page.locator("#devstyle-code-copy").click();
+    assert.match(await clipboard(), /w-64/);
+
+    await page.locator('[data-export-format="css"]').click();
+    assert.ok(await page.locator("#devstyle-css-code").isVisible());
+});
+
+test("state menu: picking :hover marks the pill and back to Normal", async () => {
+    await freshPage();
+    await select("#cta");
+    await pickState("hover");
+    assert.equal((await page.locator("#devstyle-state-current").innerText()).trim(), ":hover");
+    assert.ok(
+        await page
+            .locator("#devstyle-state-toggle")
+            .evaluate((el) => el.classList.contains("is-state")),
+    );
+    await pickState("normal");
+    assert.equal((await page.locator("#devstyle-state-current").innerText()).trim(), "Normal");
+});
+
+test("Export tab downloads the selected element's assets and a code file", async () => {
+    await freshPage();
+    await select("#media");
+    await openTab("export");
+    await page.locator("#devstyle-export-selection:not([disabled])").waitFor();
+    assert.match(
+        await page.locator("#devstyle-export-selection-count").innerText(),
+        /3 files in <section>/,
+    );
+    assert.match(await page.locator("#devstyle-export-svgs-count").innerText(), /3 files/);
+
+    const [zip] = await Promise.all([
+        page.waitForEvent("download"),
+        page.locator("#devstyle-export-selection").click(),
+    ]);
+    assert.match(zip.suggestedFilename(), /-element\.zip$/);
+    assert.match(fs.readFileSync(await zip.path()).toString("latin1"), /svg\/pic\.svg/);
+
+    // Nothing inside a heading.
+    await page.locator("#devstyle-pick").click();
+    await page.locator("#title").click();
+    await openTab("export");
+    await page.waitForTimeout(300);
+    assert.equal(await page.locator("#devstyle-export-selection").isDisabled(), true);
+
+    await openCategory("layout");
+    await setNumber("width", 120);
+    const [file] = await Promise.all([
+        page.waitForEvent("download"),
+        exportClick("#devstyle-download-code"),
+    ]);
+    assert.match(file.suggestedFilename(), /-devstyle\.css$/);
+    assert.match(fs.readFileSync(await file.path(), "utf8"), /#title \{\n {4}width: 120px;/);
 });
 
 test("no errors were thrown by the page or DevStyle", async () => {

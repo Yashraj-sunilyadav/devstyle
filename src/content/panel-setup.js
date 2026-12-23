@@ -22,12 +22,6 @@ function setupPanel(element) {
         removePanel();
     });
 
-    uiById("devstyle-copy").addEventListener("click", () => {
-        copyChangedCSS(element);
-    });
-
-    uiById("devstyle-copy-all").addEventListener("click", copyAllChangedCSS);
-
     setupStateBar(element);
 
     setupHistoryControls(element);
@@ -44,7 +38,7 @@ function setupPanel(element) {
 
     setupElementTools(element);
 
-    setupCodeSection(element);
+    setupPanelTabs(element);
 
     const resizeButton = uiById("devstyle-resize-button");
 
