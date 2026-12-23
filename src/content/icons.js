@@ -40,6 +40,21 @@ const ICON_PATHS = {
     image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
     download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
     play: '<path d="M7 5v14l12-7Z"/>',
+    alignLeft: '<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>',
+    alignCenter: '<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>',
+    alignRight: '<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>',
+    alignJustify: '<path d="M4 6h16M4 10h16M4 14h16M4 18h16"/>',
+    italic: '<path d="M10 5h8M6 19h8M14 5l-4 14"/>',
+    sideAll: '<rect x="5" y="5" width="14" height="14" rx="1.5"/>',
+    sideTop:
+        '<path d="M5 5h14" stroke-width="2.6"/><path d="M5 9v10h14V9" stroke-dasharray="2 2.4" opacity=".55"/>',
+    sideRight:
+        '<path d="M19 5v14" stroke-width="2.6"/><path d="M15 5H5v14h10" stroke-dasharray="2 2.4" opacity=".55"/>',
+    sideBottom:
+        '<path d="M5 19h14" stroke-width="2.6"/><path d="M5 15V5h14v10" stroke-dasharray="2 2.4" opacity=".55"/>',
+    sideLeft:
+        '<path d="M5 5v14" stroke-width="2.6"/><path d="M9 5h10v14H9" stroke-dasharray="2 2.4" opacity=".55"/>',
+    plus: '<path d="M12 5v14M5 12h14"/>',
     dots: '<circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/>',
 };
 

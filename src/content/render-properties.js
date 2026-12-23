@@ -76,6 +76,8 @@ function renderCategories(element) {
 
     html += renderUniversalLayoutCategory(element);
 
+    html += renderMoreCategory(element);
+
     return html;
 }
 // =====================================================
@@ -87,7 +89,7 @@ function renderProperty(element, property) {
 
     const value = styles[property.property];
 
-    const searchText = property.label.toLowerCase();
+    const searchText = `${property.label} ${property.keywords || ""}`.trim().toLowerCase();
 
     // =========================================
     // NUMBER
@@ -173,6 +175,22 @@ function renderProperty(element, property) {
     // SELECT
     // =========================================
 
+    if (property.type === "segmented") {
+        return renderSegmentedField(element, property);
+    }
+
+    if (property.type === "range") {
+        return renderRangeField(element, property);
+    }
+
+    if (property.type === "filter") {
+        return renderFilterField(element, property);
+    }
+
+    if (property.type === "border") {
+        return renderBorderField(element);
+    }
+
     if (property.type === "select") {
         return `
             <div
@@ -206,6 +224,8 @@ function renderProperty(element, property) {
                         .join("")}
 
                 </select>
+
+                ${property.italicToggle ? renderItalicToggle(element) : ""}
 
             </div>
         `;

@@ -2238,3 +2238,662 @@
     margin-left: auto;
     padding: 0 8px;
 }
+
+/* =====================================================
+   v2.7: label-left rows (Typography, Appearance, Border,
+   Effects), segmented buttons, slider, More properties
+   ===================================================== */
+
+#devstyle-panel .devstyle-field-inline,
+#devstyle-panel
+    :is(
+        [data-category-content="typography"],
+        [data-category-content="appearance"],
+        [data-category-content="border"]
+    )
+    > .devstyle-field {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 78px minmax(0, 1fr);
+    align-items: center;
+    column-gap: 12px;
+}
+
+#devstyle-panel .devstyle-field-inline > label,
+#devstyle-panel
+    :is(
+        [data-category-content="typography"],
+        [data-category-content="appearance"],
+        [data-category-content="border"]
+    )
+    > .devstyle-field
+    > label {
+    grid-column: 1;
+    margin: 0;
+    overflow: hidden;
+    color: var(--ds-text-2);
+    font-size: 11.5px;
+    text-align: right;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#devstyle-panel .devstyle-field-inline > :not(label),
+#devstyle-panel
+    :is(
+        [data-category-content="typography"],
+        [data-category-content="appearance"],
+        [data-category-content="border"]
+    )
+    > .devstyle-field
+    > :not(label) {
+    grid-column: 2;
+    min-width: 0;
+}
+
+/* Short boxes for single numbers, like a design tool. */
+#devstyle-panel
+    :is([data-category-content="typography"], [data-category-content="border"])
+    > .devstyle-field
+    > .devstyle-input-row:has(> .devstyle-unit),
+#devstyle-panel .devstyle-input-short {
+    max-width: 128px;
+}
+
+#devstyle-panel
+    :is([data-category-content="typography"])
+    > .devstyle-field:has(> input[data-property="lineHeight"])
+    > input {
+    max-width: 128px;
+}
+
+/* Weight + italic */
+#devstyle-panel [data-category-content="typography"] > .devstyle-field:has(> .devstyle-italic) {
+    grid-template-columns: 78px minmax(0, 1fr) auto;
+}
+
+#devstyle-panel [data-category-content="typography"] > .devstyle-field > .devstyle-italic {
+    grid-column: 3;
+}
+
+#devstyle-panel .devstyle-italic {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 28px;
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    background: transparent;
+    color: var(--ds-text-2);
+    cursor: pointer;
+}
+
+#devstyle-panel .devstyle-italic:hover {
+    color: var(--ds-text);
+}
+
+#devstyle-panel .devstyle-italic.is-active {
+    border-color: var(--ds-accent);
+    background: var(--ds-accent-soft);
+    color: var(--ds-accent-text);
+}
+
+/* ---------- segmented ---------- */
+
+#devstyle-panel .devstyle-seg {
+    display: inline-flex;
+    justify-self: start;
+    gap: 2px;
+    padding: 2px;
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    background: var(--ds-surface);
+}
+
+#devstyle-panel .devstyle-seg button {
+    display: grid;
+    place-items: center;
+    min-width: 30px;
+    height: 24px;
+    padding: 0 7px;
+    border: none;
+    border-radius: var(--ds-radius-sm);
+    background: transparent;
+    color: var(--ds-text-2);
+    cursor: pointer;
+    font: inherit;
+    font-size: 12px;
+    font-weight: 550;
+    transition:
+        background 0.12s,
+        color 0.12s;
+}
+
+#devstyle-panel .devstyle-seg button:hover {
+    color: var(--ds-text);
+}
+
+#devstyle-panel .devstyle-seg button.is-active {
+    background: var(--ds-bg);
+    box-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.18),
+        0 0 0 1px rgba(var(--ds-contrast-rgb), 0.07);
+    color: var(--ds-text);
+}
+
+#devstyle-panel .devstyle-seg button:focus-visible {
+    outline: 2px solid var(--ds-accent);
+    outline-offset: 0;
+}
+
+/* ---------- slider ---------- */
+
+#devstyle-panel .devstyle-range-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 62px;
+    align-items: center;
+    gap: 10px;
+}
+
+#devstyle-panel input[type="range"] {
+    width: 100%;
+    height: 18px;
+    margin: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+#devstyle-panel input[type="range"]::-webkit-slider-runnable-track {
+    height: 4px;
+    border-radius: 2px;
+    background: linear-gradient(
+        to right,
+        var(--ds-text-2) 0 var(--fill, 100%),
+        var(--ds-border-strong) var(--fill, 100%) 100%
+    );
+}
+
+#devstyle-panel input[type="range"]::-webkit-slider-thumb {
+    width: 14px;
+    height: 14px;
+    margin-top: -5px;
+    border: none;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow:
+        0 1px 3px rgba(0, 0, 0, 0.35),
+        0 0 0 1px rgba(0, 0, 0, 0.08);
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+#devstyle-panel .devstyle-range-row input[type="number"] {
+    text-align: right;
+}
+
+/* ---------- border ---------- */
+
+#devstyle-panel .devstyle-border-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 96px;
+    gap: 6px;
+}
+
+/* ---------- More properties ---------- */
+
+#devstyle-panel .devstyle-more-props {
+    display: grid;
+    gap: 1px;
+}
+
+#devstyle-panel .devstyle-more-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: 10px;
+    min-height: 28px;
+}
+
+#devstyle-panel .devstyle-more-row label {
+    overflow: hidden;
+    color: var(--ds-text-2);
+    font-family: var(--ds-mono);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#devstyle-panel .devstyle-more-row input {
+    height: 26px;
+    min-height: 26px;
+    padding: 0 7px;
+    border-color: transparent;
+    background: transparent;
+    color: var(--ds-text-3);
+    font-family: var(--ds-mono);
+    font-size: 11px;
+}
+
+#devstyle-panel .devstyle-more-row.is-set input,
+#devstyle-panel .devstyle-more-row.is-set label {
+    color: var(--ds-text);
+}
+
+#devstyle-panel .devstyle-more-row input:hover {
+    border-color: var(--ds-border);
+}
+
+#devstyle-panel .devstyle-more-row input:focus {
+    border-color: var(--ds-accent);
+    background: var(--ds-bg);
+    color: var(--ds-text);
+}
+
+#devstyle-panel .devstyle-more-toggle {
+    justify-self: start;
+    padding: 4px 0;
+    border: none;
+    background: transparent;
+    color: var(--ds-text-2);
+    cursor: pointer;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 550;
+}
+
+#devstyle-panel .devstyle-more-toggle:hover {
+    color: var(--ds-text);
+}
+
+#devstyle-panel .devstyle-add-prop {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 28px;
+    gap: 6px;
+    margin: 4px 0 0;
+    padding-top: 10px;
+    border-top: 1px solid var(--ds-border-subtle);
+}
+
+#devstyle-panel .devstyle-add-prop input {
+    min-width: 0;
+    height: 28px;
+    padding: 0 8px;
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    outline: none;
+    background: var(--ds-surface);
+    color: var(--ds-text);
+    font-family: var(--ds-mono);
+    font-size: 11px;
+}
+
+#devstyle-panel .devstyle-add-prop input:focus {
+    border-color: var(--ds-accent);
+    background: var(--ds-bg);
+}
+
+#devstyle-panel .devstyle-add-prop .devstyle-icon-button {
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--ds-border);
+    cursor: pointer;
+}
+
+#devstyle-panel .devstyle-add-prop .devstyle-icon-button:hover {
+    background: var(--ds-text);
+    color: var(--ds-bg);
+}
+
+/* =====================================================
+   Code tab: an editor with file tabs, a toolbar,
+   line numbers and a status line
+   ===================================================== */
+
+#devstyle-panel .devstyle-ide {
+    display: flex;
+    flex-direction: column;
+    margin: 12px;
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-lg);
+    background: var(--ds-bg-2);
+    overflow: hidden;
+}
+
+#devstyle-panel .devstyle-ide-tabs {
+    display: flex;
+    overflow-x: auto;
+    border-bottom: 1px solid var(--ds-border);
+    background: var(--ds-surface);
+    scrollbar-width: none;
+}
+
+#devstyle-panel .devstyle-ide-tab {
+    position: relative;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    gap: 6px;
+    height: 32px;
+    padding: 0 11px;
+    border: none;
+    border-right: 1px solid var(--ds-border-subtle);
+    background: transparent;
+    color: var(--ds-text-3);
+    cursor: pointer;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 550;
+}
+
+#devstyle-panel .devstyle-ide-tab:hover {
+    color: var(--ds-text);
+}
+
+#devstyle-panel .devstyle-ide-tab.is-current {
+    background: var(--ds-bg-2);
+    color: var(--ds-text);
+}
+
+#devstyle-panel .devstyle-ide-tab.is-current::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--ds-accent);
+}
+
+#devstyle-panel .devstyle-ide-tab.is-current::after {
+    content: "";
+    position: absolute;
+    right: 0;
+    bottom: -1px;
+    left: 0;
+    height: 1px;
+    background: var(--ds-bg-2);
+}
+
+#devstyle-panel .devstyle-lang-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 2px;
+}
+
+#devstyle-panel .devstyle-lang-dot.is-css {
+    background: #3b82f6;
+}
+#devstyle-panel .devstyle-lang-dot.is-tailwind {
+    background: #06b6d4;
+}
+#devstyle-panel .devstyle-lang-dot.is-bootstrap {
+    background: #7c3aed;
+}
+#devstyle-panel .devstyle-lang-dot.is-react {
+    background: #0ea5e9;
+    border-radius: 50%;
+}
+#devstyle-panel .devstyle-lang-dot.is-html {
+    background: #f97316;
+}
+
+#devstyle-panel .devstyle-ide-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 34px;
+    padding: 0 6px 0 10px;
+    border-bottom: 1px solid var(--ds-border-subtle);
+}
+
+#devstyle-panel .devstyle-ide-bar-left,
+#devstyle-panel .devstyle-ide-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+}
+
+#devstyle-panel .devstyle-ide-scope {
+    display: inline-flex;
+    gap: 1px;
+    padding: 2px;
+    border-radius: var(--ds-radius);
+    background: var(--ds-surface);
+}
+
+#devstyle-panel .devstyle-ide-scope button {
+    height: 22px;
+    padding: 0 9px;
+    border: none;
+    border-radius: var(--ds-radius-sm);
+    background: transparent;
+    color: var(--ds-text-3);
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 550;
+}
+
+#devstyle-panel .devstyle-ide-scope button:hover {
+    color: var(--ds-text);
+}
+
+#devstyle-panel .devstyle-ide-scope button.is-active {
+    background: var(--ds-bg);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.16);
+    color: var(--ds-text);
+}
+
+#devstyle-panel .devstyle-ide-crumb {
+    overflow: hidden;
+    color: var(--ds-text-3);
+    font-family: var(--ds-mono);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#devstyle-panel .devstyle-ide-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 8px;
+    border: none;
+    border-radius: var(--ds-radius-sm);
+    background: transparent;
+    color: var(--ds-text-2);
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#devstyle-panel .devstyle-ide-action:hover:not(:disabled) {
+    background: var(--ds-surface);
+    color: var(--ds-text);
+}
+
+#devstyle-panel .devstyle-ide-action.is-primary {
+    background: var(--ds-primary);
+    color: var(--ds-on-primary);
+}
+
+#devstyle-panel .devstyle-ide-action.is-primary:hover:not(:disabled) {
+    background: var(--ds-primary-hover);
+    color: var(--ds-on-primary);
+}
+
+#devstyle-panel .devstyle-ide-action:disabled {
+    opacity: 0.4;
+    cursor: default;
+}
+
+#devstyle-panel .devstyle-ide-body {
+    min-height: 0;
+}
+
+/* The editor sits flush inside the frame. */
+#devstyle-panel .devstyle-ide .devstyle-code {
+    display: flex;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+}
+
+#devstyle-panel .devstyle-ide .devstyle-code:focus-within {
+    box-shadow: none;
+}
+
+#devstyle-panel .devstyle-code-area {
+    position: relative;
+    flex: 1;
+    min-width: 0;
+}
+
+#devstyle-panel .devstyle-code-gutter {
+    flex: none;
+    width: 34px;
+    overflow: hidden;
+    border-right: 1px solid var(--ds-border-subtle);
+    color: var(--ds-text-4);
+    font-family: var(--ds-mono);
+    font-size: 11px;
+    line-height: 1.6;
+    text-align: right;
+    user-select: none;
+}
+
+#devstyle-panel .devstyle-code-gutter > div {
+    display: grid;
+    padding: 9px 8px 9px 0;
+}
+
+#devstyle-panel .devstyle-code-readonly {
+    max-height: 340px;
+    overflow: auto;
+}
+
+#devstyle-panel .devstyle-code-readonly .devstyle-code-gutter {
+    overflow: visible;
+}
+
+#devstyle-panel .devstyle-ide .devstyle-code-output {
+    flex: 1;
+    max-height: none;
+    padding: 9px 10px;
+    overflow: visible;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+    white-space: pre;
+    word-break: normal;
+}
+
+#devstyle-panel .devstyle-ide .devstyle-code-empty {
+    display: grid;
+    justify-items: center;
+    gap: 4px;
+    padding: 28px 16px;
+    border: none;
+    color: var(--ds-text-3);
+}
+
+#devstyle-panel .devstyle-ide .devstyle-code-empty strong {
+    color: var(--ds-text-2);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+#devstyle-panel .devstyle-ide .devstyle-code-empty svg {
+    margin-bottom: 4px;
+    opacity: 0.6;
+}
+
+#devstyle-panel .devstyle-ide-foot {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 26px;
+    padding: 0 10px;
+    border-top: 1px solid var(--ds-border-subtle);
+    background: var(--ds-surface);
+    color: var(--ds-text-3);
+    font-size: 10.5px;
+}
+
+#devstyle-panel .devstyle-ide-foot code {
+    overflow: hidden;
+    color: var(--ds-text-2);
+    font-family: var(--ds-mono);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#devstyle-panel .devstyle-live-dot,
+#devstyle-panel .devstyle-pending-dot {
+    flex: none;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #22c55e;
+    box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.18);
+}
+
+#devstyle-panel .devstyle-pending-dot {
+    background: #f59e0b;
+    box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.18);
+}
+
+#devstyle-panel .devstyle-ide-tabs {
+    overflow: hidden;
+}
+
+#devstyle-panel .devstyle-ide-tab {
+    flex: 1 1 auto;
+    justify-content: center;
+    gap: 5px;
+    min-width: 0;
+    padding: 0 6px;
+    font-size: 11px;
+}
+
+#devstyle-panel .devstyle-ide-tab:last-child {
+    border-right: none;
+}
+
+#devstyle-panel .devstyle-code-readonly.is-wrapped .devstyle-code-output {
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+/* Thin scrollbars that match the theme. */
+#devstyle-panel .devstyle-code-readonly,
+#devstyle-panel .devstyle-code-input {
+    scrollbar-width: thin;
+    scrollbar-color: var(--ds-border-strong) transparent;
+}
+
+#devstyle-panel .devstyle-code-readonly::-webkit-scrollbar,
+#devstyle-panel .devstyle-code-input::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+#devstyle-panel .devstyle-code-readonly::-webkit-scrollbar-thumb,
+#devstyle-panel .devstyle-code-input::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;
+    border-radius: 4px;
+    background: var(--ds-border-strong) padding-box;
+}
+
+#devstyle-panel .devstyle-code-readonly::-webkit-scrollbar-track,
+#devstyle-panel .devstyle-code-input::-webkit-scrollbar-track,
+#devstyle-panel .devstyle-code-readonly::-webkit-scrollbar-corner {
+    background: transparent;
+}

@@ -125,20 +125,35 @@ function highlightHTML(code) {
 }
 
 function renderCodeEditor(id, value, lang, placeholder = "") {
+    // HTML wraps long lines, so line numbers wouldn't line up.
+    const gutter =
+        lang === "html"
+            ? ""
+            : `<div class="devstyle-code-gutter" aria-hidden="true"><div></div></div>`;
+
     return `
         <div class="devstyle-code" data-lang="${lang}">
-            <pre class="devstyle-code-highlight" aria-hidden="true"><code></code></pre>
-            <textarea id="${id}" class="devstyle-code-input" spellcheck="false" autocomplete="off"
-                autocapitalize="off" wrap="${lang === "html" ? "soft" : "off"}" placeholder="${escapeAttribute(placeholder)}">${escapeHTML(value)}</textarea>
+            ${gutter}
+            <div class="devstyle-code-area">
+                <pre class="devstyle-code-highlight" aria-hidden="true"><code></code></pre>
+                <textarea id="${id}" class="devstyle-code-input" spellcheck="false" autocomplete="off"
+                    autocapitalize="off" wrap="${lang === "html" ? "soft" : "off"}" placeholder="${escapeAttribute(placeholder)}">${escapeHTML(value)}</textarea>
+            </div>
         </div>
     `;
 }
 
+function lineNumbers(count) {
+    return Array.from({ length: Math.max(count, 1) }, (_, i) => `<span>${i + 1}</span>`).join("");
+}
+
 function setupCodeEditor(textarea, lang, onChange) {
     const highlight = textarea.parentElement.querySelector("code");
+    const gutter = textarea.closest(".devstyle-code").querySelector(".devstyle-code-gutter > div");
 
     const paint = () => {
         const value = textarea.value;
+        if (gutter) gutter.innerHTML = lineNumbers(value.split("\n").length);
         // A trailing newline needs a character after it to show.
         const html =
             lang === "html" ? highlightHTML(value) : highlightCSS(value, lang === "css-inline");
@@ -150,6 +165,7 @@ function setupCodeEditor(textarea, lang, onChange) {
     const syncScroll = () => {
         highlight.parentElement.scrollTop = textarea.scrollTop;
         highlight.parentElement.scrollLeft = textarea.scrollLeft;
+        if (gutter) gutter.style.transform = `translateY(${-textarea.scrollTop}px)`;
     };
 
     const autoGrow = () => {
@@ -157,6 +173,7 @@ function setupCodeEditor(textarea, lang, onChange) {
         const height = Math.min(Math.max(textarea.scrollHeight, 72), 320);
         textarea.style.height = `${height}px`;
         textarea.parentElement.style.height = `${height}px`;
+        textarea.closest(".devstyle-code").style.height = `${height}px`;
     };
 
     textarea.addEventListener("input", () => {
@@ -250,21 +267,34 @@ function formatInlineStyle(element) {
 }
 
 // What to write so the element's inline style becomes `text`.
-// The browser expands shorthands on a scratch element, and the
-// two are compared property by property.
+// Properties are written as typed (background, not its eight
+// longhands). The browser expands them on a scratch element to
+// find which existing values are no longer wanted.
 function diffInlineStyle(element, text) {
+    const clean = text.replace(/\/\*[\s\S]*?\*\//g, "");
     const scratch = document.createElement("div");
 
-    scratch.style.cssText = text.replace(/\/\*[\s\S]*?\*\//g, "");
+    scratch.style.cssText = clean;
 
+    const kept = new Set(scratch.style);
     const list = [];
 
-    for (const prop of new Set([...element.style, ...scratch.style])) {
-        const now = readInline(element, prop);
+    for (const prop of [...element.style]) {
+        if (!kept.has(prop)) {
+            list.push({ element, prop, value: { value: "", priority: "" } });
+        }
+    }
+
+    for (const { prop } of parseDeclarations(clean)) {
         const wanted = {
             value: scratch.style.getPropertyValue(prop),
             priority: scratch.style.getPropertyPriority(prop),
         };
+
+        // Invalid values don't survive on the scratch element.
+        if (!wanted.value) continue;
+
+        const now = readInline(element, prop);
 
         if (now.value !== wanted.value || now.priority !== wanted.priority) {
             list.push({ element, prop, value: wanted });
@@ -336,80 +366,122 @@ let codeView = "styles";
 // What the read-only output shows: "element" | "all"
 let codeOutputScope = "element";
 
+const CODE_TABS = [
+    { id: "css", label: "CSS", file: "styles.css" },
+    { id: "tailwind", label: "Tailwind", file: "classes" },
+    { id: "bootstrap", label: "Bootstrap", file: "classes" },
+    { id: "react", label: "React", file: "style.jsx" },
+    { id: "html", label: "HTML", file: "markup" },
+];
+
 function renderCodeTab(element) {
-    const sub = (id, label) =>
-        `<button type="button" role="tab" data-code-view="${id}" class="${codeView === id ? "is-active" : ""}">${label}</button>`;
+    const activeTab = codeView === "html" ? "html" : exportFormat;
+
+    const tabs = CODE_TABS.map(({ id, label }) => {
+        const active = id === activeTab;
+        const format = id === "html" ? "" : `data-export-format="${id}"`;
+        return `<button type="button" role="tab" data-code-tab="${id}" ${format}
+            class="devstyle-ide-tab ${active ? "is-current" : ""}" aria-selected="${active}">
+            <span class="devstyle-lang-dot is-${id}"></span>${label}</button>`;
+    }).join("");
 
     return `
-        <div class="devstyle-code-tab">
-            <div class="devstyle-code-top">
-                <div class="devstyle-segmented devstyle-code-views" role="tablist" aria-label="Code view">
-                    ${sub("styles", "Styles")}
-                    ${sub("html", "HTML")}
-                </div>
-            </div>
-            ${codeView === "html" ? renderHTMLEditor(element) : renderStylesView(element)}
+        <div class="devstyle-ide" data-view="${codeView}">
+            <div class="devstyle-ide-tabs" role="tablist" aria-label="Code format">${tabs}</div>
+            ${codeView === "html" ? renderHTMLView(element) : renderStylesView(element)}
         </div>
     `;
 }
 
-function renderStylesView(element) {
-    const editable = exportFormat === "css";
+function renderIdeBar(left, right) {
+    return `<div class="devstyle-ide-bar"><div class="devstyle-ide-bar-left">${left}</div><div class="devstyle-ide-bar-right">${right}</div></div>`;
+}
 
-    const scopes = editable
-        ? [
-              ["element", "This element"],
-              ["page", "Whole page"],
-          ]
-        : [
-              ["element", "This element"],
-              ["all", "All changes"],
-          ];
-    const active = editable ? codeScope : codeOutputScope;
-
-    const scopeButtons = scopes
+function renderScopeSwitch(options, active) {
+    return `<div class="devstyle-ide-scope" role="group" aria-label="Scope">${options
         .map(
             ([id, label]) =>
-                `<button type="button" data-code-scope="${id}" class="${active === id ? "is-active" : ""}">${label}</button>`,
+                `<button type="button" data-code-scope="${id}" class="${active === id ? "is-active" : ""}" aria-pressed="${active === id}">${label}</button>`,
         )
-        .join("");
+        .join("")}</div>`;
+}
 
-    let body;
+const COPY_BUTTON = `<button type="button" class="devstyle-ide-action" id="devstyle-code-copy" title="Copy">${icon("copy", 13)}<span>Copy</span></button>`;
+
+function renderStylesView(element) {
+    const editable = exportFormat === "css";
 
     if (editable) {
         const value = codeScope === "page" ? pageCSS : formatInlineStyle(element);
 
-        body = `
-            ${renderCodeEditor(
-                "devstyle-css-code",
-                value,
-                codeScope === "page" ? "css" : "css-inline",
-                codeScope === "page"
-                    ? "/* Any CSS for this page */\n.header {\n  background: #111;\n}"
-                    : "color: red;\npadding: 12px;",
+        return `
+            ${renderIdeBar(
+                renderScopeSwitch(
+                    [
+                        ["element", "This element"],
+                        ["page", "Whole page"],
+                    ],
+                    codeScope,
+                ),
+                COPY_BUTTON,
             )}
-            <div class="devstyle-code-hint" id="devstyle-code-hint">
-                ${codeScope === "page" ? "Your own CSS for this page, applied as you type and saved." : "Type CSS for this element. It applies as you type, like the Edit controls."}
+            <div class="devstyle-ide-body">
+                ${renderCodeEditor(
+                    "devstyle-css-code",
+                    value,
+                    codeScope === "page" ? "css" : "css-inline",
+                    codeScope === "page"
+                        ? "/* CSS for this page */\n.header {\n  background: #111;\n}"
+                        : "color: red;\npadding: 12px;",
+                )}
+            </div>
+            <div class="devstyle-ide-foot" id="devstyle-code-hint">
+                <span class="devstyle-live-dot"></span>${codeScope === "page" ? "Live · any selectors · saved with your changes" : `Live · edits <code>${escapeHTML(getUniqueSelector(element))}</code>`}
             </div>
         `;
-    } else {
-        const output = getCodeOutput(element);
-
-        body = output
-            ? `<pre class="devstyle-code-output" id="devstyle-code-output"><code>${highlightOutput(output)}</code></pre>
-               <div class="devstyle-code-hint">Converted from your changes. Switch to CSS to type code.</div>`
-            : `<div class="devstyle-code-empty">No changes ${codeOutputScope === "all" ? "on this page" : "on this element"} yet. Edit styles, or switch to CSS to type them.</div>`;
     }
 
+    const output = getCodeOutput(element);
+    const lines = output ? output.split("\n").length : 0;
+    // Class lists are one long line: wrap them instead of scrolling.
+    const wraps = exportFormat === "tailwind" || exportFormat === "bootstrap";
+
     return `
-        <div class="devstyle-code-bar">
-            ${renderFormatChips()}
+        ${renderIdeBar(
+            renderScopeSwitch(
+                [
+                    ["element", "This element"],
+                    ["all", "All changes"],
+                ],
+                codeOutputScope,
+            ),
+            COPY_BUTTON,
+        )}
+        <div class="devstyle-ide-body">
+            ${
+                output
+                    ? `<div class="devstyle-code devstyle-code-readonly ${wraps ? "is-wrapped" : ""}">
+                        ${wraps ? "" : `<div class="devstyle-code-gutter" aria-hidden="true"><div>${lineNumbers(lines)}</div></div>`}
+                        <pre class="devstyle-code-output" id="devstyle-code-output"><code>${highlightOutput(output)}</code></pre>
+                    </div>`
+                    : `<div class="devstyle-code-empty">${icon("braces", 20)}<strong>No changes ${codeOutputScope === "all" ? "on this page" : "on this element"} yet</strong><span>Edit styles in the Edit tab, or type them in CSS.</span></div>`
+            }
         </div>
-        <div class="devstyle-code-subbar">
-            <div class="devstyle-scope" role="group" aria-label="Scope">${scopeButtons}</div>
-            <button type="button" class="devstyle-text-button" id="devstyle-code-copy" title="Copy">${icon("copy", 14)}<span>Copy</span></button>
+        <div class="devstyle-ide-foot"><span>Converted from your changes · read-only</span></div>
+    `;
+}
+
+function renderHTMLView(element) {
+    return `
+        ${renderIdeBar(
+            `<span class="devstyle-ide-crumb">${escapeHTML(getUniqueSelector(element))}</span>`,
+            `<button type="button" class="devstyle-ide-action" id="devstyle-html-copy" title="Copy this element's HTML">${icon("copy", 13)}<span>Copy</span></button>
+             <button type="button" class="devstyle-ide-action is-primary" id="devstyle-html-apply" disabled title="Apply (Ctrl+Enter)">Apply</button>`,
+        )}
+        <div class="devstyle-ide-body">
+            ${renderCodeEditor("devstyle-html-code", cleanOuterHTML(element), "html")}
         </div>
-        <div class="devstyle-code-field">${body}</div>
+        <div class="devstyle-ide-foot" id="devstyle-html-hint"><span>Edit tags, classes, attributes or text · Ctrl+Enter to apply</span></div>
     `;
 }
 
@@ -434,10 +506,19 @@ function highlightOutput(code) {
 }
 
 function setupCodeTab(element) {
-    panel.querySelectorAll("[data-code-view]").forEach((button) => {
+    panel.querySelectorAll("[data-code-tab]").forEach((button) => {
         button.addEventListener("click", () => {
-            if (button.dataset.codeView === codeView) return;
-            codeView = button.dataset.codeView;
+            const tab = button.dataset.codeTab;
+
+            if (tab === "html") {
+                if (codeView === "html") return;
+                codeView = "html";
+            } else {
+                if (codeView === "styles" && tab === exportFormat) return;
+                codeView = "styles";
+                setExportFormat(tab);
+            }
+
             refreshEditor();
         });
     });

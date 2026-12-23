@@ -69,14 +69,7 @@ async function copyClick(selector) {
 // The format is picked in the Code tab.
 async function formatClick(format) {
     await openTab("code");
-    if (
-        (await page.locator('[data-code-view="styles"]').getAttribute("class"))?.includes(
-            "is-active",
-        ) !== true
-    ) {
-        await page.locator('[data-code-view="styles"]').click();
-    }
-    await page.locator(`[data-export-format="${format}"]`).click();
+    await page.locator(`[data-code-tab="${format}"]`).click();
 }
 
 // The state picker is a "Normal ▾" menu.
@@ -90,9 +83,10 @@ async function moreMenu(selector) {
     await page.locator(selector).click();
 }
 
+// "styles" opens the CSS editor, "html" the HTML editor.
 async function openCode(view) {
     await openTab("code");
-    await page.locator(`[data-code-view="${view}"]`).click();
+    await page.locator(`[data-code-tab="${view === "html" ? "html" : "css"}"]`).click();
 }
 
 async function openCategory(id) {
@@ -1357,6 +1351,94 @@ test("Export tab downloads the selected element's assets or all page assets", as
     assert.equal(
         await page.locator("#devstyle-export-selection-count").innerText(),
         "No images or SVGs inside",
+    );
+});
+
+// ---------- v2.7: Edit controls ----------
+
+test("text controls: decoration, case, align and italic buttons", async () => {
+    await freshPage();
+    await select("#title");
+    await openCategory("typography");
+    await page
+        .locator('[data-seg-property="textDecorationLine"][data-seg-value="underline"]')
+        .click();
+    await page.locator('[data-seg-property="textTransform"][data-seg-value="uppercase"]').click();
+    await page.locator('[data-seg-property="textAlign"][data-seg-value="center"]').click();
+    await page.locator("#devstyle-italic").click();
+
+    assert.equal(await inline("#title", "text-decoration-line"), "underline");
+    assert.equal(await inline("#title", "text-transform"), "uppercase");
+    assert.equal(await inline("#title", "text-align"), "center");
+    assert.equal(await inline("#title", "font-style"), "italic");
+    assert.equal(
+        await page
+            .locator('[data-seg-property="textAlign"][data-seg-value="center"]')
+            .getAttribute("aria-pressed"),
+        "true",
+    );
+
+    // Search finds them by their old names too.
+    await page.locator("#devstyle-search-input").fill("letter spacing");
+    assert.ok(await page.locator('[data-property-name^="spacing"]').isVisible());
+    await page.locator("#devstyle-search-input").fill("");
+});
+
+test("opacity slider and filter presets", async () => {
+    await freshPage();
+    await select(".card");
+    await openCategory("appearance");
+    await page.locator('input[data-range-property="opacity"]').fill("0.4");
+    assert.equal(await inline(".card", "opacity"), "0.4");
+    assert.equal(
+        await page
+            .locator('#devstyle-panel input[type="number"][data-property="opacity"]')
+            .inputValue(),
+        "0.4",
+    );
+
+    await page.locator('[data-filter-preset="gray"]').click();
+    assert.equal(await inline(".card", "filter"), "grayscale(1)");
+    await page.locator('[data-filter-preset="none"]').click();
+    assert.equal(await inline(".card", "filter"), "none");
+});
+
+test("border: one side at a time, and width gives a style", async () => {
+    await freshPage();
+    await select("#title");
+    await openCategory("border");
+    await page.locator('[data-border-side="left"]').click();
+    await page.locator('#devstyle-panel input[data-property="borderLeftWidth"]').fill("4");
+    await page.locator('#devstyle-panel [data-color-text="borderLeftColor"]').fill("#ef4444");
+    assert.equal(await inline("#title", "border-left-width"), "4px");
+    assert.equal(await inline("#title", "border-left-style"), "solid");
+    assert.equal(await inline("#title", "border-left-color"), "rgb(239, 68, 68)");
+    assert.equal(await inline("#title", "border-top-width"), "");
+
+    await page.locator('[data-border-side="all"]').click();
+    await setNumber("borderRadius", 10);
+    assert.equal(await inline("#title", "border-radius"), "10px");
+});
+
+test("More properties: edit a value and add a new property", async () => {
+    await freshPage();
+    await select(".card");
+    await openCategory("more");
+    const cursor = page.locator('#devstyle-panel input[data-property="cursor"]');
+    if (!(await cursor.count())) await page.locator("#devstyle-more-toggle").click();
+    await page.locator('#devstyle-panel input[data-property="cursor"]').fill("pointer");
+    assert.equal(await inline(".card", "cursor"), "pointer");
+
+    await page.locator("#devstyle-add-prop-name").fill("outline-offset");
+    await page.locator("#devstyle-add-prop-value").fill("bogus value");
+    await page.locator("#devstyle-add-prop-value").press("Enter");
+    assert.match(await status(), /isn't valid CSS/);
+
+    await page.locator("#devstyle-add-prop-value").fill("6px");
+    await page.locator("#devstyle-add-prop-value").press("Enter");
+    assert.equal(await inline(".card", "outline-offset"), "6px");
+    assert.ok(
+        await page.locator(".devstyle-more-row.is-set", { hasText: "outline-offset" }).isVisible(),
     );
 });
 

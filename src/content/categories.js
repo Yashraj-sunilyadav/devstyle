@@ -71,22 +71,26 @@ const categories = [
 
         properties: [
             {
-                label: "Font Family",
+                label: "Font",
+                keywords: "font family",
                 property: "fontFamily",
                 type: "font",
             },
 
             {
-                label: "Font Size",
+                label: "Size",
+                keywords: "font size",
                 property: "fontSize",
                 type: "number",
                 unit: "px",
             },
 
             {
-                label: "Font Weight",
+                label: "Weight",
+                keywords: "font weight bold",
                 property: "fontWeight",
                 type: "select",
+                italicToggle: true,
 
                 options: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 
@@ -104,7 +108,8 @@ const categories = [
             },
 
             {
-                label: "Font Color",
+                label: "Color",
+                keywords: "font color text color",
                 property: "color",
                 type: "color",
             },
@@ -116,18 +121,66 @@ const categories = [
             },
 
             {
-                label: "Letter Spacing",
+                label: "Spacing",
+                keywords: "letter spacing tracking",
                 property: "letterSpacing",
                 type: "number",
                 unit: "px",
             },
 
             {
-                label: "Text Align",
-                property: "textAlign",
-                type: "select",
+                label: "Decoration",
+                keywords: "text decoration underline strikethrough",
+                property: "textDecorationLine",
+                type: "segmented",
+                options: [
+                    {
+                        value: "underline",
+                        text: "U",
+                        title: "Underline",
+                        style: "text-decoration: underline",
+                    },
+                    {
+                        value: "line-through",
+                        text: "S",
+                        title: "Strikethrough",
+                        style: "text-decoration: line-through",
+                    },
+                    {
+                        value: "overline",
+                        text: "O",
+                        title: "Overline",
+                        style: "text-decoration: overline",
+                    },
+                    { value: "none", text: "None", title: "No decoration" },
+                ],
+            },
 
-                options: ["left", "center", "right", "justify"],
+            {
+                label: "Case",
+                keywords: "text transform uppercase",
+                property: "textTransform",
+                type: "segmented",
+                options: [
+                    { value: "capitalize", text: "Aa", title: "Capitalize" },
+                    { value: "uppercase", text: "AA", title: "Uppercase" },
+                    { value: "lowercase", text: "aa", title: "Lowercase" },
+                    { value: "none", text: "None", title: "As written" },
+                ],
+            },
+
+            {
+                label: "Align",
+                keywords: "text align alignment",
+                property: "textAlign",
+                type: "segmented",
+                match: { start: "left", end: "right" },
+                options: [
+                    { value: "left", icon: "alignLeft", title: "Left" },
+                    { value: "center", icon: "alignCenter", title: "Center" },
+                    { value: "right", icon: "alignRight", title: "Right" },
+                    { value: "justify", icon: "alignJustify", title: "Justify" },
+                ],
             },
         ],
     },
@@ -139,7 +192,8 @@ const categories = [
 
         properties: [
             {
-                label: "Background Color",
+                label: "Background",
+                keywords: "background color",
                 property: "backgroundColor",
                 type: "color",
             },
@@ -147,8 +201,17 @@ const categories = [
             {
                 label: "Opacity",
                 property: "opacity",
-                type: "number",
-                unit: "",
+                type: "range",
+                min: 0,
+                max: 1,
+                step: 0.01,
+            },
+
+            {
+                label: "Filter",
+                keywords: "grayscale invert blur",
+                property: "filter",
+                type: "filter",
             },
         ],
     },
@@ -160,31 +223,10 @@ const categories = [
 
         properties: [
             {
-                label: "Border Width",
-                property: "borderWidth",
-                type: "number",
-                unit: "px",
-            },
-
-            {
-                label: "Border Radius",
-                property: "borderRadius",
-                type: "number",
-                unit: "px",
-            },
-
-            {
-                label: "Border Color",
-                property: "borderColor",
-                type: "color",
-            },
-
-            {
-                label: "Border Style",
-                property: "borderStyle",
-                type: "select",
-
-                options: ["none", "solid", "dashed", "dotted", "double"],
+                label: "Border",
+                keywords: "border width style color radius sides",
+                property: "border",
+                type: "border",
             },
         ],
     },

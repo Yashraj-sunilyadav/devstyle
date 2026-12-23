@@ -41,6 +41,8 @@ function setupPanel(element) {
 
     setupElementTools(element);
 
+    setupRichControls(element);
+
     setupPanelTabs(element);
 
     const resizeButton = uiById("devstyle-resize-button");

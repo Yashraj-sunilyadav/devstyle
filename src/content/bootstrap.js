@@ -308,7 +308,7 @@ function bsClassesFor(prop, value) {
 // Joins longhands back into shorthands Bootstrap has utilities
 // for: four padding sides -> padding, four corners -> border-radius,
 // row-gap + column-gap -> gap.
-function collapseLonghands(declarations) {
+function collapseLonghands(declarations, { joinUnequal = true } = {}) {
     const map = new Map(declarations.filter((d) => d.value).map((d) => [d.prop, d.value]));
     const groups = [
         ["padding", ["padding-top", "padding-right", "padding-bottom", "padding-left"]],
@@ -333,8 +333,12 @@ function collapseLonghands(declarations) {
         if (shorthand === "border-radius" || shorthand === "gap") {
             if (new Set(values).size !== 1) continue;
             map.set(shorthand, values[0]);
-        } else {
+        } else if (new Set(values).size === 1) {
+            map.set(shorthand, values[0]);
+        } else if (joinUnequal) {
             map.set(shorthand, values.join(" "));
+        } else {
+            continue;
         }
 
         longhands.forEach((prop) => map.delete(prop));

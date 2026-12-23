@@ -57,7 +57,7 @@ function updateExportFormatUI() {
 }
 
 function setupExportFormat() {
-    panel.querySelectorAll("[data-export-format]").forEach((button) => {
+    panel.querySelectorAll("[data-export-format]:not([data-code-tab])").forEach((button) => {
         button.addEventListener("click", () => {
             if (button.dataset.exportFormat === exportFormat) return;
             setExportFormat(button.dataset.exportFormat);
@@ -180,7 +180,9 @@ function groupStateChanges(element) {
 }
 
 function buildTailwindExport(element, withContext) {
-    const classes = [toTailwindClasses(getChangedProperties(element))];
+    // p-6, not pt-6 pr-6 pb-6 pl-6.
+    const changed = collapseLonghands(getChangedProperties(element), { joinUnequal: false });
+    const classes = [toTailwindClasses(changed)];
 
     // State edits become variants: hover:bg-blue-700
     for (const [state, declarations] of Object.entries(groupStateChanges(element))) {

@@ -117,19 +117,6 @@ function setupMenu(buttonId, menuId) {
 
 // ---------- export tab ----------
 
-function renderFormatChips() {
-    return `
-        <div class="devstyle-format-chips" role="group" aria-label="Code format">
-            ${Object.entries(EXPORT_FORMATS)
-                .map(
-                    ([id, { label }]) =>
-                        `<button type="button" data-export-format="${id}">${label}</button>`,
-                )
-                .join("")}
-        </div>
-    `;
-}
-
 function renderExportTab(element) {
     const tag = escapeHTML(element.tagName.toLowerCase());
 

@@ -423,19 +423,6 @@ function parseSingleElement(html) {
     return elements[0];
 }
 
-function renderHTMLEditor(element) {
-    return `
-        <div class="devstyle-code-field">
-            ${renderCodeEditor("devstyle-html-code", cleanOuterHTML(element), "html")}
-        </div>
-        <div class="devstyle-code-actions">
-            <span class="devstyle-code-hint" id="devstyle-html-hint">Edit tags, classes, attributes or text.</span>
-            <button type="button" class="devstyle-text-button" id="devstyle-html-copy" title="Copy this element's HTML">${icon("copy", 14)}<span>Copy</span></button>
-            <button type="button" class="devstyle-mini-primary" id="devstyle-html-apply" disabled>Apply</button>
-        </div>
-    `;
-}
-
 function setupHTMLEditor(element) {
     const textarea = uiById("devstyle-html-code");
 
@@ -443,7 +430,8 @@ function setupHTMLEditor(element) {
 
     setupCodeEditor(textarea, "html", () => {
         uiById("devstyle-html-apply").disabled = false;
-        uiById("devstyle-html-hint").textContent = "Not applied yet · Ctrl+Enter to apply";
+        uiById("devstyle-html-hint").innerHTML =
+            '<span class="devstyle-pending-dot"></span><span>Not applied yet · Ctrl+Enter to apply</span>';
     });
 
     textarea.addEventListener("keydown", (event) => {
