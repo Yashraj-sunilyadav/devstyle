@@ -123,3 +123,11 @@ inspectButton.addEventListener("click", async () => {
 
     showMessage(result?.message || "DevStyle couldn't start on this page.");
 });
+
+// The version badge follows the manifest: "V2.7".
+const versionBadge = document.getElementById("version");
+
+if (versionBadge) {
+    const [major, minor] = chrome.runtime.getManifest().version.split(".");
+    versionBadge.textContent = `V${major}.${minor}`;
+}
