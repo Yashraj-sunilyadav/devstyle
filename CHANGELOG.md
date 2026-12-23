@@ -11,7 +11,8 @@
 ### Added
 - **Bootstrap 5 export**: utility classes for display, flex, spacing, gap, font weight/style/size, text alignment and case, position, sizing, radius, opacity, overflow, z-index and more; anything without a utility stays in a `style` attribute.
 - **Code tab** shows the converted code for this element or all changes, read-only for Tailwind / Bootstrap / React, editable for CSS.
-- **Export tab**: copy or download code as a file (.css / .html / .jsx / .txt), download the selected element's images and SVGs, all SVGs, or all images on the page as a ZIP, and browse all assets. Design system export is marked as coming soon.
+- **Copy CSS / Copy all** at the bottom of the Edit tab, in the format picked in the Code tab.
+- **Export tab** for assets: **Selected element** (its images and SVGs) and **All assets** (the whole page as one ZIP, only SVGs, only images, or browse). Design system export is marked as coming soon.
 
 ### Changed
 - The CSS editor shows styles the way you write them (`padding: 24px`, not four longhands).

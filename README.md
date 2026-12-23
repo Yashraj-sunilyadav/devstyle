@@ -11,7 +11,7 @@ DevStyle puts a compact inspector on top of the active webpage. It helps fronten
 
 ## Features
 
-The panel has three tabs: **Edit** for the visual controls, **Code** for the code, and **Export** for copying and downloading. The element you're editing sits at the top with a **Normal ▾** menu to switch to `:hover`, `:focus` or `:active`.
+The panel has three tabs: **Edit** for the visual controls (with **Copy CSS** at the bottom), **Code** for the code, and **Export** for downloading assets. The element you're editing sits at the top with a **Normal ▾** menu to switch to `:hover`, `:focus` or `:active`.
 
 <p>
   <img src="docs/screenshots/panel-light.png" width="250" alt="Edit tab">
@@ -39,6 +39,7 @@ The panel has three tabs: **Edit** for the visual controls, **Code** for the cod
 - **Color tools:** inspect page colors, check text contrast, and get contrast suggestions.
 - **Fonts:** browse system and Google Fonts, preview choices, and use the selected font in the page.
 - **Text:** double-click any text inside the selected element and type. Enter finishes, Shift+Enter adds a line, Esc cancels.
+- **Copy CSS / Copy all** at the bottom copy this element's changes or all of them, in the format picked in the Code tab.
 - **Hide and remove:** the eye button hides the element (`display: none`); **Remove** in the ⋯ menu takes it out of the page. Both are listed under **Hidden elements**, where a switch turns each one back on, or **Show all** restores everything.
 
 ### Code tab
@@ -50,8 +51,8 @@ The panel has three tabs: **Edit** for the visual controls, **Code** for the cod
 
 ### Export tab
 
-- **Code:** copy this element's changes or all of them in any format, or download them as a file.
-- **Assets:** download the images and SVGs inside the selected element, all SVGs or all images on the page (as a ZIP), or browse every asset (images, SVGs, icons, videos, fonts) with previews and filters. Files on other sites need one-time permission to read files from any site (optional; Chrome asks the first time).
+- **Selected element:** download the images and SVGs inside the element you selected.
+- **All assets:** download every image, SVG, icon, video and font on the page as one ZIP, only the SVGs or only the images, or browse them all with previews and filters. Files on other sites need one-time permission to read files from any site (optional; Chrome asks the first time).
 - **Design system:** coming soon.
 
 Changes are tracked so you can undo, redo, reset a property, reset an element, or reset all changes. DevStyle saves edits for a page, including text and HTML edits, removed elements and page CSS, and offers to re-apply them next time. CSS output uses a unique selector; font imports are included when required.

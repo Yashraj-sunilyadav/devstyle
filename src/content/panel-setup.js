@@ -28,6 +28,9 @@ function setupPanel(element) {
 
     setupExportFormat();
 
+    uiById("devstyle-copy")?.addEventListener("click", () => copyChangedCSS(element));
+    uiById("devstyle-copy-all")?.addEventListener("click", copyAllChangedCSS);
+
     setupColorTools(element);
 
     setupFontPicker(element);

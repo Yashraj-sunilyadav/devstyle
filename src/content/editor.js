@@ -106,6 +106,15 @@ function showEditor(element) {
                 </div>
                 <button id="devstyle-reset-element" class="devstyle-text-button" title="Undo every change on this element" type="button">${icon("reset", 14)}<span>Reset</span></button>
             </div>
+
+            ${
+                panelTab === "edit"
+                    ? `<div class="devstyle-copy-row">
+                <button id="devstyle-copy" class="devstyle-copy" type="button" title="Copy this element's changes (format: Code tab)">Copy CSS</button>
+                <button id="devstyle-copy-all" class="devstyle-copy-secondary" type="button" title="Copy every edited element">Copy all</button>
+            </div>`
+                    : ""
+            }
         </footer>
 
     `;

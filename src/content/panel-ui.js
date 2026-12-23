@@ -4,19 +4,12 @@
 // Edit   - the visual controls
 // Code   - the code in CSS / Tailwind / Bootstrap / React,
 //          CSS you can type, and the HTML editor
-// Export - copy or download code, download assets,
-//          design system (coming)
+// Export - download assets (selected element or the whole
+//          page), design system (coming)
 // =====================================================
 
 // "edit" | "code" | "export", kept while the panel re-renders.
 let panelTab = "edit";
-
-const CODE_FILE_TYPES = {
-    css: { ext: "css", type: "text/css" },
-    tailwind: { ext: "txt", type: "text/plain" },
-    bootstrap: { ext: "html", type: "text/html" },
-    react: { ext: "jsx", type: "text/plain" },
-};
 
 function renderPanelTabs() {
     const tab = (id, label) =>
@@ -138,34 +131,35 @@ function renderFormatChips() {
 }
 
 function renderExportTab(element) {
-    const assetRow = (id, label, detail) => `
-        <div class="devstyle-export-row">
-            <div class="devstyle-export-row-text">
-                <strong>${label}</strong>
-                <span id="${id}-count">${detail}</span>
-            </div>
-            <button type="button" class="devstyle-icon-button" id="${id}" title="Download" aria-label="Download ${label}" disabled>${icon("download")}</button>
-        </div>
-    `;
+    const tag = escapeHTML(element.tagName.toLowerCase());
 
     return `
         <div class="devstyle-export">
             <section class="devstyle-export-card">
-                <header><span class="devstyle-export-icon">${icon("braces")}</span><div><h3>Code</h3><p>Your changes, ready to paste into your project.</p></div></header>
-                ${renderFormatChips()}
-                <div class="devstyle-export-actions">
-                    <button id="devstyle-copy" class="devstyle-copy" type="button" title="Copy this element's changes">Copy CSS</button>
-                    <button id="devstyle-copy-all" class="devstyle-copy-secondary" type="button" title="Copy every edited element">Copy all</button>
-                    <button id="devstyle-download-code" class="devstyle-icon-button" type="button" title="Download all changes as a file" aria-label="Download code file">${icon("download")}</button>
+                <header><span class="devstyle-export-icon">${icon("pick")}</span><div><h3>Selected element</h3><p>Images and SVGs in &lt;${tag}&gt; and what's inside it.</p></div></header>
+                <div class="devstyle-export-row">
+                    <div class="devstyle-export-row-text">
+                        <strong>&lt;${tag}&gt;</strong>
+                        <span id="devstyle-export-selection-count">Counting…</span>
+                    </div>
+                    <button type="button" class="devstyle-mini-primary" id="devstyle-export-selection" disabled>${icon("download", 14)}<span>Download</span></button>
                 </div>
             </section>
 
             <section class="devstyle-export-card">
-                <header><span class="devstyle-export-icon">${icon("image")}</span><div><h3>Assets</h3><p>Images, SVGs, icons, videos and fonts.</p></div></header>
-                ${assetRow("devstyle-export-selection", `This element`, `&lt;${escapeHTML(element.tagName.toLowerCase())}&gt; and what's inside`)}
-                ${assetRow("devstyle-export-svgs", "All SVGs on the page", "Counting…")}
-                ${assetRow("devstyle-export-images", "All images on the page", "Counting…")}
-                <button type="button" class="devstyle-export-browse" id="devstyle-open-assets">Browse all assets${icon("chevron", 12)}</button>
+                <header><span class="devstyle-export-icon">${icon("image")}</span><div><h3>All assets</h3><p>Every image, SVG, icon, video and font on this page.</p></div></header>
+                <div class="devstyle-export-row">
+                    <div class="devstyle-export-row-text">
+                        <strong>Whole page</strong>
+                        <span id="devstyle-export-all-count">Counting…</span>
+                    </div>
+                    <button type="button" class="devstyle-mini-primary" id="devstyle-export-all" disabled>${icon("download", 14)}<span>Download ZIP</span></button>
+                </div>
+                <div class="devstyle-export-quick">
+                    <button type="button" id="devstyle-export-svgs" disabled>Only SVGs<span id="devstyle-export-svgs-count"></span></button>
+                    <button type="button" id="devstyle-export-images" disabled>Only images<span id="devstyle-export-images-count"></span></button>
+                    <button type="button" class="devstyle-export-browse" id="devstyle-open-assets">Browse${icon("chevron", 12)}</button>
+                </div>
             </section>
 
             <section class="devstyle-export-card is-soon">
@@ -178,13 +172,7 @@ function renderExportTab(element) {
 }
 
 function setupExportTab(element) {
-    uiById("devstyle-copy")?.addEventListener("click", () => copyChangedCSS(element));
-    uiById("devstyle-copy-all")?.addEventListener("click", copyAllChangedCSS);
-    uiById("devstyle-download-code")?.addEventListener("click", downloadCodeFile);
     uiById("devstyle-open-assets")?.addEventListener("click", openAssetsDialog);
-
-    updateExportFormatUI();
-    updateChangeUI();
 
     // Counting walks the page, so it runs after the tab is drawn.
     requestAnimationFrame(() => fillExportAssetCounts(element));
@@ -195,34 +183,33 @@ function fillExportAssetCounts(element) {
 
     const page = getPageAssets();
     const inside = element.isConnected ? collectAssets(element) : [];
+    const files = (n) => `${n} file${n === 1 ? "" : "s"}`;
 
-    const groups = {
-        "devstyle-export-selection": inside,
-        "devstyle-export-svgs": page.filter((asset) => asset.kind === "svg"),
-        "devstyle-export-images": page.filter(
-            (asset) => asset.kind === "image" || asset.kind === "icon",
-        ),
-    };
+    const groups = [
+        [
+            "devstyle-export-selection",
+            inside,
+            "element",
+            (n) => (n ? files(n) : "No images or SVGs inside"),
+        ],
+        ["devstyle-export-all", page, "assets", (n) => `${files(n)}${n > 1 ? " · one ZIP" : ""}`],
+        ["devstyle-export-svgs", page.filter((a) => a.kind === "svg"), "svgs", (n) => ` · ${n}`],
+        [
+            "devstyle-export-images",
+            page.filter((a) => a.kind === "image" || a.kind === "icon"),
+            "images",
+            (n) => ` · ${n}`,
+        ],
+    ];
 
-    for (const [id, assets] of Object.entries(groups)) {
+    for (const [id, assets, label, describe] of groups) {
         const button = uiById(id);
-        const count = uiById(`${id}-count`);
 
         if (!button) continue;
 
         button.disabled = assets.length === 0;
-        count.textContent =
-            id === "devstyle-export-selection"
-                ? assets.length
-                    ? `${assets.length} file${assets.length === 1 ? "" : "s"} in <${element.tagName.toLowerCase()}>`
-                    : `No images or SVGs in <${element.tagName.toLowerCase()}>`
-                : `${assets.length} file${assets.length === 1 ? "" : "s"}${assets.length > 1 ? " · ZIP" : ""}`;
-
-        button.onclick = () =>
-            downloadAssets(
-                assets,
-                id === "devstyle-export-selection" ? "element" : id.split("-").pop(),
-            );
+        uiById(`${id}-count`).textContent = describe(assets.length);
+        button.onclick = () => downloadAssets(assets, label);
     }
 }
 
@@ -242,27 +229,4 @@ function setExportNote(text) {
     const note = uiById("devstyle-export-note");
 
     if (note) note.textContent = text;
-}
-
-function downloadCodeFile() {
-    const blocks = getChangedElements()
-        .map((element) => buildExport(element, exportFormat, true))
-        .filter(Boolean);
-
-    if (hasPageCSS() && exportFormat === "css") blocks.push(`/* Page CSS */\n${pageCSS.trim()}`);
-
-    if (!blocks.length) {
-        setStatus("No changes to export yet");
-        return;
-    }
-
-    const { ext, type } = CODE_FILE_TYPES[exportFormat];
-    const host = location.hostname.replace(/^www\./, "") || "page";
-    const name = `${host}-devstyle.${ext}`;
-
-    saveBlob(
-        new Blob([withFontImports(blocks.join("\n\n"), getChangedElements())], { type }),
-        name,
-    );
-    setStatus(`Saved ${name}`);
 }

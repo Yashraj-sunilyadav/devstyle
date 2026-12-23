@@ -2178,3 +2178,63 @@
 #devstyle-panel .devstyle-tabs {
     z-index: 30;
 }
+
+/* Edit tab: copy row under the history bar. */
+#devstyle-panel .devstyle-copy-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+}
+
+#devstyle-panel .devstyle-copy-row .devstyle-copy {
+    flex: 1;
+    border: none;
+    cursor: pointer;
+}
+
+#devstyle-panel .devstyle-copy-row .devstyle-copy-secondary {
+    cursor: pointer;
+}
+
+#devstyle-panel .devstyle-export-row .devstyle-mini-primary {
+    height: 30px;
+}
+
+#devstyle-panel .devstyle-export-quick {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+}
+
+#devstyle-panel .devstyle-export-quick > button:not(.devstyle-export-browse) {
+    height: 26px;
+    padding: 0 10px;
+    border: 1px solid var(--ds-border);
+    border-radius: 13px;
+    background: transparent;
+    color: var(--ds-text-2);
+    cursor: pointer;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 550;
+}
+
+#devstyle-panel .devstyle-export-quick > button:not(.devstyle-export-browse):hover:not(:disabled) {
+    border-color: var(--ds-border-strong);
+    color: var(--ds-text);
+}
+
+#devstyle-panel .devstyle-export-quick > button:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+#devstyle-panel .devstyle-export-quick span {
+    color: var(--ds-text-4);
+}
+
+#devstyle-panel .devstyle-export-quick .devstyle-export-browse {
+    margin-left: auto;
+    padding: 0 8px;
+}
