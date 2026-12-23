@@ -6,7 +6,7 @@
     }
     window.__devstyleLoaded = true;
 
-    const DEVSTYLE_CSS = "/* =====================================================\n   DEVSTYLE - CONTENT CSS\n   Responsive Inspector UI\n===================================================== */\n\n/* =====================================================\n   HIGHLIGHT\n===================================================== */\n\n#devstyle-highlight {\n    position: fixed;\n\n    pointer-events: none;\n\n    z-index: 2147483646;\n\n    box-sizing: border-box;\n\n    border: 2px solid var(--ds-accent);\n\n    background: rgba(59, 130, 246, 0.08);\n}\n\n/* =====================================================\n   MAIN PANEL\n===================================================== */\n\n#devstyle-panel {\n    position: fixed;\n\n    top: 20px;\n\n    right: 20px;\n\n    z-index: 2147483647;\n\n    display: flex;\n\n    flex-direction: column;\n\n    width: 360px;\n\n    height: 650px;\n\n    min-width: 260px;\n\n    min-height: 220px;\n\n    max-width: 85vw;\n\n    max-height: 90vh;\n\n    overflow: hidden;\n\n    box-sizing: border-box;\n\n    resize: both;\n\n    background: var(--ds-bg);\n\n    color: var(--ds-text);\n\n    border: 1px solid var(--ds-border);\n\n    border-radius: 14px;\n\n    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);\n\n    font-family: var(--ds-font);\n\n    /*\n        Allows the CSS below to respond\n        to the actual panel width.\n    */\n    container-type: inline-size;\n}\n\n/* =====================================================\n   PANEL SCROLLBAR\n===================================================== */\n\n#devstyle-panel::-webkit-scrollbar {\n    width: 6px;\n}\n\n/* =====================================================\n   HEADER\n===================================================== */\n\n.devstyle-header {\n    position: relative;\n\n    z-index: 30;\n\n    display: flex;\n\n    align-items: center;\n\n    justify-content: space-between;\n\n    flex-shrink: 0;\n\n    min-height: 56px;\n\n    padding: 10px 12px;\n\n    border-bottom: 1px solid var(--ds-border-subtle);\n\n    background: var(--ds-bg);\n\n    cursor: move;\n\n    user-select: none;\n}\n\n/* =====================================================\n   HEADER MAIN\n===================================================== */\n\n.devstyle-header-main {\n    min-width: 0;\n\n    overflow: hidden;\n}\n\n.devstyle-brand {\n    margin: 0;\n\n    font-size: 19px;\n\n    font-weight: 700;\n\n    line-height: 1.2;\n}\n\n/* =====================================================\n   SELECTED ELEMENT\n===================================================== */\n\n.devstyle-selected-element {\n    max-width: 230px;\n\n    margin-top: 3px;\n\n    overflow: hidden;\n\n    color: var(--ds-text-4);\n\n    font-size: 10px;\n\n    white-space: nowrap;\n\n    text-overflow: ellipsis;\n}\n\n/* =====================================================\n   HEADER ACTIONS\n===================================================== */\n\n.devstyle-header-actions {\n    display: flex;\n\n    align-items: center;\n\n    gap: 5px;\n\n    flex-shrink: 0;\n}\n\n/* =====================================================\n   HEADER BUTTONS\n===================================================== */\n\n.devstyle-header-button {\n    display: flex;\n\n    align-items: center;\n\n    justify-content: center;\n\n    width: 32px;\n\n    height: 32px;\n\n    padding: 0;\n\n    border: none;\n\n    border-radius: 7px;\n\n    background: var(--ds-surface);\n\n    color: var(--ds-text);\n\n    cursor: pointer;\n\n    font-size: 17px;\n\n    line-height: 1;\n}\n\n.devstyle-header-button:hover {\n    background: var(--ds-surface-3);\n}\n\n/* =====================================================\n   SEARCH\n===================================================== */\n\n.devstyle-search-wrap {\n    position: relative;\n\n    z-index: 25;\n\n    display: flex;\n\n    align-items: center;\n\n    gap: 7px;\n\n    flex-shrink: 0;\n\n    width: calc(100% - 20px);\n\n    height: 42px;\n\n    margin: 7px auto;\n\n    padding: 0 10px;\n\n    border: 1px solid var(--ds-border);\n\n    border-radius: 9px;\n\n    background: var(--ds-surface);\n\n    box-sizing: border-box;\n}\n\n/* =====================================================\n   SEARCH ICON\n===================================================== */\n\n.devstyle-search-icon {\n    flex-shrink: 0;\n\n    color: var(--ds-text-3);\n\n    font-size: 15px;\n}\n\n/* =====================================================\n   SEARCH INPUT\n===================================================== */\n\n.devstyle-search-wrap input {\n    width: 100%;\n\n    min-width: 0;\n\n    height: 100%;\n\n    padding: 0;\n\n    border: none;\n\n    outline: none;\n\n    background: transparent;\n\n    color: var(--ds-text);\n\n    font-size: 11px;\n}\n\n.devstyle-search-wrap input::placeholder {\n    color: var(--ds-text-4);\n}\n\n/* =====================================================\n   MAIN SCROLLING CONTENT\n===================================================== */\n\n.devstyle-content {\n    flex: 1;\n\n    min-height: 0;\n\n    overflow-y: auto;\n\n    overflow-x: hidden;\n\n    padding: 0 10px 10px;\n\n    scroll-behavior: smooth;\n\n    box-sizing: border-box;\n}\n\n/* =====================================================\n   CONTENT SCROLLBAR\n===================================================== */\n\n.devstyle-content::-webkit-scrollbar {\n    width: 6px;\n}\n\n.devstyle-content::-webkit-scrollbar-track {\n    background: transparent;\n}\n\n.devstyle-content::-webkit-scrollbar-thumb {\n    background: var(--ds-surface-3);\n\n    border-radius: 10px;\n}\n\n.devstyle-content::-webkit-scrollbar-thumb:hover {\n    background: var(--ds-surface-3);\n}\n\n/* =====================================================\n   CATEGORY\n===================================================== */\n\n.devstyle-category {\n    position: relative;\n\n    margin-bottom: 7px;\n\n    overflow: visible;\n\n    border: 1px solid var(--ds-border-subtle);\n\n    border-radius: 9px;\n\n    background: var(--ds-bg);\n}\n\n/* =====================================================\n   CATEGORY HEADER\n   Normal size\n===================================================== */\n\n.devstyle-category-header {\n    display: flex;\n\n    align-items: center;\n\n    justify-content: space-between;\n\n    width: 100%;\n\n    height: 44px;\n\n    padding: 0 10px;\n\n    border: none;\n\n    border-radius: 8px;\n\n    background: var(--ds-bg-2);\n\n    color: var(--ds-text);\n\n    cursor: pointer;\n\n    text-align: left;\n\n    font-size: 12px;\n\n    font-weight: 600;\n\n    transition:\n        height 0.15s ease,\n        padding 0.15s ease,\n        font-size 0.15s ease;\n}\n\n.devstyle-category-header:hover {\n    background: var(--ds-surface);\n}\n\n/* =====================================================\n   CATEGORY LEFT\n===================================================== */\n\n.devstyle-category-left {\n    display: flex;\n\n    align-items: center;\n\n    gap: 8px;\n\n    min-width: 0;\n}\n\n/* =====================================================\n   CATEGORY ICON\n===================================================== */\n\n.devstyle-category-icon {\n    display: inline-flex;\n\n    align-items: center;\n\n    justify-content: center;\n\n    width: 20px;\n\n    flex-shrink: 0;\n\n    font-size: 13px;\n}\n\n/* =====================================================\n   CATEGORY ARROW\n===================================================== */\n\n.devstyle-arrow {\n    flex-shrink: 0;\n\n    color: var(--ds-text-3);\n\n    font-size: 11px;\n}\n\n/* =====================================================\n   OPEN CATEGORY - STICKY\n===================================================== */\n\n.devstyle-category.is-open .devstyle-category-header {\n    position: sticky;\n\n    top: 0;\n\n    z-index: 15;\n\n    background: var(--ds-bg-2);\n\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);\n}\n\n/* =====================================================\n   OPEN CATEGORY CONTENT\n===================================================== */\n\n.devstyle-category-content {\n    display: none;\n\n    padding: 10px;\n\n    border-top: 1px solid var(--ds-border-subtle);\n}\n\n.devstyle-category.is-open .devstyle-category-content {\n    display: block;\n}\n\n/* =====================================================\n   FIELD\n===================================================== */\n\n.devstyle-field {\n    margin-bottom: 11px;\n}\n\n.devstyle-field:last-child {\n    margin-bottom: 0;\n}\n\n/* =====================================================\n   FIELD LABEL\n===================================================== */\n\n.devstyle-field label {\n    display: block;\n\n    margin-bottom: 4px;\n\n    color: var(--ds-text-2);\n\n    font-size: 10px;\n}\n\n/* =====================================================\n   INPUT ROW\n===================================================== */\n\n.devstyle-input-row {\n    display: flex;\n\n    align-items: center;\n\n    gap: 6px;\n\n    width: 100%;\n}\n\n/* =====================================================\n   TEXT + NUMBER INPUT\n===================================================== */\n\n.devstyle-field input[type=\"text\"],\n.devstyle-field input[type=\"number\"] {\n    width: 100%;\n\n    min-width: 0;\n\n    height: 36px;\n\n    padding: 0 9px;\n\n    border: 1px solid var(--ds-border);\n\n    border-radius: 7px;\n\n    outline: none;\n\n    background: var(--ds-surface);\n\n    color: var(--ds-text);\n\n    font-size: 11px;\n\n    box-sizing: border-box;\n}\n\n.devstyle-field input[type=\"text\"]:focus,\n.devstyle-field input[type=\"number\"]:focus {\n    border-color: var(--ds-accent);\n}\n\n/* =====================================================\n   SELECT\n===================================================== */\n\n.devstyle-field select {\n    width: 100%;\n\n    min-width: 0;\n\n    height: 37px;\n\n    padding: 0 9px;\n\n    border: 1px solid var(--ds-border);\n\n    border-radius: 7px;\n\n    outline: none;\n\n    background: var(--ds-surface);\n\n    color: var(--ds-text);\n\n    cursor: pointer;\n\n    font-size: 11px;\n\n    box-sizing: border-box;\n}\n\n.devstyle-field select:focus {\n    border-color: var(--ds-accent);\n}\n\n/* =====================================================\n   COLOR INPUT\n===================================================== */\n\n.devstyle-field input[type=\"color\"] {\n    width: 45px;\n\n    height: 36px;\n\n    flex-shrink: 0;\n\n    padding: 3px;\n\n    border: 1px solid var(--ds-border);\n\n    border-radius: 7px;\n\n    background: var(--ds-surface);\n\n    cursor: pointer;\n\n    box-sizing: border-box;\n}\n\n/* =====================================================\n   UNIT\n===================================================== */\n\n.devstyle-unit {\n    display: flex;\n\n    align-items: center;\n\n    justify-content: center;\n\n    width: 38px;\n\n    min-width: 38px;\n\n    height: 36px;\n\n    flex-shrink: 0;\n\n    border-radius: 7px;\n\n    background: var(--ds-surface);\n\n    color: var(--ds-text-4);\n\n    font-size: 10px;\n}\n\n/* =====================================================\n   FOOTER\n===================================================== */\n\n.devstyle-footer {\n    flex-shrink: 0;\n\n    padding: 9px 10px 10px;\n\n    border-top: 1px solid var(--ds-border-subtle);\n\n    background: var(--ds-bg);\n}\n\n/* =====================================================\n   COPY BUTTON\n===================================================== */\n\n.devstyle-copy {\n    width: 100%;\n\n    height: 38px;\n\n    border: none;\n\n    border-radius: 8px;\n\n    background: var(--ds-primary);\n\n    color: var(--ds-on-primary);\n\n    cursor: pointer;\n\n    font-size: 12px;\n\n    font-weight: 700;\n}\n\n.devstyle-copy:hover {\n    background: var(--ds-primary-hover);\n}\n\n/* =====================================================\n   STATUS\n===================================================== */\n\n.devstyle-status {\n    margin-top: 6px;\n\n    color: var(--ds-text-4);\n\n    text-align: center;\n\n    font-size: 9px;\n}\n\n/* =====================================================\n   COMPACT / MINIMIZED MODE\n===================================================== */\n\n#devstyle-panel.devstyle-compact {\n    width: 280px;\n\n    height: 420px;\n\n    min-width: 260px;\n\n    min-height: 220px;\n}\n\n/*\n   In compact mode:\n   Categories are still available.\n   Nothing becomes permanently open.\n*/\n\n#devstyle-panel.devstyle-compact .devstyle-category-content {\n    display: none;\n}\n\n#devstyle-panel.devstyle-compact .devstyle-category.is-open .devstyle-category-content {\n    display: block;\n}\n\n/* =====================================================\n   COMPACT HEADER\n===================================================== */\n\n#devstyle-panel.devstyle-compact .devstyle-header {\n    min-height: 48px;\n\n    padding: 7px 9px;\n}\n\n#devstyle-panel.devstyle-compact .devstyle-brand {\n    font-size: 16px;\n}\n\n#devstyle-panel.devstyle-compact .devstyle-selected-element {\n    max-width: 130px;\n\n    font-size: 9px;\n}\n\n#devstyle-panel.devstyle-compact .devstyle-header-button {\n    width: 28px;\n\n    height: 28px;\n\n    font-size: 14px;\n}\n\n/* =====================================================\n   COMPACT SEARCH\n===================================================== */\n\n#devstyle-panel.devstyle-compact .devstyle-search-wrap {\n    width: calc(100% - 14px);\n\n    height: 36px;\n\n    margin: 6px auto;\n}\n\n#devstyle-panel.devstyle-compact .devstyle-search-wrap input {\n    font-size: 10px;\n}\n\n/* =====================================================\n   COMPACT CONTENT\n===================================================== */\n\n#devstyle-panel.devstyle-compact .devstyle-content {\n    padding: 0 7px 7px;\n}\n\n/* =====================================================\n   COMPACT CATEGORY\n===================================================== */\n\n#devstyle-panel.devstyle-compact .devstyle-category-header {\n    height: 37px;\n\n    padding: 0 8px;\n\n    font-size: 10px;\n}\n\n/* =====================================================\n   COMPACT CATEGORY CONTENT\n===================================================== */\n\n#devstyle-panel.devstyle-compact .devstyle-category-content {\n    padding: 8px;\n}\n\n/* =====================================================\n   COMPACT FOOTER\n===================================================== */\n\n#devstyle-panel.devstyle-compact .devstyle-footer {\n    padding: 7px 8px 8px;\n}\n\n/* =====================================================\n   REMOVE NUMBER SPINNERS\n===================================================== */\n\n#devstyle-panel input[type=\"number\"]::-webkit-inner-spin-button,\n#devstyle-panel input[type=\"number\"]::-webkit-outer-spin-button {\n    margin: 0;\n\n    appearance: none;\n\n    -webkit-appearance: none;\n}\n\n/* =====================================================\n   PANEL RESPONSIVE CONTAINER QUERIES\n\n   LARGE PANEL\n   340px+\n===================================================== */\n\n@container (min-width: 340px) {\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-header {\n        height: 36px;\n\n        padding: 0 9px;\n\n        font-size: 11px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-icon {\n        width: 18px;\n\n        font-size: 11px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-left {\n        gap: 6px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-arrow {\n        font-size: 10px;\n    }\n}\n\n/* =====================================================\n   MEDIUM PANEL\n   290px - 339px\n\n   Sticky category gets smaller.\n===================================================== */\n\n@container (min-width: 290px) and (max-width: 339px) {\n    #devstyle-panel .devstyle-header {\n        min-height: 50px;\n\n        padding: 8px 9px;\n    }\n\n    #devstyle-panel .devstyle-brand {\n        font-size: 17px;\n    }\n\n    #devstyle-panel .devstyle-selected-element {\n        max-width: 150px;\n\n        font-size: 9px;\n    }\n\n    #devstyle-panel .devstyle-header-button {\n        width: 29px;\n\n        height: 29px;\n\n        font-size: 15px;\n    }\n\n    #devstyle-panel .devstyle-search-wrap {\n        width: calc(100% - 14px);\n\n        height: 36px;\n\n        margin: 6px auto;\n    }\n\n    #devstyle-panel .devstyle-search-wrap input {\n        font-size: 10px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-header {\n        height: 32px;\n\n        padding: 0 8px;\n\n        border-radius: 6px;\n\n        font-size: 10px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-icon {\n        width: 17px;\n\n        font-size: 10px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-left {\n        gap: 5px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-arrow {\n        font-size: 9px;\n    }\n\n    #devstyle-panel .devstyle-category-content {\n        padding: 8px;\n    }\n\n    #devstyle-panel .devstyle-field {\n        margin-bottom: 8px;\n    }\n\n    #devstyle-panel .devstyle-field label {\n        font-size: 9px;\n    }\n\n    #devstyle-panel .devstyle-field input[type=\"text\"],\n    #devstyle-panel .devstyle-field input[type=\"number\"],\n    #devstyle-panel .devstyle-field select {\n        height: 33px;\n\n        font-size: 10px;\n    }\n\n    #devstyle-panel .devstyle-unit {\n        width: 34px;\n\n        min-width: 34px;\n\n        height: 33px;\n\n        font-size: 9px;\n    }\n\n    #devstyle-panel .devstyle-field input[type=\"color\"] {\n        width: 40px;\n\n        height: 33px;\n    }\n}\n\n/* =====================================================\n   SMALL PANEL\n   Below 290px\n\n   Sticky behavior is DISABLED.\n   This gives the user more useful space.\n===================================================== */\n\n@container (max-width: 289px) {\n    #devstyle-panel .devstyle-header {\n        min-height: 44px;\n\n        padding: 6px 7px;\n    }\n\n    #devstyle-panel .devstyle-brand {\n        font-size: 15px;\n    }\n\n    #devstyle-panel .devstyle-selected-element {\n        max-width: 95px;\n\n        font-size: 8px;\n    }\n\n    #devstyle-panel .devstyle-header-button {\n        width: 26px;\n\n        height: 26px;\n\n        font-size: 13px;\n    }\n\n    /* -------------------------\n       Search\n    ------------------------- */\n\n    #devstyle-panel .devstyle-search-wrap {\n        width: calc(100% - 10px);\n\n        height: 32px;\n\n        margin: 5px auto;\n\n        padding: 0 7px;\n    }\n\n    #devstyle-panel .devstyle-search-icon {\n        font-size: 12px;\n    }\n\n    #devstyle-panel .devstyle-search-wrap input {\n        font-size: 9px;\n    }\n\n    /* -------------------------\n       Disable sticky category\n    ------------------------- */\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-header {\n        position: relative;\n\n        top: auto;\n\n        z-index: 1;\n\n        height: 32px;\n\n        padding: 0 7px;\n\n        border-radius: 6px;\n\n        box-shadow: none;\n\n        font-size: 9px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-icon {\n        width: 16px;\n\n        font-size: 9px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-left {\n        gap: 4px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-arrow {\n        font-size: 8px;\n    }\n\n    /* -------------------------\n       Category content\n    ------------------------- */\n\n    #devstyle-panel .devstyle-category-content {\n        padding: 6px;\n    }\n\n    /* -------------------------\n       Fields\n    ------------------------- */\n\n    #devstyle-panel .devstyle-field {\n        margin-bottom: 6px;\n    }\n\n    #devstyle-panel .devstyle-field label {\n        margin-bottom: 2px;\n\n        font-size: 8px;\n    }\n\n    #devstyle-panel .devstyle-field input[type=\"text\"],\n    #devstyle-panel .devstyle-field input[type=\"number\"],\n    #devstyle-panel .devstyle-field select {\n        height: 29px;\n\n        padding: 0 7px;\n\n        font-size: 9px;\n    }\n\n    #devstyle-panel .devstyle-field input[type=\"color\"] {\n        width: 36px;\n\n        height: 29px;\n    }\n\n    #devstyle-panel .devstyle-unit {\n        width: 30px;\n\n        min-width: 30px;\n\n        height: 29px;\n\n        font-size: 8px;\n    }\n\n    /* -------------------------\n       Footer\n    ------------------------- */\n\n    #devstyle-panel .devstyle-footer {\n        padding: 6px 7px 7px;\n    }\n\n    #devstyle-panel .devstyle-copy {\n        height: 34px;\n\n        font-size: 10px;\n    }\n\n    #devstyle-panel .devstyle-status {\n        font-size: 8px;\n    }\n}\n/* =====================================================\n   VISUAL BOX MODEL\n===================================================== */\n\n.devstyle-box-model {\n    width: 100%;\n\n    padding: 10px 4px;\n}\n\n/* =====================================================\n   BOX LAYERS\n===================================================== */\n\n.devstyle-box-layer {\n    position: relative;\n\n    display: flex;\n\n    align-items: center;\n\n    justify-content: center;\n\n    box-sizing: border-box;\n}\n\n/* =====================================================\n   MARGIN\n===================================================== */\n\n.devstyle-margin-layer {\n    min-height: 260px;\n\n    padding: 42px;\n\n    border: 2px dashed var(--ds-border-strong);\n\n    background: rgba(234, 179, 8, 0.08);\n}\n\n/* =====================================================\n   BORDER\n===================================================== */\n\n.devstyle-border-layer {\n    min-height: 175px;\n\n    padding: 32px;\n\n    border: 2px solid var(--ds-border-strong);\n\n    background: rgba(96, 165, 250, 0.08);\n}\n\n/* =====================================================\n   PADDING\n===================================================== */\n\n.devstyle-padding-layer {\n    min-height: 105px;\n\n    padding: 25px;\n\n    border: 2px solid var(--ds-border-strong);\n\n    background: rgba(74, 222, 128, 0.08);\n}\n\n/* =====================================================\n   CONTENT\n===================================================== */\n\n.devstyle-box-content {\n    display: flex;\n\n    align-items: center;\n\n    justify-content: center;\n\n    width: 100%;\n\n    min-height: 45px;\n\n    padding: 6px;\n\n    border-radius: 5px;\n\n    background: rgba(168, 85, 247, 0.18);\n\n    color: var(--ds-text);\n\n    text-align: center;\n\n    font-size: 9px;\n}\n\n/* =====================================================\n   LAYER LABEL\n===================================================== */\n\n.devstyle-layer-label {\n    position: absolute;\n\n    top: 4px;\n\n    left: 7px;\n\n    color: var(--ds-text-3);\n\n    font-size: 8px;\n\n    font-weight: 700;\n\n    text-transform: uppercase;\n}\n\n/* =====================================================\n   BOX INPUTS\n===================================================== */\n\n.box-input {\n    position: absolute;\n\n    width: 34px;\n\n    height: 25px;\n\n    padding: 0 3px;\n\n    border: 1px solid var(--ds-border-strong);\n\n    border-radius: 4px;\n\n    outline: none;\n\n    background: var(--ds-bg);\n\n    color: var(--ds-text);\n\n    text-align: center;\n\n    font-size: 9px;\n}\n\n/* =====================================================\n   MARGIN POSITIONS\n===================================================== */\n\n.box-margin-top {\n    top: 9px;\n\n    left: 50%;\n\n    transform: translateX(-50%);\n}\n\n.box-margin-right {\n    right: 7px;\n\n    top: 50%;\n\n    transform: translateY(-50%);\n}\n\n.box-margin-bottom {\n    bottom: 9px;\n\n    left: 50%;\n\n    transform: translateX(-50%);\n}\n\n.box-margin-left {\n    left: 7px;\n\n    top: 50%;\n\n    transform: translateY(-50%);\n}\n\n/* =====================================================\n   BORDER POSITIONS\n===================================================== */\n\n.box-border-top {\n    top: 5px;\n\n    left: 50%;\n\n    transform: translateX(-50%);\n}\n\n.box-border-right {\n    right: 4px;\n\n    top: 50%;\n\n    transform: translateY(-50%);\n}\n\n.box-border-bottom {\n    bottom: 5px;\n\n    left: 50%;\n\n    transform: translateX(-50%);\n}\n\n.box-border-left {\n    left: 4px;\n\n    top: 50%;\n\n    transform: translateY(-50%);\n}\n\n/* =====================================================\n   PADDING POSITIONS\n===================================================== */\n\n.box-padding-top {\n    top: 3px;\n\n    left: 50%;\n\n    transform: translateX(-50%);\n}\n\n.box-padding-right {\n    right: 3px;\n\n    top: 50%;\n\n    transform: translateY(-50%);\n}\n\n.box-padding-bottom {\n    bottom: 3px;\n\n    left: 50%;\n\n    transform: translateX(-50%);\n}\n\n.box-padding-left {\n    left: 3px;\n\n    top: 50%;\n\n    transform: translateY(-50%);\n}\n\n/* =====================================================\n   BOX MODEL INFO\n===================================================== */\n\n.devstyle-box-model-info {\n    display: grid;\n\n    grid-template-columns: repeat(3, 1fr);\n\n    gap: 5px;\n\n    margin-top: 9px;\n}\n\n.devstyle-box-model-info > div {\n    padding: 7px;\n\n    border-radius: 6px;\n\n    background: var(--ds-bg-2);\n}\n\n.devstyle-box-model-info span {\n    display: block;\n\n    color: var(--ds-text-4);\n\n    font-size: 8px;\n}\n\n.devstyle-box-model-info strong {\n    display: block;\n\n    margin-top: 3px;\n\n    color: var(--ds-text);\n\n    font-size: 9px;\n}\n\n/* =====================================================\n   FOCUS\n===================================================== */\n\n.box-input:focus {\n    border-color: var(--ds-accent);\n}\n/* =====================================================\n   MOVE ELEMENT\n===================================================== */\n\n.devstyle-move-section {\n    margin-bottom: 12px;\n\n    padding: 10px;\n\n    border: 1px solid var(--ds-border-subtle);\n\n    border-radius: 8px;\n\n    background: var(--ds-bg-2);\n}\n\n.devstyle-move-title {\n    color: var(--ds-text);\n\n    font-size: 11px;\n\n    font-weight: 700;\n}\n\n.devstyle-move-description {\n    margin-top: 3px;\n\n    color: var(--ds-text-4);\n\n    font-size: 9px;\n\n    line-height: 1.4;\n}\n\n.devstyle-move-button {\n    width: 100%;\n\n    height: 34px;\n\n    margin-top: 9px;\n\n    border: 1px solid var(--ds-border);\n\n    border-radius: 7px;\n\n    background: var(--ds-surface);\n\n    color: white;\n\n    cursor: pointer;\n\n    font-size: 10px;\n\n    font-weight: 600;\n}\n\n.devstyle-move-button:hover {\n    background: var(--ds-surface-3);\n}\n\n.devstyle-move-button.is-moving {\n    background: var(--ds-accent);\n\n    border-color: var(--ds-accent);\n\n    color: white;\n}\n\n.devstyle-move-button:disabled {\n    opacity: 0.45;\n\n    cursor: not-allowed;\n}\n\n.devstyle-move-status {\n    margin-top: 6px;\n\n    color: var(--ds-text-4);\n\n    text-align: center;\n\n    font-size: 9px;\n}\n\n/* =====================================================\n   MOVE OVERLAY\n===================================================== */\n\n#devstyle-move-overlay {\n    position: fixed;\n\n    z-index: 2147483645;\n\n    box-sizing: border-box;\n\n    border: 2px dashed var(--ds-accent);\n\n    background: rgba(59, 130, 246, 0.08);\n\n    cursor: move;\n\n    pointer-events: auto;\n}\n/* =====================================================\n   RESIZE OVERLAY\n===================================================== */\n\n#devstyle-resize-overlay {\n    position: fixed;\n\n    z-index: 2147483645;\n\n    box-sizing: border-box;\n\n    border: 1px dashed var(--ds-accent);\n\n    pointer-events: none;\n}\n\n/* =====================================================\n   RESIZE HANDLES\n===================================================== */\n\n.devstyle-resize-handle {\n    position: absolute;\n\n    width: 10px;\n\n    height: 10px;\n\n    border: 2px solid var(--ds-primary);\n\n    border-radius: 50%;\n\n    background: var(--ds-accent);\n\n    pointer-events: auto;\n\n    touch-action: none;\n}\n\n/* =====================================================\n   CORNERS\n===================================================== */\n\n.handle-nw {\n    top: -5px;\n\n    left: -5px;\n\n    cursor: nwse-resize;\n}\n\n.handle-ne {\n    top: -5px;\n\n    right: -5px;\n\n    cursor: nesw-resize;\n}\n\n.handle-sw {\n    bottom: -5px;\n\n    left: -5px;\n\n    cursor: nesw-resize;\n}\n\n.handle-se {\n    right: -5px;\n\n    bottom: -5px;\n\n    cursor: nwse-resize;\n}\n\n/* =====================================================\n   RESIZE BUTTON\n===================================================== */\n\n.devstyle-resize-button {\n    width: 100%;\n\n    height: 34px;\n\n    margin-top: 7px;\n\n    border: 1px solid var(--ds-border);\n\n    border-radius: 7px;\n\n    background: var(--ds-surface);\n\n    color: var(--ds-text);\n\n    cursor: pointer;\n\n    font-size: 10px;\n\n    font-weight: 600;\n}\n\n.devstyle-resize-button:hover {\n    background: var(--ds-surface-3);\n}\n\n.devstyle-resize-button.is-resizing {\n    background: var(--ds-accent);\n\n    border-color: var(--ds-accent);\n}\n/* =====================================================\n   DEVSTYLE - UNIVERSAL LAYOUT INSPECTOR\n   Visual DOM / Component Structure\n===================================================== */\n\n/* =====================================================\n   LAYOUT TOOLBAR\n===================================================== */\n\n.devstyle-layout-toolbar {\n    display: flex;\n\n    align-items: center;\n\n    justify-content: space-between;\n\n    gap: 8px;\n\n    width: 100%;\n\n    margin-bottom: 8px;\n\n    box-sizing: border-box;\n}\n\n.devstyle-layout-toolbar-info {\n    min-width: 0;\n\n    flex: 1;\n}\n\n.devstyle-layout-title {\n    color: var(--ds-text);\n\n    font-size: 10px;\n\n    font-weight: 600;\n\n    line-height: 1.2;\n}\n\n.devstyle-layout-subtitle {\n    margin-top: 3px;\n\n    color: var(--ds-text-4);\n\n    font-size: 8px;\n\n    line-height: 1.2;\n}\n\n/* =====================================================\n   SHOW / HIDE BUTTON\n===================================================== */\n\n.devstyle-layout-show-button {\n    display: flex;\n\n    align-items: center;\n\n    justify-content: center;\n\n    flex-shrink: 0;\n\n    width: 58px;\n\n    height: 28px;\n\n    padding: 0;\n\n    border: 1px solid var(--ds-border);\n\n    border-radius: 6px;\n\n    outline: none;\n\n    background: var(--ds-surface);\n\n    color: var(--ds-text);\n\n    cursor: pointer;\n\n    font-size: 9px;\n\n    font-weight: 600;\n\n    box-sizing: border-box;\n}\n\n.devstyle-layout-show-button:hover {\n    background: var(--ds-surface-3);\n}\n\n.devstyle-layout-show-button.is-active {\n    background: var(--ds-primary);\n\n    border-color: var(--ds-primary);\n\n    color: var(--ds-on-primary);\n}\n\n/* =====================================================\n   LAYOUT TREE CONTAINER\n===================================================== */\n\n.devstyle-layout-tree {\n    width: 100%;\n\n    max-height: 330px;\n\n    overflow-x: auto;\n\n    overflow-y: auto;\n\n    padding: 6px;\n\n    border: 1px solid var(--ds-border-subtle);\n\n    border-radius: 8px;\n\n    background: var(--ds-bg-2);\n\n    box-sizing: border-box;\n}\n\n/* =====================================================\n   TREE SCROLLBAR\n===================================================== */\n\n.devstyle-layout-tree::-webkit-scrollbar {\n    width: 5px;\n\n    height: 5px;\n}\n\n.devstyle-layout-tree::-webkit-scrollbar-track {\n    background: transparent;\n}\n\n.devstyle-layout-tree::-webkit-scrollbar-thumb {\n    background: var(--ds-surface-3);\n\n    border-radius: 10px;\n}\n\n.devstyle-layout-tree::-webkit-scrollbar-thumb:hover {\n    background: var(--ds-surface-3);\n}\n\n/* =====================================================\n   TREE NODE\n===================================================== */\n\n.devstyle-layout-tree-node {\n    position: relative;\n\n    min-width: 0;\n\n    box-sizing: border-box;\n}\n\n/* =====================================================\n   TREE ROW\n===================================================== */\n\n.devstyle-layout-tree-row {\n    position: relative;\n\n    display: flex;\n\n    align-items: center;\n\n    gap: 5px;\n\n    width: 100%;\n\n    min-width: 0;\n\n    min-height: 27px;\n\n    padding: 4px 6px;\n\n    border: 1px solid transparent;\n\n    border-radius: 5px;\n\n    background: transparent;\n\n    cursor: pointer;\n\n    box-sizing: border-box;\n\n    transition:\n        background 0.12s ease,\n        border-color 0.12s ease;\n}\n\n.devstyle-layout-tree-row:hover {\n    background: var(--ds-bg-2);\n\n    border-color: var(--ds-border);\n}\n\n/* =====================================================\n   ROOT NODE\n===================================================== */\n\n.devstyle-layout-tree-node[data-layout-depth=\"0\"] .devstyle-layout-tree-row {\n    min-height: 31px;\n\n    background: var(--ds-bg-2);\n\n    border-color: var(--ds-border);\n}\n\n.devstyle-layout-tree-node[data-layout-depth=\"0\"] .devstyle-layout-tree-row:hover {\n    background: var(--ds-surface);\n}\n\n/* =====================================================\n   TREE CONNECTOR\n===================================================== */\n\n.devstyle-layout-tree-children {\n    position: relative;\n\n    margin-left: 8px;\n}\n\n.devstyle-layout-tree-children::before {\n    content: \"\";\n\n    position: absolute;\n\n    top: 0;\n\n    bottom: 5px;\n\n    left: 7px;\n\n    width: 1px;\n\n    background: var(--ds-surface-2);\n}\n\n/* =====================================================\n   TREE ARROW\n===================================================== */\n\n.devstyle-layout-tree-arrow {\n    display: flex;\n\n    align-items: center;\n\n    justify-content: center;\n\n    flex-shrink: 0;\n\n    width: 10px;\n\n    height: 14px;\n\n    color: var(--ds-text-4);\n\n    font-size: 8px;\n\n    line-height: 1;\n}\n\n/* =====================================================\n   HTML TAG\n===================================================== */\n\n.devstyle-layout-tree-tag {\n    flex-shrink: 0;\n\n    color: var(--ds-text-3);\n\n    font-family: monospace;\n\n    font-size: 8px;\n\n    font-weight: 600;\n\n    line-height: 1;\n}\n\n/* =====================================================\n   ID / CLASS NAME\n===================================================== */\n\n.devstyle-layout-tree-name {\n    min-width: 0;\n\n    overflow: hidden;\n\n    color: var(--ds-text);\n\n    font-family: monospace;\n\n    font-size: 8px;\n\n    line-height: 1;\n\n    white-space: nowrap;\n\n    text-overflow: ellipsis;\n}\n\n/* =====================================================\n   LAYOUT TYPE\n===================================================== */\n\n.devstyle-layout-tree-type {\n    flex-shrink: 0;\n\n    margin-left: auto;\n\n    padding: 2px 5px;\n\n    border: 1px solid var(--ds-border-subtle);\n\n    border-radius: 4px;\n\n    background: var(--ds-bg-2);\n\n    color: var(--ds-text-4);\n\n    font-size: 7px;\n\n    line-height: 1;\n}\n\n/* =====================================================\n   ELEMENT SIZE\n===================================================== */\n\n.devstyle-layout-tree-size {\n    flex-shrink: 0;\n\n    min-width: 48px;\n\n    color: var(--ds-text-4);\n\n    font-family: monospace;\n\n    font-size: 7px;\n\n    line-height: 1;\n\n    text-align: right;\n}\n\n/* =====================================================\n   FLEX ELEMENT\n===================================================== */\n\n.devstyle-layout-tree-node[data-layout-depth] .devstyle-layout-tree-type {\n    white-space: nowrap;\n}\n\n/* =====================================================\n   DEEP ELEMENTS\n   Make smaller / quieter as hierarchy increases\n===================================================== */\n\n.devstyle-layout-tree-node[data-layout-depth=\"3\"] .devstyle-layout-tree-row,\n.devstyle-layout-tree-node[data-layout-depth=\"4\"] .devstyle-layout-tree-row,\n.devstyle-layout-tree-node[data-layout-depth=\"5\"] .devstyle-layout-tree-row,\n.devstyle-layout-tree-node[data-layout-depth=\"6\"] .devstyle-layout-tree-row {\n    min-height: 23px;\n\n    padding-top: 3px;\n\n    padding-bottom: 3px;\n}\n\n.devstyle-layout-tree-node[data-layout-depth=\"4\"] .devstyle-layout-tree-type,\n.devstyle-layout-tree-node[data-layout-depth=\"5\"] .devstyle-layout-tree-type,\n.devstyle-layout-tree-node[data-layout-depth=\"6\"] .devstyle-layout-tree-type {\n    display: none;\n}\n\n.devstyle-layout-tree-node[data-layout-depth=\"4\"] .devstyle-layout-tree-size,\n.devstyle-layout-tree-node[data-layout-depth=\"5\"] .devstyle-layout-tree-size,\n.devstyle-layout-tree-node[data-layout-depth=\"6\"] .devstyle-layout-tree-size {\n    display: none;\n}\n\n.devstyle-layout-tree-node[data-layout-depth=\"4\"] .devstyle-layout-tree-tag,\n.devstyle-layout-tree-node[data-layout-depth=\"5\"] .devstyle-layout-tree-tag,\n.devstyle-layout-tree-node[data-layout-depth=\"6\"] .devstyle-layout-tree-tag {\n    color: var(--ds-text-4);\n}\n\n/* =====================================================\n   FLEX CHILDREN\n===================================================== */\n\n.devstyle-layout-children-flex {\n    display: block;\n}\n\n/* =====================================================\n   GRID CHILDREN\n===================================================== */\n\n.devstyle-layout-children-grid {\n    display: block;\n}\n\n/* =====================================================\n   NORMAL / BLOCK CHILDREN\n===================================================== */\n\n.devstyle-layout-children-normal {\n    display: block;\n}\n\n/* =====================================================\n   FOOTER\n===================================================== */\n\n.devstyle-layout-footer {\n    display: flex;\n\n    align-items: center;\n\n    justify-content: space-between;\n\n    gap: 8px;\n\n    width: 100%;\n\n    margin-top: 6px;\n\n    padding: 0 2px;\n\n    color: var(--ds-text-4);\n\n    font-size: 7px;\n\n    line-height: 1.3;\n\n    box-sizing: border-box;\n}\n\n.devstyle-layout-footer span {\n    min-width: 0;\n}\n\n/* =====================================================\n   LAYOUT PAGE OVERLAY\n   Actual webpage visualization\n===================================================== */\n\n#devstyle-layout-overlay {\n    position: fixed;\n\n    top: 0;\n\n    left: 0;\n\n    width: 100vw;\n\n    height: 100vh;\n\n    z-index: 2147483644;\n\n    pointer-events: none;\n\n    overflow: hidden;\n}\n\n/* =====================================================\n   LAYOUT OVERLAY ELEMENT\n===================================================== */\n\n.devstyle-layout-overlay-element {\n    position: fixed;\n\n    box-sizing: border-box;\n\n    pointer-events: none;\n\n    border: 1px solid rgba(59, 130, 246, 0.55);\n\n    background: rgba(59, 130, 246, 0.025);\n}\n\n/* =====================================================\n   ROOT OVERLAY\n===================================================== */\n\n.devstyle-layout-overlay-element[data-depth=\"0\"] {\n    border-width: 3px;\n\n    border-color: rgba(59, 130, 246, 0.9);\n\n    background: rgba(59, 130, 246, 0.035);\n}\n\n/* =====================================================\n   SECOND LEVEL\n===================================================== */\n\n.devstyle-layout-overlay-element[data-depth=\"1\"] {\n    border-width: 2px;\n\n    border-color: rgba(59, 130, 246, 0.72);\n}\n\n/* =====================================================\n   THIRD LEVEL\n===================================================== */\n\n.devstyle-layout-overlay-element[data-depth=\"2\"] {\n    border-width: 1px;\n\n    border-color: rgba(59, 130, 246, 0.55);\n}\n\n/* =====================================================\n   DEEP ELEMENTS\n===================================================== */\n\n.devstyle-layout-overlay-element[data-depth=\"3\"],\n.devstyle-layout-overlay-element[data-depth=\"4\"],\n.devstyle-layout-overlay-element[data-depth=\"5\"],\n.devstyle-layout-overlay-element[data-depth=\"6\"] {\n    border-width: 1px;\n\n    border-color: rgba(59, 130, 246, 0.3);\n\n    background: transparent;\n}\n\n/* =====================================================\n   LAYOUT OVERLAY LABEL\n===================================================== */\n\n.devstyle-layout-overlay-label {\n    position: absolute;\n\n    top: -1px;\n\n    left: -1px;\n\n    display: flex;\n\n    align-items: center;\n\n    gap: 4px;\n\n    max-width: 100%;\n\n    height: 18px;\n\n    padding: 0 5px;\n\n    overflow: hidden;\n\n    border-radius: 3px 3px 3px 0;\n\n    background: rgba(24, 24, 27, 0.92);\n\n    color: var(--ds-text);\n\n    font-family: monospace;\n\n    font-size: 8px;\n\n    line-height: 18px;\n\n    white-space: nowrap;\n\n    text-overflow: ellipsis;\n}\n\n/* =====================================================\n   HIDE LABELS FOR DEEP ELEMENTS\n===================================================== */\n\n.devstyle-layout-overlay-element[data-depth=\"3\"] .devstyle-layout-overlay-label,\n.devstyle-layout-overlay-element[data-depth=\"4\"] .devstyle-layout-overlay-label,\n.devstyle-layout-overlay-element[data-depth=\"5\"] .devstyle-layout-overlay-label,\n.devstyle-layout-overlay-element[data-depth=\"6\"] .devstyle-layout-overlay-label {\n    display: none;\n}\n\n/* =====================================================\n   DIMENSION LABEL\n===================================================== */\n\n.devstyle-layout-overlay-size {\n    color: var(--ds-text-3);\n\n    font-size: 7px;\n}\n\n/* =====================================================\n   HOVERED LAYOUT ELEMENT\n===================================================== */\n\n.devstyle-layout-overlay-element.is-layout-hovered {\n    border: 2px solid var(--ds-primary);\n\n    background: rgba(var(--ds-contrast-rgb), 0.04);\n}\n\n/* =====================================================\n   SMALL ELEMENTS\n===================================================== */\n\n.devstyle-layout-overlay-element.is-layout-small {\n    background: transparent;\n}\n\n.devstyle-layout-overlay-element.is-layout-small .devstyle-layout-overlay-label {\n    display: none;\n}\n\n/* =====================================================\n   LAYOUT HIGHLIGHT\n===================================================== */\n\n#devstyle-layout-highlight {\n    position: fixed;\n\n    z-index: 2147483646;\n\n    pointer-events: none;\n\n    box-sizing: border-box;\n\n    border: 2px solid var(--ds-primary);\n\n    background: rgba(var(--ds-contrast-rgb), 0.06);\n}\n\n/* =====================================================\n   RESPONSIVE LAYOUT INSPECTOR\n===================================================== */\n\n@container (max-width: 339px) {\n    #devstyle-panel .devstyle-layout-tree {\n        max-height: 280px;\n\n        padding: 4px;\n    }\n\n    #devstyle-panel .devstyle-layout-tree-row {\n        min-height: 24px;\n\n        padding: 3px 5px;\n\n        gap: 4px;\n    }\n\n    #devstyle-panel .devstyle-layout-tree-tag,\n    #devstyle-panel .devstyle-layout-tree-name {\n        font-size: 7px;\n    }\n\n    #devstyle-panel .devstyle-layout-tree-type {\n        font-size: 6px;\n    }\n\n    #devstyle-panel .devstyle-layout-tree-size {\n        min-width: 40px;\n\n        font-size: 6px;\n    }\n\n    #devstyle-panel .devstyle-layout-title {\n        font-size: 9px;\n    }\n\n    #devstyle-panel .devstyle-layout-subtitle {\n        font-size: 7px;\n    }\n\n    #devstyle-panel .devstyle-layout-show-button {\n        width: 50px;\n\n        height: 25px;\n\n        font-size: 8px;\n    }\n\n    #devstyle-panel .devstyle-layout-footer {\n        font-size: 6px;\n    }\n}\n\n/* =====================================================\n   VERY SMALL PANEL\n===================================================== */\n\n@container (max-width: 289px) {\n    #devstyle-panel .devstyle-layout-tree {\n        max-height: 240px;\n    }\n\n    #devstyle-panel .devstyle-layout-tree-type,\n    #devstyle-panel .devstyle-layout-tree-size {\n        display: none;\n    }\n\n    #devstyle-panel .devstyle-layout-show-button {\n        width: 46px;\n\n        height: 23px;\n    }\n}\n\n/* =====================================================\n   HISTORY BAR (undo / redo / reset)\n===================================================== */\n\n.devstyle-history-bar {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    margin-bottom: 8px;\n}\n\n.devstyle-icon-button,\n.devstyle-text-button,\n.devstyle-copy-secondary {\n    height: 28px;\n    border: 1px solid var(--ds-border);\n    border-radius: 7px;\n    background: var(--ds-surface);\n    color: var(--ds-text);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n    line-height: 1;\n}\n\n.devstyle-icon-button {\n    width: 30px;\n    flex-shrink: 0;\n    font-size: 15px;\n}\n\n.devstyle-text-button {\n    flex-shrink: 0;\n    padding: 0 9px;\n}\n\n.devstyle-icon-button:hover:not(:disabled),\n.devstyle-text-button:hover:not(:disabled),\n.devstyle-copy-secondary:hover:not(:disabled) {\n    background: var(--ds-surface-3);\n}\n\n.devstyle-icon-button:disabled,\n.devstyle-text-button:disabled,\n.devstyle-copy-secondary:disabled {\n    opacity: 0.4;\n    cursor: default;\n}\n\n.devstyle-change-count {\n    flex: 1;\n    min-width: 0;\n    overflow: hidden;\n    color: var(--ds-text-3);\n    font-size: 10px;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n/* =====================================================\n   COPY ROW\n===================================================== */\n\n.devstyle-copy-row {\n    display: flex;\n    gap: 6px;\n}\n\n.devstyle-copy-row .devstyle-copy {\n    flex: 1;\n}\n\n.devstyle-copy-secondary {\n    height: 38px;\n    padding: 0 12px;\n    font-weight: 600;\n}\n\n/* =====================================================\n   CHANGES SECTION\n===================================================== */\n\n.devstyle-changes-badge:not(:empty) {\n    min-width: 16px;\n    padding: 1px 5px;\n    border-radius: 999px;\n    background: var(--ds-accent);\n    color: var(--ds-text);\n    font-size: 9px;\n    font-weight: 700;\n    text-align: center;\n}\n\n.devstyle-changes-list {\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n}\n\n.devstyle-change-row {\n    display: grid;\n    grid-template-columns: auto 1fr auto;\n    align-items: center;\n    gap: 8px;\n    padding: 6px 8px;\n    border-radius: 7px;\n    background: var(--ds-surface);\n    font-size: 11px;\n}\n\n.devstyle-change-prop {\n    color: var(--ds-info-text);\n    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n    font-size: 10px;\n}\n\n.devstyle-change-values {\n    min-width: 0;\n    overflow: hidden;\n    color: var(--ds-text-4);\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n.devstyle-change-old {\n    text-decoration: line-through;\n}\n\n.devstyle-change-new {\n    color: var(--ds-text);\n}\n\n.devstyle-change-reset {\n    width: 24px;\n    height: 24px;\n    border: none;\n    border-radius: 6px;\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n    font-size: 13px;\n}\n\n.devstyle-change-reset:hover {\n    background: var(--ds-surface-3);\n    color: var(--ds-text);\n}\n\n.devstyle-changes-empty {\n    padding: 8px;\n    color: var(--ds-text-4);\n    font-size: 11px;\n}\n\n.devstyle-changes-subtitle {\n    margin-top: 8px;\n    padding: 0 2px;\n    color: var(--ds-text-4);\n    font-size: 9px;\n    font-weight: 600;\n    letter-spacing: 0.06em;\n    text-transform: uppercase;\n}\n\n.devstyle-changed-element {\n    display: flex;\n    justify-content: space-between;\n    gap: 8px;\n    padding: 6px 8px;\n    border: 1px solid var(--ds-border-subtle);\n    border-radius: 7px;\n    background: transparent;\n    color: var(--ds-text-2);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n    text-align: left;\n}\n\n.devstyle-changed-element:hover {\n    border-color: var(--ds-border);\n    background: var(--ds-surface);\n}\n\n.devstyle-reset-all {\n    margin-top: 8px;\n    height: 30px;\n    border: 1px solid var(--ds-danger-border);\n    border-radius: 7px;\n    background: transparent;\n    color: var(--ds-danger-text);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n}\n\n.devstyle-reset-all:hover {\n    background: var(--ds-danger-bg);\n}\n\n/* =====================================================\n   LAYOUT TREE INDENT\n   (set here instead of inline style=\"\" so a strict\n   Content-Security-Policy can't block it)\n===================================================== */\n\n.devstyle-layout-tree-node[data-layout-depth=\"1\"] {\n    margin-left: 8px;\n}\n.devstyle-layout-tree-node[data-layout-depth=\"2\"] {\n    margin-left: 16px;\n}\n.devstyle-layout-tree-node[data-layout-depth=\"3\"] {\n    margin-left: 24px;\n}\n.devstyle-layout-tree-node[data-layout-depth=\"4\"] {\n    margin-left: 32px;\n}\n.devstyle-layout-tree-node[data-layout-depth=\"5\"] {\n    margin-left: 40px;\n}\n.devstyle-layout-tree-node[data-layout-depth=\"6\"] {\n    margin-left: 48px;\n}\n\n/* =====================================================\n   EXPORT FORMAT SWITCH\n===================================================== */\n\n.devstyle-export-formats {\n    display: flex;\n    gap: 2px;\n    margin-bottom: 6px;\n    padding: 2px;\n    border-radius: 8px;\n    background: var(--ds-surface);\n}\n\n.devstyle-export-formats button {\n    flex: 1;\n    height: 24px;\n    border: none;\n    border-radius: 6px;\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n    font-weight: 600;\n}\n\n.devstyle-export-formats button:hover {\n    color: var(--ds-text);\n}\n\n.devstyle-export-formats button.is-active {\n    background: var(--ds-surface-3);\n    color: var(--ds-text);\n}\n\n/* =====================================================\n   COLOR FIELD: EYEDROPPER, SWATCHES, INVALID\n===================================================== */\n\n.devstyle-eyedropper {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    width: 36px;\n    height: 36px;\n    flex-shrink: 0;\n    border: 1px solid var(--ds-border);\n    border-radius: 7px;\n    background: var(--ds-surface);\n    color: var(--ds-text-2);\n    cursor: pointer;\n}\n\n.devstyle-eyedropper:hover {\n    background: var(--ds-surface-3);\n    color: var(--ds-text);\n}\n\n.devstyle-field input[type=\"text\"].is-invalid {\n    border-color: var(--ds-danger);\n}\n\n.devstyle-swatches {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 5px;\n    margin-top: 7px;\n}\n\n.devstyle-swatches:empty {\n    display: none;\n}\n\n.devstyle-swatch {\n    width: 18px;\n    height: 18px;\n    padding: 0;\n    border: 1px solid rgba(var(--ds-contrast-rgb), 0.18);\n    border-radius: 50%;\n    background: var(--swatch);\n    cursor: pointer;\n}\n\n.devstyle-swatch:hover {\n    transform: scale(1.15);\n    border-color: var(--ds-primary);\n}\n\n/* =====================================================\n   CONTRAST CHECKER\n===================================================== */\n\n.devstyle-contrast {\n    margin: -2px 0 12px;\n    padding: 8px 10px;\n    border: 1px solid var(--ds-border-subtle);\n    border-radius: 8px;\n    background: var(--ds-bg-2);\n    font-size: 11px;\n}\n\n.devstyle-contrast:empty {\n    display: none;\n}\n\n.devstyle-contrast-row {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n}\n\n.devstyle-contrast-label {\n    color: var(--ds-text-3);\n}\n\n.devstyle-contrast-ratio {\n    flex: 1;\n    color: var(--ds-text);\n    font-weight: 700;\n    font-variant-numeric: tabular-nums;\n}\n\n.devstyle-contrast-badge {\n    padding: 2px 6px;\n    border-radius: 999px;\n    font-size: 10px;\n    font-weight: 700;\n}\n\n.devstyle-contrast-badge.is-pass {\n    background: var(--ds-success-bg);\n    color: var(--ds-success-text);\n}\n\n.devstyle-contrast-badge.is-fail {\n    background: var(--ds-danger-bg);\n    color: var(--ds-danger-text);\n}\n\n.devstyle-contrast-note {\n    display: flex;\n    align-items: center;\n    gap: 5px;\n    margin-top: 5px;\n    color: var(--ds-text-4);\n    font-size: 10px;\n}\n\n.devstyle-contrast-chip {\n    display: inline-block;\n    width: 10px;\n    height: 10px;\n    flex-shrink: 0;\n    border: 1px solid rgba(var(--ds-contrast-rgb), 0.2);\n    border-radius: 3px;\n    background: var(--swatch);\n}\n\n.devstyle-contrast-fix {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    width: 100%;\n    margin-top: 7px;\n    padding: 6px 8px;\n    border: 1px solid var(--ds-border);\n    border-radius: 7px;\n    background: var(--ds-surface);\n    color: var(--ds-text);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n}\n\n.devstyle-contrast-fix:hover {\n    background: var(--ds-surface-3);\n}\n\n/* =====================================================\n   SAVED CHANGES BANNER + TOAST\n===================================================== */\n\n#devstyle-saved-banner,\n#devstyle-toast {\n    position: fixed;\n    top: 16px;\n    left: 50%;\n    z-index: 2147483647;\n    transform: translateX(-50%);\n    box-sizing: border-box;\n    max-width: calc(100vw - 32px);\n    border: 1px solid var(--ds-border);\n    border-radius: 12px;\n    background: var(--ds-bg);\n    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);\n    color: var(--ds-text);\n    font-family: var(--ds-font);\n}\n\n#devstyle-saved-banner {\n    display: flex;\n    align-items: center;\n    gap: 16px;\n    padding: 12px 12px 12px 16px;\n}\n\n.devstyle-saved-text {\n    display: flex;\n    flex-direction: column;\n    gap: 2px;\n    font-size: 13px;\n}\n\n.devstyle-saved-text span {\n    color: var(--ds-text-3);\n    font-size: 11px;\n}\n\n.devstyle-saved-actions {\n    display: flex;\n    gap: 6px;\n}\n\n.devstyle-saved-actions button {\n    height: 30px;\n    padding: 0 12px;\n    border: 1px solid var(--ds-border);\n    border-radius: 7px;\n    background: var(--ds-surface);\n    color: var(--ds-text);\n    cursor: pointer;\n    font: inherit;\n    font-size: 12px;\n    font-weight: 600;\n}\n\n.devstyle-saved-actions button.is-primary {\n    border-color: var(--ds-primary);\n    background: var(--ds-primary);\n    color: var(--ds-on-primary);\n}\n\n.devstyle-saved-actions button.is-danger {\n    border-color: var(--ds-danger-border);\n    background: transparent;\n    color: var(--ds-danger-text);\n}\n\n#devstyle-toast {\n    padding: 10px 16px;\n    font-size: 12px;\n}\n\n.devstyle-changes-saved {\n    margin-top: 6px;\n    padding: 0 2px;\n    color: var(--ds-text-4);\n    font-size: 10px;\n}\n\n/* =====================================================\n   FONT PICKER\n===================================================== */\n\n.devstyle-font-picker {\n    position: relative;\n}\n\n.devstyle-font-picker input {\n    width: 100%;\n}\n\n.devstyle-font-list {\n    position: absolute;\n    top: calc(100% + 4px);\n    left: 0;\n    right: 0;\n    z-index: 10;\n    max-height: 260px;\n    overflow-y: auto;\n    padding: 4px;\n    border: 1px solid var(--ds-border);\n    border-radius: 8px;\n    background: var(--ds-bg);\n    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);\n    scrollbar-color: var(--ds-border) transparent;\n    scrollbar-width: thin;\n}\n\n.devstyle-font-list[hidden] {\n    display: none;\n}\n\n.devstyle-font-group {\n    padding: 8px 8px 4px;\n    color: var(--ds-text-4);\n    font-size: 9px;\n    font-weight: 700;\n    letter-spacing: 0.06em;\n    text-transform: uppercase;\n}\n\n.devstyle-font-option {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 8px;\n    padding: 7px 8px;\n    border-radius: 6px;\n    color: var(--ds-text);\n    cursor: pointer;\n}\n\n.devstyle-font-option:hover,\n.devstyle-font-option.is-active {\n    background: var(--ds-surface);\n}\n\n.devstyle-font-name {\n    overflow: hidden;\n    font-size: 15px;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n.devstyle-font-tag {\n    flex-shrink: 0;\n    padding: 1px 6px;\n    border-radius: 999px;\n    background: var(--ds-surface);\n    color: var(--ds-text-3);\n    font-size: 9px;\n}\n\n.devstyle-font-empty {\n    padding: 10px 8px;\n    color: var(--ds-text-4);\n    font-size: 11px;\n}\n\n.devstyle-font-actions {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    margin-top: 7px;\n    color: var(--ds-text-4);\n    font-size: 10px;\n}\n\n.devstyle-font-actions:empty {\n    display: none;\n}\n\n.devstyle-font-actions span {\n    flex: 1;\n}\n\n.devstyle-font-actions button {\n    height: 24px;\n    padding: 0 8px;\n    border: 1px solid var(--ds-border);\n    border-radius: 6px;\n    background: var(--ds-surface);\n    color: var(--ds-text);\n    cursor: pointer;\n    font: inherit;\n    font-size: 10px;\n}\n\n.devstyle-font-actions button:hover {\n    background: var(--ds-surface-3);\n}\n\n.devstyle-font-warning {\n    margin-top: 7px;\n    padding: 6px 8px;\n    border-radius: 6px;\n    background: var(--ds-warning-bg);\n    color: var(--ds-warning-text);\n    font-size: 10px;\n    line-height: 1.4;\n}\n\n.devstyle-font-warning[hidden] {\n    display: none;\n}\n\n.devstyle-font-more {\n    padding: 8px;\n    color: var(--ds-text-4);\n    font-size: 10px;\n    text-align: center;\n}\n\n/* =====================================================\n   STATE BAR (Normal / :hover / :focus / :active)\n===================================================== */\n\n.devstyle-state-bar {\n    display: flex;\n    gap: 2px;\n    margin: 10px 10px 0;\n    padding: 2px;\n    border-radius: 8px;\n    background: var(--ds-surface);\n}\n\n.devstyle-state-bar button {\n    position: relative;\n    flex: 1;\n    height: 26px;\n    border: none;\n    border-radius: 6px;\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n    font-weight: 600;\n}\n\n.devstyle-state-bar button:hover {\n    color: var(--ds-text);\n}\n\n.devstyle-state-bar button.is-active {\n    background: var(--ds-surface-3);\n    color: var(--ds-text);\n}\n\n/* A dot marks states that have changes on this element. */\n.devstyle-state-dot {\n    display: none;\n    position: absolute;\n    top: 4px;\n    right: 6px;\n    width: 5px;\n    height: 5px;\n    border-radius: 50%;\n    background: var(--ds-accent);\n}\n\n.devstyle-state-bar button.has-changes .devstyle-state-dot {\n    display: block;\n}\n\n.devstyle-state-note {\n    margin: 6px 10px 0;\n    padding: 6px 8px;\n    border-radius: 6px;\n    background: var(--ds-info-bg);\n    color: var(--ds-info-text);\n    font-size: 10px;\n    line-height: 1.4;\n}\n\n.devstyle-state-note[hidden] {\n    display: none;\n}\n\n/* Blue outline while editing a state, so it's clear edits\n   don't go to the normal look. */\n#devstyle-panel.devstyle-editing-state {\n    border-color: var(--ds-accent);\n}\n\n.devstyle-change-state {\n    margin-left: 3px;\n    padding: 0 4px;\n    border-radius: 4px;\n    background: var(--ds-info-bg);\n    color: var(--ds-info-text);\n}\n\n/* =====================================================\n   SHADOW BUILDER\n===================================================== */\n\n.devstyle-shadow-presets {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 6px;\n}\n\n.devstyle-shadow-preset {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 8px;\n    padding: 12px 4px 7px;\n    border: 1px solid var(--ds-border);\n    border-radius: 8px;\n    /* Light tile, like a page, so the sample shadows are visible. */\n    background: linear-gradient(var(--ds-surface) 0 62%, var(--ds-surface) 62% 100%);\n    color: var(--ds-text-2);\n    cursor: pointer;\n    font: inherit;\n    font-size: 10px;\n}\n\n.devstyle-shadow-preset:hover {\n    border-color: var(--ds-border-strong);\n}\n\n/* Light tile so dark shadows are visible on the dark panel. */\n.devstyle-shadow-sample {\n    width: 34px;\n    height: 18px;\n    margin-bottom: 4px;\n    border-radius: 5px;\n    background: var(--ds-primary);\n}\n\n.devstyle-shadow-layers {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n    margin-top: 10px;\n}\n\n.devstyle-shadow-empty {\n    padding: 8px;\n    color: var(--ds-text-4);\n    font-size: 11px;\n}\n\n.devstyle-shadow-layer {\n    padding: 8px 10px 10px;\n    border: 1px solid var(--ds-border-subtle);\n    border-radius: 8px;\n    background: var(--ds-bg-2);\n}\n\n.devstyle-shadow-layer-head {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    margin-bottom: 6px;\n    color: var(--ds-text-3);\n    font-size: 10px;\n    font-weight: 700;\n    letter-spacing: 0.04em;\n    text-transform: uppercase;\n}\n\n.devstyle-shadow-layer-head > span {\n    flex: 1;\n}\n\n#devstyle-panel .devstyle-shadow-inset {\n    display: flex;\n    align-items: center;\n    gap: 4px;\n    margin: 0;\n    color: var(--ds-text-2);\n    font-weight: 500;\n    letter-spacing: 0;\n    text-transform: none;\n    cursor: pointer;\n}\n\n.devstyle-shadow-layer-head button {\n    width: 22px;\n    height: 22px;\n    border: none;\n    border-radius: 6px;\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n    font-size: 15px;\n}\n\n.devstyle-shadow-layer-head button:hover {\n    background: var(--ds-surface-3);\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-shadow-slider {\n    display: grid;\n    grid-template-columns: 42px 1fr 52px;\n    align-items: center;\n    gap: 8px;\n    margin: 0;\n    color: var(--ds-text-3);\n    font-size: 10px;\n}\n\n#devstyle-panel .devstyle-shadow-slider input[type=\"number\"] {\n    width: 52px;\n    height: 26px;\n    padding: 0 6px;\n    font-size: 11px;\n}\n\n.devstyle-shadow-slider input[type=\"range\"],\n.devstyle-shadow-color-row input[type=\"range\"] {\n    width: 100%;\n    accent-color: var(--ds-accent);\n}\n\n.devstyle-shadow-color-row {\n    display: grid;\n    grid-template-columns: 36px 1fr 36px;\n    align-items: center;\n    gap: 8px;\n    margin-top: 6px;\n    color: var(--ds-text-3);\n    font-size: 10px;\n    text-align: right;\n}\n\n#devstyle-panel .devstyle-shadow-color-row input[type=\"color\"] {\n    width: 36px;\n    height: 26px;\n}\n\n.devstyle-shadow-add {\n    width: 100%;\n    height: 30px;\n    margin-top: 8px;\n    border: 1px dashed var(--ds-border);\n    border-radius: 8px;\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n}\n\n.devstyle-shadow-add:hover:not(:disabled) {\n    border-color: var(--ds-border-strong);\n    color: var(--ds-text);\n}\n\n.devstyle-shadow-add:disabled {\n    opacity: 0.4;\n    cursor: default;\n}\n\n/* =====================================================\n   MEASURE TOOL\n===================================================== */\n\n#devstyle-measure {\n    position: fixed;\n    inset: 0;\n    z-index: 2147483646;\n    pointer-events: none;\n    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\n#devstyle-measure > * {\n    position: absolute;\n    box-sizing: border-box;\n}\n\n.devstyle-measure-selected {\n    outline: 1px solid var(--ds-accent);\n}\n\n.devstyle-measure-target {\n    outline: 1px dashed #f43f5e;\n}\n\n.devstyle-measure-line {\n    background: #f43f5e;\n}\n\n.devstyle-measure-line.is-horizontal {\n    height: 1px;\n}\n\n.devstyle-measure-line.is-vertical {\n    width: 1px;\n}\n\n/* End caps */\n.devstyle-measure-line::before,\n.devstyle-measure-line::after {\n    content: \"\";\n    position: absolute;\n    background: #f43f5e;\n}\n\n.devstyle-measure-line.is-horizontal::before,\n.devstyle-measure-line.is-horizontal::after {\n    top: -3px;\n    width: 1px;\n    height: 7px;\n}\n\n.devstyle-measure-line.is-horizontal::before {\n    left: 0;\n}\n.devstyle-measure-line.is-horizontal::after {\n    right: 0;\n}\n\n.devstyle-measure-line.is-vertical::before,\n.devstyle-measure-line.is-vertical::after {\n    left: -3px;\n    width: 7px;\n    height: 1px;\n}\n\n.devstyle-measure-line.is-vertical::before {\n    top: 0;\n}\n.devstyle-measure-line.is-vertical::after {\n    bottom: 0;\n}\n\n.devstyle-measure-label {\n    transform: translate(-50%, -50%);\n    padding: 2px 5px;\n    border-radius: 4px;\n    background: #f43f5e;\n    color: var(--ds-text);\n    font-size: 10px;\n    font-weight: 600;\n    line-height: 1.3;\n    white-space: nowrap;\n}\n\n.devstyle-measure-label.is-margin {\n    background: #c2410c;\n}\n\n.devstyle-measure-label.is-padding {\n    background: #15803d;\n}\n\n.devstyle-measure-label.is-size {\n    background: var(--ds-accent);\n}\n\n/* Padding / margin areas drawn as thick translucent borders. */\n.devstyle-measure-margin {\n    border-style: solid;\n    border-color: rgba(249, 115, 22, 0.25);\n}\n\n.devstyle-measure-padding {\n    border-style: solid;\n    border-color: rgba(34, 197, 94, 0.25);\n}\n\n#devstyle-measure.is-pinned .devstyle-measure-target {\n    outline-style: solid;\n}\n\n/* Dashed guides extend the selected element's edges in diagonal measurements. */\n.devstyle-measure-line.is-guide {\n    background: transparent;\n}\n\n.devstyle-measure-line.is-guide.is-horizontal {\n    border-top: 1px dashed rgba(244, 63, 94, 0.7);\n}\n\n.devstyle-measure-line.is-guide.is-vertical {\n    border-left: 1px dashed rgba(244, 63, 94, 0.7);\n}\n\n.devstyle-measure-line.is-guide::before,\n.devstyle-measure-line.is-guide::after {\n    display: none;\n}\n\n/* =====================================================\n   DEVSTYLE DESIGN SYSTEM\n   Loaded after content.css. Defines the theme tokens and\n   the panel's look: calm, dense and precise, like pro\n   design tools. Flat sections with hairline dividers,\n   28px controls, borders that appear on hover, one accent.\n===================================================== */\n\n/* ---------- Tokens: dark (default) ---------- */\n\n:host {\n    /* Segoe UI on Windows, SF on Mac. \"Inter\" is left out on purpose:\n       some Windows installs render it as italic. */\n    --ds-font: \"Segoe UI\", system-ui, -apple-system, Roboto, \"Helvetica Neue\", Arial, sans-serif;\n    --ds-mono: ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace;\n\n    --ds-bg: #1e1e21;\n    --ds-bg-2: #18181b;\n    --ds-surface: #2a2a2e;\n    --ds-surface-2: #313136;\n    --ds-surface-3: #3a3a40;\n    --ds-border-subtle: #2a2a2e;\n    --ds-border: #38383e;\n    --ds-border-strong: #4b4b52;\n\n    --ds-text: #f1f1f3;\n    --ds-text-2: #d2d2d7;\n    --ds-text-3: #a2a2ab;\n    --ds-text-4: #75757e;\n\n    --ds-primary: #f1f1f3;\n    --ds-primary-hover: #ffffff;\n    --ds-on-primary: #111114;\n\n    --ds-accent: #7c80ff;\n    --ds-accent-text: #a5a8ff;\n    --ds-accent-soft: rgba(124, 128, 255, 0.16);\n    --ds-accent-gradient: linear-gradient(135deg, #7dd3fc 0%, #818cf8 50%, #c084fc 100%);\n\n    --ds-info-bg: #1c2346;\n    --ds-info-text: #aab6ff;\n    --ds-danger: #ef4444;\n    --ds-danger-bg: #36161a;\n    --ds-danger-text: #ff9e9e;\n    --ds-danger-border: #6a2429;\n    --ds-success-bg: #11301f;\n    --ds-success-text: #7fe0a8;\n    --ds-warning-bg: #36280c;\n    --ds-warning-text: #f5c86a;\n\n    --ds-contrast-rgb: 255, 255, 255;\n\n    --ds-radius-sm: 5px;\n    --ds-radius: 7px;\n    --ds-radius-lg: 12px;\n\n    --ds-shadow:\n        0 0 0 1px rgba(0, 0, 0, 0.45), 0 24px 64px rgba(0, 0, 0, 0.5), 0 6px 16px rgba(0, 0, 0, 0.3);\n    --ds-shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.35);\n\n    --ds-ease: cubic-bezier(0.2, 0, 0, 1);\n\n    color-scheme: dark;\n}\n\n/* ---------- Tokens: light ---------- */\n\n:host([data-theme=\"light\"]) {\n    --ds-bg: #ffffff;\n    --ds-bg-2: #f7f7f8;\n    --ds-surface: #f1f1f3;\n    --ds-surface-2: #e9e9ec;\n    --ds-surface-3: #e0e0e4;\n    --ds-border-subtle: #ececef;\n    --ds-border: #e0e0e5;\n    --ds-border-strong: #c7c7ce;\n\n    --ds-text: #141417;\n    --ds-text-2: #393940;\n    --ds-text-3: #66666f;\n    --ds-text-4: #92929b;\n\n    --ds-primary: #141417;\n    --ds-primary-hover: #2b2b30;\n    --ds-on-primary: #ffffff;\n\n    --ds-accent: #5558f2;\n    --ds-accent-text: #4447d9;\n    --ds-accent-soft: rgba(85, 88, 242, 0.12);\n\n    --ds-info-bg: #eef0ff;\n    --ds-info-text: #3b42c2;\n    --ds-danger-bg: #fff1f1;\n    --ds-danger-text: #c0262d;\n    --ds-danger-border: #f4c4c6;\n    --ds-success-bg: #ebfaf1;\n    --ds-success-text: #13784a;\n    --ds-warning-bg: #fff6e3;\n    --ds-warning-text: #956000;\n\n    --ds-contrast-rgb: 0, 0, 0;\n\n    --ds-shadow:\n        0 0 0 1px rgba(16, 16, 24, 0.08), 0 24px 60px rgba(16, 16, 24, 0.16),\n        0 6px 16px rgba(16, 16, 24, 0.08);\n    --ds-shadow-pop: 0 10px 30px rgba(16, 16, 24, 0.14), 0 0 0 1px rgba(16, 16, 24, 0.08);\n\n    color-scheme: light;\n}\n\n/* =====================================================\n   PANEL\n===================================================== */\n\n#devstyle-panel {\n    border: none;\n    border-radius: var(--ds-radius-lg);\n    background: var(--ds-bg);\n    box-shadow: var(--ds-shadow);\n    color: var(--ds-text);\n    font-family: var(--ds-font);\n    font-size: 12px;\n    font-style: normal;\n    -webkit-font-smoothing: antialiased;\n    letter-spacing: -0.003em;\n    animation: ds-panel-in 0.22s var(--ds-ease);\n}\n\n#devstyle-panel.devstyle-editing-state {\n    box-shadow:\n        0 0 0 1.5px var(--ds-accent),\n        var(--ds-shadow);\n}\n\n#devstyle-panel button,\n#devstyle-panel input,\n#devstyle-panel select {\n    font-family: inherit;\n}\n\n#devstyle-panel :focus-visible {\n    outline: 2px solid var(--ds-accent);\n    outline-offset: 1px;\n}\n\n/* =====================================================\n   HEADER\n===================================================== */\n\n#devstyle-panel .devstyle-header {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    min-height: 46px;\n    padding: 0 8px 0 12px;\n    border-bottom: 1px solid var(--ds-border-subtle);\n    background: var(--ds-bg);\n    cursor: grab;\n}\n\n#devstyle-panel .devstyle-header:active {\n    cursor: grabbing;\n}\n\n#devstyle-panel .devstyle-brand {\n    display: flex;\n    flex-shrink: 0;\n    align-items: center;\n    gap: 7px;\n    margin: 0;\n    font-size: 13px;\n    font-weight: 650;\n    letter-spacing: -0.01em;\n}\n\n#devstyle-panel .devstyle-logo {\n    display: block;\n    flex-shrink: 0;\n    border-radius: 6px;\n}\n\n#devstyle-panel .devstyle-selected-element {\n    flex: 1;\n    min-width: 0;\n    margin: 0;\n}\n\n.devstyle-chip {\n    /* Inline text (not flex) so it reads as one name: \"h1#title\". */\n    display: inline-block;\n    max-width: 100%;\n    overflow: hidden;\n    box-sizing: border-box;\n    text-overflow: ellipsis;\n    vertical-align: middle;\n    padding: 3px 7px;\n    border-radius: var(--ds-radius-sm);\n    background: var(--ds-surface);\n    font-family: var(--ds-mono);\n    font-size: 11px;\n    line-height: 1.3;\n    white-space: nowrap;\n}\n\n.devstyle-chip-tag {\n    color: var(--ds-accent-text);\n    font-weight: 600;\n}\n\n.devstyle-chip-meta {\n    color: var(--ds-text-3);\n}\n\n#devstyle-panel .devstyle-header-actions {\n    display: flex;\n    flex-shrink: 0;\n    gap: 2px;\n}\n\n#devstyle-panel .devstyle-header-button {\n    display: grid;\n    place-items: center;\n    width: 28px;\n    min-width: 28px;\n    height: 28px;\n    padding: 0;\n    border: none;\n    border-radius: var(--ds-radius);\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n    transition:\n        background 0.12s,\n        color 0.12s;\n}\n\n#devstyle-panel .devstyle-header-button:hover {\n    background: var(--ds-surface);\n    color: var(--ds-text);\n}\n\n/* =====================================================\n   SEGMENTED CONTROLS (state bar, export format)\n===================================================== */\n\n#devstyle-panel .devstyle-state-bar,\n#devstyle-panel .devstyle-export-formats {\n    display: flex;\n    gap: 2px;\n    padding: 2px;\n    border-radius: var(--ds-radius);\n    background: var(--ds-surface);\n}\n\n#devstyle-panel .devstyle-state-bar {\n    margin: 10px 12px 0;\n}\n\n#devstyle-panel .devstyle-state-bar button,\n#devstyle-panel .devstyle-export-formats button {\n    height: 24px;\n    border: none;\n    border-radius: var(--ds-radius-sm);\n    background: transparent;\n    color: var(--ds-text-3);\n    font-size: 11px;\n    font-weight: 550;\n    transition:\n        background 0.14s var(--ds-ease),\n        color 0.14s;\n}\n\n#devstyle-panel .devstyle-state-bar button:hover,\n#devstyle-panel .devstyle-export-formats button:hover {\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-state-bar button.is-active,\n#devstyle-panel .devstyle-export-formats button.is-active {\n    background: var(--ds-bg);\n    box-shadow:\n        0 1px 2px rgba(0, 0, 0, 0.18),\n        0 0 0 1px rgba(var(--ds-contrast-rgb), 0.06);\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-state-dot {\n    top: 5px;\n    right: 6px;\n    background: var(--ds-accent);\n}\n\n#devstyle-panel .devstyle-state-note {\n    margin: 8px 12px 0;\n    border-radius: var(--ds-radius);\n    background: var(--ds-accent-soft);\n    color: var(--ds-accent-text);\n    font-size: 11px;\n}\n\n/* =====================================================\n   SEARCH\n===================================================== */\n\n#devstyle-panel .devstyle-search-wrap {\n    position: relative;\n    margin: 10px 12px 6px;\n    padding: 0;\n    border: none;\n    background: none;\n}\n\n#devstyle-panel .devstyle-search-icon {\n    position: absolute;\n    top: 50%;\n    left: 9px;\n    display: flex;\n    transform: translateY(-50%);\n    color: var(--ds-text-4);\n    pointer-events: none;\n}\n\n#devstyle-panel #devstyle-search-input {\n    width: 100%;\n    height: 30px;\n    padding: 0 10px 0 30px;\n    border: 1px solid transparent;\n    border-radius: var(--ds-radius);\n    background: var(--ds-surface);\n    color: var(--ds-text);\n    font-size: 12px;\n    box-sizing: border-box;\n    transition:\n        border-color 0.12s,\n        background 0.12s;\n}\n\n#devstyle-panel #devstyle-search-input::placeholder {\n    color: var(--ds-text-4);\n}\n\n#devstyle-panel #devstyle-search-input:hover {\n    border-color: var(--ds-border);\n}\n\n#devstyle-panel #devstyle-search-input:focus {\n    border-color: var(--ds-accent);\n    background: var(--ds-bg);\n    outline: none;\n    box-shadow: 0 0 0 3px var(--ds-accent-soft);\n}\n\n/* =====================================================\n   SECTIONS (flat, hairline dividers)\n===================================================== */\n\n#devstyle-panel .devstyle-content {\n    padding: 0 0 8px;\n    background: var(--ds-bg);\n    scrollbar-color: var(--ds-border) transparent;\n    scrollbar-width: thin;\n}\n\n#devstyle-panel .devstyle-category {\n    margin: 0;\n    border: none;\n    border-bottom: 1px solid var(--ds-border-subtle);\n    border-radius: 0;\n    background: transparent;\n    box-shadow: none;\n    overflow: visible;\n}\n\n#devstyle-panel .devstyle-category-header {\n    position: sticky;\n    top: 0;\n    z-index: 2;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    width: 100%;\n    height: 38px;\n    min-height: 38px;\n    margin: 0;\n    padding: 0 12px;\n    border: none;\n    border-radius: 0;\n    background: var(--ds-bg);\n    color: var(--ds-text);\n    cursor: pointer;\n    font-size: 12px;\n    font-weight: 600;\n    text-align: left;\n}\n\n#devstyle-panel .devstyle-category-header:hover {\n    background: var(--ds-bg);\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-category-header:hover .devstyle-arrow {\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-category-left {\n    gap: 9px;\n    font-size: 12px;\n    font-weight: 600;\n}\n\n#devstyle-panel .devstyle-category-icon {\n    display: grid;\n    place-items: center;\n    width: 16px;\n    min-width: 16px;\n    height: 16px;\n    margin: 0;\n    padding: 0;\n    border: none;\n    border-radius: 0;\n    background: none;\n    color: var(--ds-text-3);\n    font-size: 0;\n}\n\n#devstyle-panel .devstyle-category.is-open .devstyle-category-icon {\n    color: var(--ds-accent-text);\n}\n\n#devstyle-panel .devstyle-arrow {\n    display: grid;\n    place-items: center;\n    width: 20px;\n    height: 20px;\n    color: var(--ds-text-4);\n    font-size: 0;\n    transition:\n        transform 0.18s var(--ds-ease),\n        color 0.12s;\n}\n\n#devstyle-panel .devstyle-category.is-open .devstyle-arrow {\n    transform: rotate(180deg);\n}\n\n/* Section body: a 2-column grid. Number fields sit side by\n   side (Width | Height); everything else spans the row. */\n#devstyle-panel .devstyle-category-content {\n    grid-template-columns: 1fr 1fr;\n    column-gap: 8px;\n    row-gap: 10px;\n    padding: 2px 12px 14px;\n    border: none;\n    background: transparent;\n    animation: ds-reveal 0.18s var(--ds-ease);\n}\n\n#devstyle-panel .devstyle-category-content > * {\n    grid-column: 1 / -1;\n    min-width: 0;\n}\n\n#devstyle-panel\n    .devstyle-category-content\n    > .devstyle-field:has(> .devstyle-input-row > .devstyle-unit) {\n    grid-column: span 1;\n}\n\n#devstyle-panel.devstyle-compact .devstyle-category.is-open .devstyle-category-content {\n    display: grid;\n}\n\n/* Sticky \"current section\" highlight from the scroll tracker */\n#devstyle-panel .devstyle-category.active-sticky .devstyle-category-header {\n    box-shadow: 0 1px 0 var(--ds-border-subtle);\n}\n\n/* =====================================================\n   FIELDS\n===================================================== */\n\n#devstyle-panel .devstyle-field {\n    margin: 0;\n}\n\n#devstyle-panel .devstyle-field label {\n    display: block;\n    margin: 0 0 5px;\n    color: var(--ds-text-3);\n    font-size: 11px;\n    font-weight: 500;\n    letter-spacing: 0;\n}\n\n#devstyle-panel .devstyle-field input[type=\"text\"],\n#devstyle-panel .devstyle-field input[type=\"number\"],\n#devstyle-panel .devstyle-field select,\n#devstyle-panel .devstyle-font-picker input {\n    height: 28px;\n    min-height: 28px;\n    padding: 0 8px;\n    border: 1px solid transparent;\n    border-radius: var(--ds-radius);\n    background: var(--ds-surface);\n    color: var(--ds-text);\n    font-size: 12px;\n    font-variant-numeric: tabular-nums;\n    box-shadow: none;\n    box-sizing: border-box;\n    transition:\n        border-color 0.12s,\n        background 0.12s,\n        box-shadow 0.12s;\n}\n\n#devstyle-panel .devstyle-field input[type=\"text\"]:hover,\n#devstyle-panel .devstyle-field input[type=\"number\"]:hover,\n#devstyle-panel .devstyle-field select:hover,\n#devstyle-panel .devstyle-font-picker input:hover {\n    border-color: var(--ds-border);\n}\n\n#devstyle-panel .devstyle-field input[type=\"text\"]:focus,\n#devstyle-panel .devstyle-field input[type=\"number\"]:focus,\n#devstyle-panel .devstyle-field select:focus,\n#devstyle-panel .devstyle-font-picker input:focus {\n    border-color: var(--ds-accent);\n    background: var(--ds-bg);\n    outline: none;\n    box-shadow: 0 0 0 3px var(--ds-accent-soft);\n}\n\n#devstyle-panel .devstyle-field select {\n    padding-right: 26px;\n    appearance: none;\n    cursor: pointer;\n    /* Chevron drawn with gradients: a data: image would be\n       blocked by a strict Content-Security-Policy (img-src). */\n    background-image:\n        linear-gradient(45deg, transparent 50%, var(--ds-text-4) 50%),\n        linear-gradient(135deg, var(--ds-text-4) 50%, transparent 50%);\n    background-position:\n        calc(100% - 13px) 55%,\n        calc(100% - 9px) 55%;\n    background-size: 4px 4px;\n    background-repeat: no-repeat;\n}\n\n#devstyle-panel .devstyle-field select option {\n    background: var(--ds-bg);\n    color: var(--ds-text);\n}\n\n/* Unit inside the field (240 px), not a separate box */\n#devstyle-panel .devstyle-input-row {\n    position: relative;\n    gap: 6px;\n}\n\n#devstyle-panel .devstyle-input-row:has(> .devstyle-unit) input[type=\"number\"] {\n    width: 100%;\n    padding-right: 26px;\n}\n\n#devstyle-panel .devstyle-unit {\n    position: absolute;\n    top: 50%;\n    right: 8px;\n    width: auto;\n    min-width: 0;\n    height: auto;\n    padding: 0;\n    border: none;\n    background: none;\n    color: var(--ds-text-4);\n    font-size: 10.5px;\n    transform: translateY(-50%);\n    pointer-events: none;\n}\n\n/* Drag a number field's label to change its value */\n#devstyle-panel .devstyle-field.is-scrubbable > label {\n    cursor: ew-resize;\n    user-select: none;\n}\n\n#devstyle-panel .devstyle-field.is-scrubbable > label:hover {\n    color: var(--ds-text);\n}\n\n#devstyle-panel.is-scrubbing,\n#devstyle-panel.is-scrubbing * {\n    cursor: ew-resize !important;\n}\n\n/* Color field */\n#devstyle-panel .devstyle-field input[type=\"color\"] {\n    width: 28px;\n    min-width: 28px;\n    height: 28px;\n    padding: 3px;\n    border: 1px solid var(--ds-border);\n    border-radius: var(--ds-radius);\n    background: var(--ds-surface);\n}\n\n#devstyle-panel .devstyle-eyedropper {\n    width: 28px;\n    height: 28px;\n    border: none;\n    border-radius: var(--ds-radius);\n    background: transparent;\n    color: var(--ds-text-3);\n}\n\n#devstyle-panel .devstyle-eyedropper:hover {\n    background: var(--ds-surface);\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-swatch {\n    width: 16px;\n    height: 16px;\n    border: 1px solid rgba(var(--ds-contrast-rgb), 0.16);\n    transition: transform 0.12s var(--ds-ease);\n}\n\n/* Option buttons inside flex/grid/box sections */\n#devstyle-panel .devstyle-category-content button:not(.devstyle-header-button) {\n    transition:\n        background 0.12s,\n        border-color 0.12s,\n        color 0.12s,\n        transform 0.08s;\n}\n\n#devstyle-panel button:active:not(:disabled) {\n    transform: scale(0.97);\n}\n\n/* =====================================================\n   FOOTER\n===================================================== */\n\n#devstyle-panel .devstyle-footer {\n    padding: 10px 12px 10px;\n    border-top: 1px solid var(--ds-border-subtle);\n    background: var(--ds-bg);\n}\n\n#devstyle-panel .devstyle-history-bar {\n    gap: 2px;\n    margin-bottom: 8px;\n}\n\n#devstyle-panel .devstyle-icon-button {\n    display: grid;\n    place-items: center;\n    width: 28px;\n    height: 28px;\n    border: none;\n    border-radius: var(--ds-radius);\n    background: transparent;\n    color: var(--ds-text-2);\n}\n\n#devstyle-panel .devstyle-icon-button:hover:not(:disabled) {\n    background: var(--ds-surface);\n}\n\n#devstyle-panel .devstyle-change-count {\n    padding-left: 6px;\n    color: var(--ds-text-3);\n    font-size: 11px;\n}\n\n#devstyle-panel .devstyle-text-button {\n    display: inline-flex;\n    align-items: center;\n    gap: 5px;\n    height: 28px;\n    padding: 0 9px;\n    border: none;\n    border-radius: var(--ds-radius);\n    background: transparent;\n    color: var(--ds-text-2);\n    font-size: 11px;\n    font-weight: 550;\n}\n\n#devstyle-panel .devstyle-text-button:hover:not(:disabled) {\n    background: var(--ds-surface);\n}\n\n#devstyle-panel .devstyle-export-formats {\n    margin-bottom: 8px;\n}\n\n#devstyle-panel .devstyle-copy-row {\n    gap: 6px;\n}\n\n#devstyle-panel .devstyle-copy {\n    height: 32px;\n    border-radius: var(--ds-radius);\n    background: var(--ds-primary);\n    color: var(--ds-on-primary);\n    font-size: 12px;\n    font-weight: 600;\n    letter-spacing: -0.005em;\n    transition:\n        background 0.12s,\n        transform 0.08s;\n}\n\n#devstyle-panel .devstyle-copy:hover {\n    background: var(--ds-primary-hover);\n}\n\n#devstyle-panel .devstyle-copy-secondary {\n    height: 32px;\n    padding: 0 12px;\n    border: 1px solid var(--ds-border);\n    border-radius: var(--ds-radius);\n    background: transparent;\n    color: var(--ds-text);\n    font-size: 12px;\n    font-weight: 550;\n}\n\n/* Copy confirmation */\n#devstyle-panel .devstyle-copy.is-done,\n#devstyle-panel .devstyle-copy-secondary.is-done {\n    background: #16a34a;\n    border-color: #16a34a;\n    color: #ffffff;\n}\n\n#devstyle-panel .devstyle-status {\n    margin-top: 7px;\n    color: var(--ds-text-4);\n    font-size: 10.5px;\n}\n\n/* =====================================================\n   CHANGES / CONTRAST / SHADOW details on the new tokens\n===================================================== */\n\n#devstyle-panel .devstyle-change-row {\n    border-radius: var(--ds-radius);\n    background: var(--ds-surface);\n}\n\n#devstyle-panel .devstyle-change-prop {\n    color: var(--ds-accent-text);\n    font-family: var(--ds-mono);\n}\n\n#devstyle-panel .devstyle-changes-badge:not(:empty) {\n    background: var(--ds-accent);\n}\n\n#devstyle-panel .devstyle-contrast,\n#devstyle-panel .devstyle-shadow-layer {\n    border: 1px solid var(--ds-border-subtle);\n    border-radius: var(--ds-radius);\n    background: var(--ds-bg-2);\n}\n\n#devstyle-panel .devstyle-shadow-slider input[type=\"range\"],\n#devstyle-panel .devstyle-shadow-color-row input[type=\"range\"] {\n    accent-color: var(--ds-accent);\n}\n\n#devstyle-panel .devstyle-font-list {\n    border: none;\n    border-radius: var(--ds-radius-lg);\n    background: var(--ds-bg);\n    box-shadow: var(--ds-shadow-pop);\n}\n\n#devstyle-panel .devstyle-font-option.is-active,\n#devstyle-panel .devstyle-font-option:hover {\n    background: var(--ds-accent-soft);\n}\n\n/* =====================================================\n   INSPECT MODE: badge + hovered element label\n===================================================== */\n\n#devstyle-highlight {\n    border: 1.5px solid var(--ds-accent);\n    border-radius: 2px;\n    background: var(--ds-accent-soft);\n    transition:\n        left 0.06s linear,\n        top 0.06s linear,\n        width 0.06s linear,\n        height 0.06s linear;\n}\n\n#devstyle-highlight-label {\n    position: absolute;\n    bottom: 100%;\n    left: -1.5px;\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    margin-bottom: 4px;\n    padding: 3px 6px 3px 3px;\n    border-radius: var(--ds-radius-sm);\n    background: var(--ds-bg);\n    box-shadow: var(--ds-shadow-pop);\n    color: var(--ds-text);\n    font-family: var(--ds-font);\n    white-space: nowrap;\n}\n\n#devstyle-highlight-label.is-below {\n    top: 100%;\n    bottom: auto;\n    margin-top: 4px;\n    margin-bottom: 0;\n}\n\n#devstyle-highlight-label .devstyle-chip {\n    padding: 2px 5px;\n}\n\n.devstyle-highlight-size {\n    color: var(--ds-text-3);\n    font-family: var(--ds-mono);\n    font-size: 10.5px;\n}\n\n#devstyle-inspect-badge {\n    position: fixed;\n    top: 14px;\n    left: 50%;\n    z-index: 2147483647;\n    display: flex;\n    align-items: center;\n    gap: 9px;\n    padding: 7px 8px 7px 7px;\n    border-radius: 999px;\n    background: var(--ds-bg);\n    box-shadow: var(--ds-shadow-pop);\n    color: var(--ds-text);\n    font-family: var(--ds-font);\n    font-size: 12px;\n    -webkit-font-smoothing: antialiased;\n    transform: translateX(-50%);\n    animation: ds-badge-in 0.24s var(--ds-ease);\n    pointer-events: none;\n}\n\n#devstyle-inspect-badge .devstyle-logo {\n    border-radius: 999px;\n}\n\n.devstyle-inspect-name {\n    font-size: 13px;\n    font-weight: 650;\n    letter-spacing: -0.01em;\n}\n\n.devstyle-inspect-divider {\n    width: 1px;\n    height: 14px;\n    background: var(--ds-border);\n}\n\n.devstyle-inspect-hint {\n    color: var(--ds-text-3);\n}\n\n#devstyle-inspect-badge kbd {\n    padding: 2px 6px;\n    border-radius: 999px;\n    background: var(--ds-surface);\n    color: var(--ds-text-2);\n    font-family: var(--ds-font);\n    font-size: 10.5px;\n    font-weight: 600;\n}\n\n/* Saved-changes banner and toast use the tokens too */\n#devstyle-saved-banner,\n#devstyle-toast {\n    border: none;\n    background: var(--ds-bg);\n    box-shadow: var(--ds-shadow);\n    color: var(--ds-text);\n    font-family: var(--ds-font);\n}\n\n/* =====================================================\n   MOTION\n===================================================== */\n\n@keyframes ds-panel-in {\n    from {\n        opacity: 0;\n        transform: translateY(6px) scale(0.985);\n    }\n}\n\n@keyframes ds-reveal {\n    from {\n        opacity: 0;\n        transform: translateY(-3px);\n    }\n}\n\n@keyframes ds-badge-in {\n    from {\n        opacity: 0;\n        transform: translate(-50%, -6px);\n    }\n}\n\n@media (prefers-reduced-motion: reduce) {\n    #devstyle-panel,\n    #devstyle-panel *,\n    #devstyle-inspect-badge,\n    #devstyle-highlight {\n        animation: none !important;\n        transition: none !important;\n    }\n}\n\n/* Box model center: size on its own line, \"content\" above it */\n#devstyle-panel .devstyle-box-content {\n    flex-direction: column;\n    gap: 1px;\n    min-height: 40px;\n    padding: 4px 2px;\n    background: var(--ds-accent-soft);\n    color: var(--ds-text-2);\n    font-size: 9px;\n    line-height: 1.2;\n}\n\n#devstyle-panel .devstyle-box-content strong {\n    color: var(--ds-text);\n    font-family: var(--ds-mono);\n    font-size: 9.5px;\n    font-weight: 600;\n    white-space: nowrap;\n}\n\n/* Flexbox / Grid dropdowns sit side by side */\n#devstyle-panel [data-category=\"flex\"] .devstyle-category-content > .devstyle-field:has(> select),\n#devstyle-panel [data-category=\"grid\"] .devstyle-category-content > .devstyle-field:has(> select) {\n    grid-column: span 1;\n}\n\n/* =====================================================\n   v2.5: element tools, code editor, hidden list, assets\n   ===================================================== */\n\n#devstyle-panel .devstyle-tools {\n    display: grid;\n    grid-template-columns: repeat(4, 1fr);\n    gap: 4px;\n    margin: 8px 12px 0;\n}\n\n#devstyle-panel .devstyle-tool {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    gap: 5px;\n    height: 28px;\n    padding: 0 6px;\n    border: 1px solid var(--ds-border);\n    border-radius: var(--ds-radius);\n    background: transparent;\n    color: var(--ds-text-2);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n    font-weight: 550;\n    transition:\n        background 0.14s var(--ds-ease),\n        color 0.14s,\n        border-color 0.14s;\n}\n\n#devstyle-panel .devstyle-tool:hover {\n    border-color: var(--ds-border-strong);\n    background: var(--ds-surface);\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-tool.is-active {\n    border-color: var(--ds-accent);\n    background: var(--ds-accent-soft);\n    color: var(--ds-accent-text);\n}\n\n#devstyle-panel .devstyle-tool:focus-visible,\n#devstyle-panel .devstyle-switch:focus-visible {\n    outline: 2px solid var(--ds-accent);\n    outline-offset: 1px;\n}\n\n/* ---------- segmented ---------- */\n\n#devstyle-panel .devstyle-segmented {\n    display: flex;\n    gap: 2px;\n    padding: 2px;\n    border-radius: var(--ds-radius);\n    background: var(--ds-surface);\n}\n\n#devstyle-panel .devstyle-segmented button {\n    flex: 1;\n    height: 24px;\n    border: none;\n    border-radius: var(--ds-radius-sm);\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n    font-weight: 550;\n}\n\n#devstyle-panel .devstyle-segmented button:hover {\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-segmented button.is-active {\n    background: var(--ds-bg);\n    box-shadow:\n        0 1px 2px rgba(0, 0, 0, 0.18),\n        0 0 0 1px rgba(var(--ds-contrast-rgb), 0.06);\n    color: var(--ds-text);\n}\n\n/* ---------- code editor ---------- */\n\n#devstyle-panel .devstyle-code-field {\n    grid-column: 1 / -1;\n}\n\n#devstyle-panel .devstyle-code {\n    position: relative;\n    min-height: 72px;\n    border: 1px solid var(--ds-border);\n    border-radius: var(--ds-radius);\n    background: var(--ds-bg-2);\n    overflow: hidden;\n}\n\n#devstyle-panel .devstyle-code:focus-within {\n    border-color: var(--ds-accent);\n    box-shadow: 0 0 0 3px var(--ds-accent-soft);\n}\n\n#devstyle-panel .devstyle-code-highlight,\n#devstyle-panel .devstyle-code-input {\n    box-sizing: border-box;\n    margin: 0;\n    padding: 9px 10px;\n    border: none;\n    font-family: var(--ds-mono);\n    font-size: 11.5px;\n    line-height: 1.6;\n    tab-size: 2;\n    white-space: pre;\n    letter-spacing: 0;\n}\n\n#devstyle-panel .devstyle-code-highlight {\n    position: absolute;\n    inset: 0;\n    overflow: hidden;\n    color: var(--ds-text-2);\n    pointer-events: none;\n}\n\n#devstyle-panel .devstyle-code-input {\n    position: relative;\n    display: block;\n    width: 100%;\n    min-height: 72px;\n    max-height: 320px;\n    overflow: auto;\n    resize: none;\n    background: transparent;\n    color: transparent;\n    caret-color: var(--ds-text);\n    outline: none;\n}\n\n#devstyle-panel .devstyle-code-input::placeholder {\n    color: var(--ds-text-4);\n}\n\n#devstyle-panel .devstyle-code-input::selection {\n    background: rgba(99, 102, 241, 0.3);\n    color: transparent;\n}\n\n#devstyle-panel .ds-tok-comment {\n    color: var(--ds-text-4);\n    font-style: italic;\n}\n#devstyle-panel .ds-tok-punct {\n    color: var(--ds-text-3);\n}\n#devstyle-panel .ds-tok-selector,\n#devstyle-panel .ds-tok-tag {\n    color: #fdba74;\n}\n#devstyle-panel .ds-tok-at,\n#devstyle-panel .ds-tok-important {\n    color: #f9a8d4;\n}\n#devstyle-panel .ds-tok-prop,\n#devstyle-panel .ds-tok-attr {\n    color: #a5b4fc;\n}\n#devstyle-panel .ds-tok-number,\n#devstyle-panel .ds-tok-color {\n    color: #6ee7b7;\n}\n#devstyle-panel .ds-tok-string {\n    color: #fcd34d;\n}\n#devstyle-panel .ds-tok-fn {\n    color: #c4b5fd;\n}\n\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-selector,\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-tag {\n    color: #c2410c;\n}\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-at,\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-important {\n    color: #be185d;\n}\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-prop,\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-attr {\n    color: #4338ca;\n}\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-number,\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-color {\n    color: #047857;\n}\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-string {\n    color: #a16207;\n}\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-fn {\n    color: #7c3aed;\n}\n\n#devstyle-panel .devstyle-code-actions {\n    grid-column: 1 / -1;\n    display: flex;\n    align-items: center;\n    gap: 6px;\n}\n\n#devstyle-panel .devstyle-code-hint {\n    grid-column: 1 / -1;\n    flex: 1;\n    color: var(--ds-text-3);\n    font-size: 10.5px;\n    line-height: 1.4;\n}\n\n.devstyle-mini-primary {\n    display: inline-flex;\n    align-items: center;\n    gap: 6px;\n    height: 28px;\n    padding: 0 12px;\n    border: none;\n    border-radius: var(--ds-radius);\n    background: var(--ds-primary);\n    color: var(--ds-on-primary);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11.5px;\n    font-weight: 600;\n    white-space: nowrap;\n}\n\n.devstyle-mini-primary:hover:not(:disabled) {\n    background: var(--ds-primary-hover);\n}\n\n.devstyle-mini-primary:disabled {\n    opacity: 0.45;\n    cursor: default;\n}\n\n/* ---------- hidden elements ---------- */\n\n#devstyle-panel .devstyle-hidden-list {\n    grid-column: 1 / -1;\n    display: grid;\n    gap: 4px;\n}\n\n#devstyle-panel .devstyle-hidden-row {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    min-height: 30px;\n    padding: 0 4px 0 8px;\n    border-radius: var(--ds-radius);\n    background: var(--ds-surface);\n}\n\n#devstyle-panel .devstyle-hidden-kind {\n    flex: none;\n    padding: 1px 6px;\n    border-radius: 4px;\n    font-size: 9.5px;\n    font-weight: 650;\n    letter-spacing: 0.02em;\n    text-transform: uppercase;\n}\n\n#devstyle-panel .devstyle-hidden-kind.is-hidden {\n    background: var(--ds-warning-bg);\n    color: var(--ds-warning-text);\n}\n\n#devstyle-panel .devstyle-hidden-kind.is-removed {\n    background: var(--ds-danger-bg);\n    color: var(--ds-danger-text);\n}\n\n#devstyle-panel .devstyle-hidden-label {\n    flex: 1;\n    overflow: hidden;\n    color: var(--ds-text-2);\n    font-family: var(--ds-mono);\n    font-size: 11px;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n#devstyle-panel .devstyle-switch {\n    position: relative;\n    flex: none;\n    width: 30px;\n    height: 18px;\n    border: none;\n    border-radius: 9px;\n    background: var(--ds-border-strong);\n    cursor: pointer;\n    transition: background 0.16s var(--ds-ease);\n}\n\n#devstyle-panel .devstyle-switch span {\n    position: absolute;\n    top: 2px;\n    left: 2px;\n    width: 14px;\n    height: 14px;\n    border-radius: 50%;\n    background: #fff;\n    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);\n    transition: transform 0.16s var(--ds-ease);\n}\n\n#devstyle-panel .devstyle-switch:hover {\n    background: var(--ds-accent);\n}\n\n#devstyle-panel .devstyle-switch:hover span {\n    transform: translateX(12px);\n}\n\n#devstyle-panel .devstyle-changes-empty svg {\n    vertical-align: -2px;\n}\n\n/* ---------- assets dialog ---------- */\n\n#devstyle-assets {\n    position: fixed;\n    inset: 0;\n    z-index: 2147483647;\n    display: grid;\n    place-items: center;\n    padding: 24px;\n    background: rgba(10, 10, 14, 0.45);\n    font-family: var(--ds-font);\n    animation: ds-panel-in 0.18s var(--ds-ease);\n}\n\n.devstyle-assets-window {\n    display: flex;\n    flex-direction: column;\n    width: min(860px, 100%);\n    height: min(640px, 100%);\n    border-radius: var(--ds-radius-lg);\n    background: var(--ds-bg);\n    box-shadow: var(--ds-shadow-pop);\n    color: var(--ds-text);\n    font-size: 12px;\n    overflow: hidden;\n}\n\n.devstyle-assets-header {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    padding: 14px 16px 10px;\n}\n\n.devstyle-assets-header strong {\n    font-size: 14px;\n    font-weight: 650;\n}\n\n.devstyle-assets-header span {\n    margin-left: 8px;\n    color: var(--ds-text-3);\n}\n\n.devstyle-assets-filters {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 6px;\n    padding: 0 16px 12px;\n    border-bottom: 1px solid var(--ds-border-subtle);\n}\n\n.devstyle-assets-filters button {\n    display: inline-flex;\n    align-items: center;\n    gap: 6px;\n    height: 26px;\n    padding: 0 10px;\n    border: 1px solid var(--ds-border);\n    border-radius: 13px;\n    background: transparent;\n    color: var(--ds-text-2);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11.5px;\n    font-weight: 550;\n}\n\n.devstyle-assets-filters button span {\n    color: var(--ds-text-4);\n}\n\n.devstyle-assets-filters button.is-active {\n    border-color: var(--ds-text);\n    background: var(--ds-text);\n    color: var(--ds-bg);\n}\n\n.devstyle-assets-filters button.is-active span {\n    color: inherit;\n    opacity: 0.6;\n}\n\n.devstyle-assets-grid {\n    flex: 1;\n    display: grid;\n    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));\n    grid-auto-rows: max-content;\n    gap: 10px;\n    padding: 14px 16px;\n    overflow: auto;\n}\n\n.devstyle-asset {\n    position: relative;\n    border: 1px solid var(--ds-border);\n    border-radius: var(--ds-radius);\n    background: var(--ds-bg);\n    overflow: hidden;\n}\n\n.devstyle-asset.is-selected {\n    border-color: var(--ds-accent);\n    box-shadow: 0 0 0 2px var(--ds-accent-soft);\n}\n\n.devstyle-asset-preview {\n    position: relative;\n    display: grid;\n    place-items: center;\n    height: 104px;\n    background-color: var(--ds-surface);\n    background-image:\n        linear-gradient(45deg, rgba(var(--ds-contrast-rgb), 0.05) 25%, transparent 25%),\n        linear-gradient(-45deg, rgba(var(--ds-contrast-rgb), 0.05) 25%, transparent 25%),\n        linear-gradient(45deg, transparent 75%, rgba(var(--ds-contrast-rgb), 0.05) 75%),\n        linear-gradient(-45deg, transparent 75%, rgba(var(--ds-contrast-rgb), 0.05) 75%);\n    background-size: 14px 14px;\n    background-position:\n        0 0,\n        0 7px,\n        7px -7px,\n        -7px 0;\n    cursor: pointer;\n}\n\n.devstyle-asset-preview img {\n    max-width: 88%;\n    max-height: 88px;\n    object-fit: contain;\n}\n\n.devstyle-asset-preview input {\n    position: absolute;\n    top: 7px;\n    left: 7px;\n    margin: 0;\n    accent-color: var(--ds-accent);\n}\n\n.devstyle-asset-font {\n    font-family: Georgia, serif;\n    font-size: 34px;\n    color: var(--ds-text-2);\n}\n\n.devstyle-asset-video,\n.devstyle-asset-broken {\n    color: var(--ds-text-3);\n    font-size: 11px;\n}\n\n.devstyle-asset-info {\n    display: grid;\n    gap: 1px;\n    padding: 7px 34px 8px 9px;\n}\n\n.devstyle-asset-name {\n    overflow: hidden;\n    font-weight: 550;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n.devstyle-asset-meta {\n    color: var(--ds-text-3);\n    font-size: 10.5px;\n}\n\n.devstyle-asset-download {\n    position: absolute;\n    right: 6px;\n    bottom: 8px;\n    display: grid;\n    place-items: center;\n    width: 24px;\n    height: 24px;\n    border: none;\n    border-radius: var(--ds-radius-sm);\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n}\n\n.devstyle-asset-download:hover {\n    background: var(--ds-surface-2);\n    color: var(--ds-text);\n}\n\n.devstyle-assets-empty {\n    grid-column: 1 / -1;\n    padding: 40px;\n    color: var(--ds-text-3);\n    text-align: center;\n}\n\n.devstyle-assets-footer {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    padding: 12px 16px;\n    border-top: 1px solid var(--ds-border-subtle);\n}\n\n.devstyle-assets-check {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    color: var(--ds-text-2);\n    cursor: pointer;\n    white-space: nowrap;\n}\n\n.devstyle-assets-check input {\n    margin: 0;\n    accent-color: var(--ds-accent);\n}\n\n.devstyle-assets-note {\n    flex: 1;\n    overflow: hidden;\n    color: var(--ds-text-3);\n    font-size: 11px;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n#devstyle-assets .devstyle-copy-secondary {\n    height: 28px;\n    padding: 0 12px;\n    white-space: nowrap;\n}\n\n/* HTML wraps instead of scrolling sideways. */\n#devstyle-panel .devstyle-code[data-lang=\"html\"] .devstyle-code-highlight,\n#devstyle-panel .devstyle-code[data-lang=\"html\"] .devstyle-code-input {\n    white-space: pre-wrap;\n    word-break: break-all;\n    overflow-wrap: anywhere;\n}\n\n#devstyle-panel .devstyle-code[data-lang=\"html\"] .devstyle-code-input {\n    overflow-x: hidden;\n    scrollbar-gutter: stable;\n}\n\n#devstyle-panel .devstyle-code[data-lang=\"html\"] .devstyle-code-highlight {\n    scrollbar-gutter: stable;\n}\n";
+    const DEVSTYLE_CSS = "/* =====================================================\n   DEVSTYLE - CONTENT CSS\n   Responsive Inspector UI\n===================================================== */\n\n/* =====================================================\n   HIGHLIGHT\n===================================================== */\n\n#devstyle-highlight {\n    position: fixed;\n\n    pointer-events: none;\n\n    z-index: 2147483646;\n\n    box-sizing: border-box;\n\n    border: 2px solid var(--ds-accent);\n\n    background: rgba(59, 130, 246, 0.08);\n}\n\n/* =====================================================\n   MAIN PANEL\n===================================================== */\n\n#devstyle-panel {\n    position: fixed;\n\n    top: 20px;\n\n    right: 20px;\n\n    z-index: 2147483647;\n\n    display: flex;\n\n    flex-direction: column;\n\n    width: 360px;\n\n    height: 650px;\n\n    min-width: 260px;\n\n    min-height: 220px;\n\n    max-width: 85vw;\n\n    max-height: 90vh;\n\n    overflow: hidden;\n\n    box-sizing: border-box;\n\n    resize: both;\n\n    background: var(--ds-bg);\n\n    color: var(--ds-text);\n\n    border: 1px solid var(--ds-border);\n\n    border-radius: 14px;\n\n    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);\n\n    font-family: var(--ds-font);\n\n    /*\n        Allows the CSS below to respond\n        to the actual panel width.\n    */\n    container-type: inline-size;\n}\n\n/* =====================================================\n   PANEL SCROLLBAR\n===================================================== */\n\n#devstyle-panel::-webkit-scrollbar {\n    width: 6px;\n}\n\n/* =====================================================\n   HEADER\n===================================================== */\n\n.devstyle-header {\n    position: relative;\n\n    z-index: 30;\n\n    display: flex;\n\n    align-items: center;\n\n    justify-content: space-between;\n\n    flex-shrink: 0;\n\n    min-height: 56px;\n\n    padding: 10px 12px;\n\n    border-bottom: 1px solid var(--ds-border-subtle);\n\n    background: var(--ds-bg);\n\n    cursor: move;\n\n    user-select: none;\n}\n\n/* =====================================================\n   HEADER MAIN\n===================================================== */\n\n.devstyle-header-main {\n    min-width: 0;\n\n    overflow: hidden;\n}\n\n.devstyle-brand {\n    margin: 0;\n\n    font-size: 19px;\n\n    font-weight: 700;\n\n    line-height: 1.2;\n}\n\n/* =====================================================\n   SELECTED ELEMENT\n===================================================== */\n\n.devstyle-selected-element {\n    max-width: 230px;\n\n    margin-top: 3px;\n\n    overflow: hidden;\n\n    color: var(--ds-text-4);\n\n    font-size: 10px;\n\n    white-space: nowrap;\n\n    text-overflow: ellipsis;\n}\n\n/* =====================================================\n   HEADER ACTIONS\n===================================================== */\n\n.devstyle-header-actions {\n    display: flex;\n\n    align-items: center;\n\n    gap: 5px;\n\n    flex-shrink: 0;\n}\n\n/* =====================================================\n   HEADER BUTTONS\n===================================================== */\n\n.devstyle-header-button {\n    display: flex;\n\n    align-items: center;\n\n    justify-content: center;\n\n    width: 32px;\n\n    height: 32px;\n\n    padding: 0;\n\n    border: none;\n\n    border-radius: 7px;\n\n    background: var(--ds-surface);\n\n    color: var(--ds-text);\n\n    cursor: pointer;\n\n    font-size: 17px;\n\n    line-height: 1;\n}\n\n.devstyle-header-button:hover {\n    background: var(--ds-surface-3);\n}\n\n/* =====================================================\n   SEARCH\n===================================================== */\n\n.devstyle-search-wrap {\n    position: relative;\n\n    z-index: 25;\n\n    display: flex;\n\n    align-items: center;\n\n    gap: 7px;\n\n    flex-shrink: 0;\n\n    width: calc(100% - 20px);\n\n    height: 42px;\n\n    margin: 7px auto;\n\n    padding: 0 10px;\n\n    border: 1px solid var(--ds-border);\n\n    border-radius: 9px;\n\n    background: var(--ds-surface);\n\n    box-sizing: border-box;\n}\n\n/* =====================================================\n   SEARCH ICON\n===================================================== */\n\n.devstyle-search-icon {\n    flex-shrink: 0;\n\n    color: var(--ds-text-3);\n\n    font-size: 15px;\n}\n\n/* =====================================================\n   SEARCH INPUT\n===================================================== */\n\n.devstyle-search-wrap input {\n    width: 100%;\n\n    min-width: 0;\n\n    height: 100%;\n\n    padding: 0;\n\n    border: none;\n\n    outline: none;\n\n    background: transparent;\n\n    color: var(--ds-text);\n\n    font-size: 11px;\n}\n\n.devstyle-search-wrap input::placeholder {\n    color: var(--ds-text-4);\n}\n\n/* =====================================================\n   MAIN SCROLLING CONTENT\n===================================================== */\n\n.devstyle-content {\n    flex: 1;\n\n    min-height: 0;\n\n    overflow-y: auto;\n\n    overflow-x: hidden;\n\n    padding: 0 10px 10px;\n\n    scroll-behavior: smooth;\n\n    box-sizing: border-box;\n}\n\n/* =====================================================\n   CONTENT SCROLLBAR\n===================================================== */\n\n.devstyle-content::-webkit-scrollbar {\n    width: 6px;\n}\n\n.devstyle-content::-webkit-scrollbar-track {\n    background: transparent;\n}\n\n.devstyle-content::-webkit-scrollbar-thumb {\n    background: var(--ds-surface-3);\n\n    border-radius: 10px;\n}\n\n.devstyle-content::-webkit-scrollbar-thumb:hover {\n    background: var(--ds-surface-3);\n}\n\n/* =====================================================\n   CATEGORY\n===================================================== */\n\n.devstyle-category {\n    position: relative;\n\n    margin-bottom: 7px;\n\n    overflow: visible;\n\n    border: 1px solid var(--ds-border-subtle);\n\n    border-radius: 9px;\n\n    background: var(--ds-bg);\n}\n\n/* =====================================================\n   CATEGORY HEADER\n   Normal size\n===================================================== */\n\n.devstyle-category-header {\n    display: flex;\n\n    align-items: center;\n\n    justify-content: space-between;\n\n    width: 100%;\n\n    height: 44px;\n\n    padding: 0 10px;\n\n    border: none;\n\n    border-radius: 8px;\n\n    background: var(--ds-bg-2);\n\n    color: var(--ds-text);\n\n    cursor: pointer;\n\n    text-align: left;\n\n    font-size: 12px;\n\n    font-weight: 600;\n\n    transition:\n        height 0.15s ease,\n        padding 0.15s ease,\n        font-size 0.15s ease;\n}\n\n.devstyle-category-header:hover {\n    background: var(--ds-surface);\n}\n\n/* =====================================================\n   CATEGORY LEFT\n===================================================== */\n\n.devstyle-category-left {\n    display: flex;\n\n    align-items: center;\n\n    gap: 8px;\n\n    min-width: 0;\n}\n\n/* =====================================================\n   CATEGORY ICON\n===================================================== */\n\n.devstyle-category-icon {\n    display: inline-flex;\n\n    align-items: center;\n\n    justify-content: center;\n\n    width: 20px;\n\n    flex-shrink: 0;\n\n    font-size: 13px;\n}\n\n/* =====================================================\n   CATEGORY ARROW\n===================================================== */\n\n.devstyle-arrow {\n    flex-shrink: 0;\n\n    color: var(--ds-text-3);\n\n    font-size: 11px;\n}\n\n/* =====================================================\n   OPEN CATEGORY - STICKY\n===================================================== */\n\n.devstyle-category.is-open .devstyle-category-header {\n    position: sticky;\n\n    top: 0;\n\n    z-index: 15;\n\n    background: var(--ds-bg-2);\n\n    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);\n}\n\n/* =====================================================\n   OPEN CATEGORY CONTENT\n===================================================== */\n\n.devstyle-category-content {\n    display: none;\n\n    padding: 10px;\n\n    border-top: 1px solid var(--ds-border-subtle);\n}\n\n.devstyle-category.is-open .devstyle-category-content {\n    display: block;\n}\n\n/* =====================================================\n   FIELD\n===================================================== */\n\n.devstyle-field {\n    margin-bottom: 11px;\n}\n\n.devstyle-field:last-child {\n    margin-bottom: 0;\n}\n\n/* =====================================================\n   FIELD LABEL\n===================================================== */\n\n.devstyle-field label {\n    display: block;\n\n    margin-bottom: 4px;\n\n    color: var(--ds-text-2);\n\n    font-size: 10px;\n}\n\n/* =====================================================\n   INPUT ROW\n===================================================== */\n\n.devstyle-input-row {\n    display: flex;\n\n    align-items: center;\n\n    gap: 6px;\n\n    width: 100%;\n}\n\n/* =====================================================\n   TEXT + NUMBER INPUT\n===================================================== */\n\n.devstyle-field input[type=\"text\"],\n.devstyle-field input[type=\"number\"] {\n    width: 100%;\n\n    min-width: 0;\n\n    height: 36px;\n\n    padding: 0 9px;\n\n    border: 1px solid var(--ds-border);\n\n    border-radius: 7px;\n\n    outline: none;\n\n    background: var(--ds-surface);\n\n    color: var(--ds-text);\n\n    font-size: 11px;\n\n    box-sizing: border-box;\n}\n\n.devstyle-field input[type=\"text\"]:focus,\n.devstyle-field input[type=\"number\"]:focus {\n    border-color: var(--ds-accent);\n}\n\n/* =====================================================\n   SELECT\n===================================================== */\n\n.devstyle-field select {\n    width: 100%;\n\n    min-width: 0;\n\n    height: 37px;\n\n    padding: 0 9px;\n\n    border: 1px solid var(--ds-border);\n\n    border-radius: 7px;\n\n    outline: none;\n\n    background: var(--ds-surface);\n\n    color: var(--ds-text);\n\n    cursor: pointer;\n\n    font-size: 11px;\n\n    box-sizing: border-box;\n}\n\n.devstyle-field select:focus {\n    border-color: var(--ds-accent);\n}\n\n/* =====================================================\n   COLOR INPUT\n===================================================== */\n\n.devstyle-field input[type=\"color\"] {\n    width: 45px;\n\n    height: 36px;\n\n    flex-shrink: 0;\n\n    padding: 3px;\n\n    border: 1px solid var(--ds-border);\n\n    border-radius: 7px;\n\n    background: var(--ds-surface);\n\n    cursor: pointer;\n\n    box-sizing: border-box;\n}\n\n/* =====================================================\n   UNIT\n===================================================== */\n\n.devstyle-unit {\n    display: flex;\n\n    align-items: center;\n\n    justify-content: center;\n\n    width: 38px;\n\n    min-width: 38px;\n\n    height: 36px;\n\n    flex-shrink: 0;\n\n    border-radius: 7px;\n\n    background: var(--ds-surface);\n\n    color: var(--ds-text-4);\n\n    font-size: 10px;\n}\n\n/* =====================================================\n   FOOTER\n===================================================== */\n\n.devstyle-footer {\n    flex-shrink: 0;\n\n    padding: 9px 10px 10px;\n\n    border-top: 1px solid var(--ds-border-subtle);\n\n    background: var(--ds-bg);\n}\n\n/* =====================================================\n   COPY BUTTON\n===================================================== */\n\n.devstyle-copy {\n    width: 100%;\n\n    height: 38px;\n\n    border: none;\n\n    border-radius: 8px;\n\n    background: var(--ds-primary);\n\n    color: var(--ds-on-primary);\n\n    cursor: pointer;\n\n    font-size: 12px;\n\n    font-weight: 700;\n}\n\n.devstyle-copy:hover {\n    background: var(--ds-primary-hover);\n}\n\n/* =====================================================\n   STATUS\n===================================================== */\n\n.devstyle-status {\n    margin-top: 6px;\n\n    color: var(--ds-text-4);\n\n    text-align: center;\n\n    font-size: 9px;\n}\n\n/* =====================================================\n   COMPACT / MINIMIZED MODE\n===================================================== */\n\n#devstyle-panel.devstyle-compact {\n    width: 280px;\n\n    height: 420px;\n\n    min-width: 260px;\n\n    min-height: 220px;\n}\n\n/*\n   In compact mode:\n   Categories are still available.\n   Nothing becomes permanently open.\n*/\n\n#devstyle-panel.devstyle-compact .devstyle-category-content {\n    display: none;\n}\n\n#devstyle-panel.devstyle-compact .devstyle-category.is-open .devstyle-category-content {\n    display: block;\n}\n\n/* =====================================================\n   COMPACT HEADER\n===================================================== */\n\n#devstyle-panel.devstyle-compact .devstyle-header {\n    min-height: 48px;\n\n    padding: 7px 9px;\n}\n\n#devstyle-panel.devstyle-compact .devstyle-brand {\n    font-size: 16px;\n}\n\n#devstyle-panel.devstyle-compact .devstyle-selected-element {\n    max-width: 130px;\n\n    font-size: 9px;\n}\n\n#devstyle-panel.devstyle-compact .devstyle-header-button {\n    width: 28px;\n\n    height: 28px;\n\n    font-size: 14px;\n}\n\n/* =====================================================\n   COMPACT SEARCH\n===================================================== */\n\n#devstyle-panel.devstyle-compact .devstyle-search-wrap {\n    width: calc(100% - 14px);\n\n    height: 36px;\n\n    margin: 6px auto;\n}\n\n#devstyle-panel.devstyle-compact .devstyle-search-wrap input {\n    font-size: 10px;\n}\n\n/* =====================================================\n   COMPACT CONTENT\n===================================================== */\n\n#devstyle-panel.devstyle-compact .devstyle-content {\n    padding: 0 7px 7px;\n}\n\n/* =====================================================\n   COMPACT CATEGORY\n===================================================== */\n\n#devstyle-panel.devstyle-compact .devstyle-category-header {\n    height: 37px;\n\n    padding: 0 8px;\n\n    font-size: 10px;\n}\n\n/* =====================================================\n   COMPACT CATEGORY CONTENT\n===================================================== */\n\n#devstyle-panel.devstyle-compact .devstyle-category-content {\n    padding: 8px;\n}\n\n/* =====================================================\n   COMPACT FOOTER\n===================================================== */\n\n#devstyle-panel.devstyle-compact .devstyle-footer {\n    padding: 7px 8px 8px;\n}\n\n/* =====================================================\n   REMOVE NUMBER SPINNERS\n===================================================== */\n\n#devstyle-panel input[type=\"number\"]::-webkit-inner-spin-button,\n#devstyle-panel input[type=\"number\"]::-webkit-outer-spin-button {\n    margin: 0;\n\n    appearance: none;\n\n    -webkit-appearance: none;\n}\n\n/* =====================================================\n   PANEL RESPONSIVE CONTAINER QUERIES\n\n   LARGE PANEL\n   340px+\n===================================================== */\n\n@container (min-width: 340px) {\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-header {\n        height: 36px;\n\n        padding: 0 9px;\n\n        font-size: 11px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-icon {\n        width: 18px;\n\n        font-size: 11px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-left {\n        gap: 6px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-arrow {\n        font-size: 10px;\n    }\n}\n\n/* =====================================================\n   MEDIUM PANEL\n   290px - 339px\n\n   Sticky category gets smaller.\n===================================================== */\n\n@container (min-width: 290px) and (max-width: 339px) {\n    #devstyle-panel .devstyle-header {\n        min-height: 50px;\n\n        padding: 8px 9px;\n    }\n\n    #devstyle-panel .devstyle-brand {\n        font-size: 17px;\n    }\n\n    #devstyle-panel .devstyle-selected-element {\n        max-width: 150px;\n\n        font-size: 9px;\n    }\n\n    #devstyle-panel .devstyle-header-button {\n        width: 29px;\n\n        height: 29px;\n\n        font-size: 15px;\n    }\n\n    #devstyle-panel .devstyle-search-wrap {\n        width: calc(100% - 14px);\n\n        height: 36px;\n\n        margin: 6px auto;\n    }\n\n    #devstyle-panel .devstyle-search-wrap input {\n        font-size: 10px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-header {\n        height: 32px;\n\n        padding: 0 8px;\n\n        border-radius: 6px;\n\n        font-size: 10px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-icon {\n        width: 17px;\n\n        font-size: 10px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-left {\n        gap: 5px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-arrow {\n        font-size: 9px;\n    }\n\n    #devstyle-panel .devstyle-category-content {\n        padding: 8px;\n    }\n\n    #devstyle-panel .devstyle-field {\n        margin-bottom: 8px;\n    }\n\n    #devstyle-panel .devstyle-field label {\n        font-size: 9px;\n    }\n\n    #devstyle-panel .devstyle-field input[type=\"text\"],\n    #devstyle-panel .devstyle-field input[type=\"number\"],\n    #devstyle-panel .devstyle-field select {\n        height: 33px;\n\n        font-size: 10px;\n    }\n\n    #devstyle-panel .devstyle-unit {\n        width: 34px;\n\n        min-width: 34px;\n\n        height: 33px;\n\n        font-size: 9px;\n    }\n\n    #devstyle-panel .devstyle-field input[type=\"color\"] {\n        width: 40px;\n\n        height: 33px;\n    }\n}\n\n/* =====================================================\n   SMALL PANEL\n   Below 290px\n\n   Sticky behavior is DISABLED.\n   This gives the user more useful space.\n===================================================== */\n\n@container (max-width: 289px) {\n    #devstyle-panel .devstyle-header {\n        min-height: 44px;\n\n        padding: 6px 7px;\n    }\n\n    #devstyle-panel .devstyle-brand {\n        font-size: 15px;\n    }\n\n    #devstyle-panel .devstyle-selected-element {\n        max-width: 95px;\n\n        font-size: 8px;\n    }\n\n    #devstyle-panel .devstyle-header-button {\n        width: 26px;\n\n        height: 26px;\n\n        font-size: 13px;\n    }\n\n    /* -------------------------\n       Search\n    ------------------------- */\n\n    #devstyle-panel .devstyle-search-wrap {\n        width: calc(100% - 10px);\n\n        height: 32px;\n\n        margin: 5px auto;\n\n        padding: 0 7px;\n    }\n\n    #devstyle-panel .devstyle-search-icon {\n        font-size: 12px;\n    }\n\n    #devstyle-panel .devstyle-search-wrap input {\n        font-size: 9px;\n    }\n\n    /* -------------------------\n       Disable sticky category\n    ------------------------- */\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-header {\n        position: relative;\n\n        top: auto;\n\n        z-index: 1;\n\n        height: 32px;\n\n        padding: 0 7px;\n\n        border-radius: 6px;\n\n        box-shadow: none;\n\n        font-size: 9px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-icon {\n        width: 16px;\n\n        font-size: 9px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-category-left {\n        gap: 4px;\n    }\n\n    #devstyle-panel .devstyle-category.is-open .devstyle-arrow {\n        font-size: 8px;\n    }\n\n    /* -------------------------\n       Category content\n    ------------------------- */\n\n    #devstyle-panel .devstyle-category-content {\n        padding: 6px;\n    }\n\n    /* -------------------------\n       Fields\n    ------------------------- */\n\n    #devstyle-panel .devstyle-field {\n        margin-bottom: 6px;\n    }\n\n    #devstyle-panel .devstyle-field label {\n        margin-bottom: 2px;\n\n        font-size: 8px;\n    }\n\n    #devstyle-panel .devstyle-field input[type=\"text\"],\n    #devstyle-panel .devstyle-field input[type=\"number\"],\n    #devstyle-panel .devstyle-field select {\n        height: 29px;\n\n        padding: 0 7px;\n\n        font-size: 9px;\n    }\n\n    #devstyle-panel .devstyle-field input[type=\"color\"] {\n        width: 36px;\n\n        height: 29px;\n    }\n\n    #devstyle-panel .devstyle-unit {\n        width: 30px;\n\n        min-width: 30px;\n\n        height: 29px;\n\n        font-size: 8px;\n    }\n\n    /* -------------------------\n       Footer\n    ------------------------- */\n\n    #devstyle-panel .devstyle-footer {\n        padding: 6px 7px 7px;\n    }\n\n    #devstyle-panel .devstyle-copy {\n        height: 34px;\n\n        font-size: 10px;\n    }\n\n    #devstyle-panel .devstyle-status {\n        font-size: 8px;\n    }\n}\n/* =====================================================\n   VISUAL BOX MODEL\n===================================================== */\n\n.devstyle-box-model {\n    width: 100%;\n\n    padding: 10px 4px;\n}\n\n/* =====================================================\n   BOX LAYERS\n===================================================== */\n\n.devstyle-box-layer {\n    position: relative;\n\n    display: flex;\n\n    align-items: center;\n\n    justify-content: center;\n\n    box-sizing: border-box;\n}\n\n/* =====================================================\n   MARGIN\n===================================================== */\n\n.devstyle-margin-layer {\n    min-height: 260px;\n\n    padding: 42px;\n\n    border: 2px dashed var(--ds-border-strong);\n\n    background: rgba(234, 179, 8, 0.08);\n}\n\n/* =====================================================\n   BORDER\n===================================================== */\n\n.devstyle-border-layer {\n    min-height: 175px;\n\n    padding: 32px;\n\n    border: 2px solid var(--ds-border-strong);\n\n    background: rgba(96, 165, 250, 0.08);\n}\n\n/* =====================================================\n   PADDING\n===================================================== */\n\n.devstyle-padding-layer {\n    min-height: 105px;\n\n    padding: 25px;\n\n    border: 2px solid var(--ds-border-strong);\n\n    background: rgba(74, 222, 128, 0.08);\n}\n\n/* =====================================================\n   CONTENT\n===================================================== */\n\n.devstyle-box-content {\n    display: flex;\n\n    align-items: center;\n\n    justify-content: center;\n\n    width: 100%;\n\n    min-height: 45px;\n\n    padding: 6px;\n\n    border-radius: 5px;\n\n    background: rgba(168, 85, 247, 0.18);\n\n    color: var(--ds-text);\n\n    text-align: center;\n\n    font-size: 9px;\n}\n\n/* =====================================================\n   LAYER LABEL\n===================================================== */\n\n.devstyle-layer-label {\n    position: absolute;\n\n    top: 4px;\n\n    left: 7px;\n\n    color: var(--ds-text-3);\n\n    font-size: 8px;\n\n    font-weight: 700;\n\n    text-transform: uppercase;\n}\n\n/* =====================================================\n   BOX INPUTS\n===================================================== */\n\n.box-input {\n    position: absolute;\n\n    width: 34px;\n\n    height: 25px;\n\n    padding: 0 3px;\n\n    border: 1px solid var(--ds-border-strong);\n\n    border-radius: 4px;\n\n    outline: none;\n\n    background: var(--ds-bg);\n\n    color: var(--ds-text);\n\n    text-align: center;\n\n    font-size: 9px;\n}\n\n/* =====================================================\n   MARGIN POSITIONS\n===================================================== */\n\n.box-margin-top {\n    top: 9px;\n\n    left: 50%;\n\n    transform: translateX(-50%);\n}\n\n.box-margin-right {\n    right: 7px;\n\n    top: 50%;\n\n    transform: translateY(-50%);\n}\n\n.box-margin-bottom {\n    bottom: 9px;\n\n    left: 50%;\n\n    transform: translateX(-50%);\n}\n\n.box-margin-left {\n    left: 7px;\n\n    top: 50%;\n\n    transform: translateY(-50%);\n}\n\n/* =====================================================\n   BORDER POSITIONS\n===================================================== */\n\n.box-border-top {\n    top: 5px;\n\n    left: 50%;\n\n    transform: translateX(-50%);\n}\n\n.box-border-right {\n    right: 4px;\n\n    top: 50%;\n\n    transform: translateY(-50%);\n}\n\n.box-border-bottom {\n    bottom: 5px;\n\n    left: 50%;\n\n    transform: translateX(-50%);\n}\n\n.box-border-left {\n    left: 4px;\n\n    top: 50%;\n\n    transform: translateY(-50%);\n}\n\n/* =====================================================\n   PADDING POSITIONS\n===================================================== */\n\n.box-padding-top {\n    top: 3px;\n\n    left: 50%;\n\n    transform: translateX(-50%);\n}\n\n.box-padding-right {\n    right: 3px;\n\n    top: 50%;\n\n    transform: translateY(-50%);\n}\n\n.box-padding-bottom {\n    bottom: 3px;\n\n    left: 50%;\n\n    transform: translateX(-50%);\n}\n\n.box-padding-left {\n    left: 3px;\n\n    top: 50%;\n\n    transform: translateY(-50%);\n}\n\n/* =====================================================\n   BOX MODEL INFO\n===================================================== */\n\n.devstyle-box-model-info {\n    display: grid;\n\n    grid-template-columns: repeat(3, 1fr);\n\n    gap: 5px;\n\n    margin-top: 9px;\n}\n\n.devstyle-box-model-info > div {\n    padding: 7px;\n\n    border-radius: 6px;\n\n    background: var(--ds-bg-2);\n}\n\n.devstyle-box-model-info span {\n    display: block;\n\n    color: var(--ds-text-4);\n\n    font-size: 8px;\n}\n\n.devstyle-box-model-info strong {\n    display: block;\n\n    margin-top: 3px;\n\n    color: var(--ds-text);\n\n    font-size: 9px;\n}\n\n/* =====================================================\n   FOCUS\n===================================================== */\n\n.box-input:focus {\n    border-color: var(--ds-accent);\n}\n/* =====================================================\n   MOVE ELEMENT\n===================================================== */\n\n.devstyle-move-section {\n    margin-bottom: 12px;\n\n    padding: 10px;\n\n    border: 1px solid var(--ds-border-subtle);\n\n    border-radius: 8px;\n\n    background: var(--ds-bg-2);\n}\n\n.devstyle-move-title {\n    color: var(--ds-text);\n\n    font-size: 11px;\n\n    font-weight: 700;\n}\n\n.devstyle-move-description {\n    margin-top: 3px;\n\n    color: var(--ds-text-4);\n\n    font-size: 9px;\n\n    line-height: 1.4;\n}\n\n.devstyle-move-button {\n    width: 100%;\n\n    height: 34px;\n\n    margin-top: 9px;\n\n    border: 1px solid var(--ds-border);\n\n    border-radius: 7px;\n\n    background: var(--ds-surface);\n\n    color: white;\n\n    cursor: pointer;\n\n    font-size: 10px;\n\n    font-weight: 600;\n}\n\n.devstyle-move-button:hover {\n    background: var(--ds-surface-3);\n}\n\n.devstyle-move-button.is-moving {\n    background: var(--ds-accent);\n\n    border-color: var(--ds-accent);\n\n    color: white;\n}\n\n.devstyle-move-button:disabled {\n    opacity: 0.45;\n\n    cursor: not-allowed;\n}\n\n.devstyle-move-status {\n    margin-top: 6px;\n\n    color: var(--ds-text-4);\n\n    text-align: center;\n\n    font-size: 9px;\n}\n\n/* =====================================================\n   MOVE OVERLAY\n===================================================== */\n\n#devstyle-move-overlay {\n    position: fixed;\n\n    z-index: 2147483645;\n\n    box-sizing: border-box;\n\n    border: 2px dashed var(--ds-accent);\n\n    background: rgba(59, 130, 246, 0.08);\n\n    cursor: move;\n\n    pointer-events: auto;\n}\n/* =====================================================\n   RESIZE OVERLAY\n===================================================== */\n\n#devstyle-resize-overlay {\n    position: fixed;\n\n    z-index: 2147483645;\n\n    box-sizing: border-box;\n\n    border: 1px dashed var(--ds-accent);\n\n    pointer-events: none;\n}\n\n/* =====================================================\n   RESIZE HANDLES\n===================================================== */\n\n.devstyle-resize-handle {\n    position: absolute;\n\n    width: 10px;\n\n    height: 10px;\n\n    border: 2px solid var(--ds-primary);\n\n    border-radius: 50%;\n\n    background: var(--ds-accent);\n\n    pointer-events: auto;\n\n    touch-action: none;\n}\n\n/* =====================================================\n   CORNERS\n===================================================== */\n\n.handle-nw {\n    top: -5px;\n\n    left: -5px;\n\n    cursor: nwse-resize;\n}\n\n.handle-ne {\n    top: -5px;\n\n    right: -5px;\n\n    cursor: nesw-resize;\n}\n\n.handle-sw {\n    bottom: -5px;\n\n    left: -5px;\n\n    cursor: nesw-resize;\n}\n\n.handle-se {\n    right: -5px;\n\n    bottom: -5px;\n\n    cursor: nwse-resize;\n}\n\n/* =====================================================\n   RESIZE BUTTON\n===================================================== */\n\n.devstyle-resize-button {\n    width: 100%;\n\n    height: 34px;\n\n    margin-top: 7px;\n\n    border: 1px solid var(--ds-border);\n\n    border-radius: 7px;\n\n    background: var(--ds-surface);\n\n    color: var(--ds-text);\n\n    cursor: pointer;\n\n    font-size: 10px;\n\n    font-weight: 600;\n}\n\n.devstyle-resize-button:hover {\n    background: var(--ds-surface-3);\n}\n\n.devstyle-resize-button.is-resizing {\n    background: var(--ds-accent);\n\n    border-color: var(--ds-accent);\n}\n/* =====================================================\n   DEVSTYLE - UNIVERSAL LAYOUT INSPECTOR\n   Visual DOM / Component Structure\n===================================================== */\n\n/* =====================================================\n   LAYOUT TOOLBAR\n===================================================== */\n\n.devstyle-layout-toolbar {\n    display: flex;\n\n    align-items: center;\n\n    justify-content: space-between;\n\n    gap: 8px;\n\n    width: 100%;\n\n    margin-bottom: 8px;\n\n    box-sizing: border-box;\n}\n\n.devstyle-layout-toolbar-info {\n    min-width: 0;\n\n    flex: 1;\n}\n\n.devstyle-layout-title {\n    color: var(--ds-text);\n\n    font-size: 10px;\n\n    font-weight: 600;\n\n    line-height: 1.2;\n}\n\n.devstyle-layout-subtitle {\n    margin-top: 3px;\n\n    color: var(--ds-text-4);\n\n    font-size: 8px;\n\n    line-height: 1.2;\n}\n\n/* =====================================================\n   SHOW / HIDE BUTTON\n===================================================== */\n\n.devstyle-layout-show-button {\n    display: flex;\n\n    align-items: center;\n\n    justify-content: center;\n\n    flex-shrink: 0;\n\n    width: 58px;\n\n    height: 28px;\n\n    padding: 0;\n\n    border: 1px solid var(--ds-border);\n\n    border-radius: 6px;\n\n    outline: none;\n\n    background: var(--ds-surface);\n\n    color: var(--ds-text);\n\n    cursor: pointer;\n\n    font-size: 9px;\n\n    font-weight: 600;\n\n    box-sizing: border-box;\n}\n\n.devstyle-layout-show-button:hover {\n    background: var(--ds-surface-3);\n}\n\n.devstyle-layout-show-button.is-active {\n    background: var(--ds-primary);\n\n    border-color: var(--ds-primary);\n\n    color: var(--ds-on-primary);\n}\n\n/* =====================================================\n   LAYOUT TREE CONTAINER\n===================================================== */\n\n.devstyle-layout-tree {\n    width: 100%;\n\n    max-height: 330px;\n\n    overflow-x: auto;\n\n    overflow-y: auto;\n\n    padding: 6px;\n\n    border: 1px solid var(--ds-border-subtle);\n\n    border-radius: 8px;\n\n    background: var(--ds-bg-2);\n\n    box-sizing: border-box;\n}\n\n/* =====================================================\n   TREE SCROLLBAR\n===================================================== */\n\n.devstyle-layout-tree::-webkit-scrollbar {\n    width: 5px;\n\n    height: 5px;\n}\n\n.devstyle-layout-tree::-webkit-scrollbar-track {\n    background: transparent;\n}\n\n.devstyle-layout-tree::-webkit-scrollbar-thumb {\n    background: var(--ds-surface-3);\n\n    border-radius: 10px;\n}\n\n.devstyle-layout-tree::-webkit-scrollbar-thumb:hover {\n    background: var(--ds-surface-3);\n}\n\n/* =====================================================\n   TREE NODE\n===================================================== */\n\n.devstyle-layout-tree-node {\n    position: relative;\n\n    min-width: 0;\n\n    box-sizing: border-box;\n}\n\n/* =====================================================\n   TREE ROW\n===================================================== */\n\n.devstyle-layout-tree-row {\n    position: relative;\n\n    display: flex;\n\n    align-items: center;\n\n    gap: 5px;\n\n    width: 100%;\n\n    min-width: 0;\n\n    min-height: 27px;\n\n    padding: 4px 6px;\n\n    border: 1px solid transparent;\n\n    border-radius: 5px;\n\n    background: transparent;\n\n    cursor: pointer;\n\n    box-sizing: border-box;\n\n    transition:\n        background 0.12s ease,\n        border-color 0.12s ease;\n}\n\n.devstyle-layout-tree-row:hover {\n    background: var(--ds-bg-2);\n\n    border-color: var(--ds-border);\n}\n\n/* =====================================================\n   ROOT NODE\n===================================================== */\n\n.devstyle-layout-tree-node[data-layout-depth=\"0\"] .devstyle-layout-tree-row {\n    min-height: 31px;\n\n    background: var(--ds-bg-2);\n\n    border-color: var(--ds-border);\n}\n\n.devstyle-layout-tree-node[data-layout-depth=\"0\"] .devstyle-layout-tree-row:hover {\n    background: var(--ds-surface);\n}\n\n/* =====================================================\n   TREE CONNECTOR\n===================================================== */\n\n.devstyle-layout-tree-children {\n    position: relative;\n\n    margin-left: 8px;\n}\n\n.devstyle-layout-tree-children::before {\n    content: \"\";\n\n    position: absolute;\n\n    top: 0;\n\n    bottom: 5px;\n\n    left: 7px;\n\n    width: 1px;\n\n    background: var(--ds-surface-2);\n}\n\n/* =====================================================\n   TREE ARROW\n===================================================== */\n\n.devstyle-layout-tree-arrow {\n    display: flex;\n\n    align-items: center;\n\n    justify-content: center;\n\n    flex-shrink: 0;\n\n    width: 10px;\n\n    height: 14px;\n\n    color: var(--ds-text-4);\n\n    font-size: 8px;\n\n    line-height: 1;\n}\n\n/* =====================================================\n   HTML TAG\n===================================================== */\n\n.devstyle-layout-tree-tag {\n    flex-shrink: 0;\n\n    color: var(--ds-text-3);\n\n    font-family: monospace;\n\n    font-size: 8px;\n\n    font-weight: 600;\n\n    line-height: 1;\n}\n\n/* =====================================================\n   ID / CLASS NAME\n===================================================== */\n\n.devstyle-layout-tree-name {\n    min-width: 0;\n\n    overflow: hidden;\n\n    color: var(--ds-text);\n\n    font-family: monospace;\n\n    font-size: 8px;\n\n    line-height: 1;\n\n    white-space: nowrap;\n\n    text-overflow: ellipsis;\n}\n\n/* =====================================================\n   LAYOUT TYPE\n===================================================== */\n\n.devstyle-layout-tree-type {\n    flex-shrink: 0;\n\n    margin-left: auto;\n\n    padding: 2px 5px;\n\n    border: 1px solid var(--ds-border-subtle);\n\n    border-radius: 4px;\n\n    background: var(--ds-bg-2);\n\n    color: var(--ds-text-4);\n\n    font-size: 7px;\n\n    line-height: 1;\n}\n\n/* =====================================================\n   ELEMENT SIZE\n===================================================== */\n\n.devstyle-layout-tree-size {\n    flex-shrink: 0;\n\n    min-width: 48px;\n\n    color: var(--ds-text-4);\n\n    font-family: monospace;\n\n    font-size: 7px;\n\n    line-height: 1;\n\n    text-align: right;\n}\n\n/* =====================================================\n   FLEX ELEMENT\n===================================================== */\n\n.devstyle-layout-tree-node[data-layout-depth] .devstyle-layout-tree-type {\n    white-space: nowrap;\n}\n\n/* =====================================================\n   DEEP ELEMENTS\n   Make smaller / quieter as hierarchy increases\n===================================================== */\n\n.devstyle-layout-tree-node[data-layout-depth=\"3\"] .devstyle-layout-tree-row,\n.devstyle-layout-tree-node[data-layout-depth=\"4\"] .devstyle-layout-tree-row,\n.devstyle-layout-tree-node[data-layout-depth=\"5\"] .devstyle-layout-tree-row,\n.devstyle-layout-tree-node[data-layout-depth=\"6\"] .devstyle-layout-tree-row {\n    min-height: 23px;\n\n    padding-top: 3px;\n\n    padding-bottom: 3px;\n}\n\n.devstyle-layout-tree-node[data-layout-depth=\"4\"] .devstyle-layout-tree-type,\n.devstyle-layout-tree-node[data-layout-depth=\"5\"] .devstyle-layout-tree-type,\n.devstyle-layout-tree-node[data-layout-depth=\"6\"] .devstyle-layout-tree-type {\n    display: none;\n}\n\n.devstyle-layout-tree-node[data-layout-depth=\"4\"] .devstyle-layout-tree-size,\n.devstyle-layout-tree-node[data-layout-depth=\"5\"] .devstyle-layout-tree-size,\n.devstyle-layout-tree-node[data-layout-depth=\"6\"] .devstyle-layout-tree-size {\n    display: none;\n}\n\n.devstyle-layout-tree-node[data-layout-depth=\"4\"] .devstyle-layout-tree-tag,\n.devstyle-layout-tree-node[data-layout-depth=\"5\"] .devstyle-layout-tree-tag,\n.devstyle-layout-tree-node[data-layout-depth=\"6\"] .devstyle-layout-tree-tag {\n    color: var(--ds-text-4);\n}\n\n/* =====================================================\n   FLEX CHILDREN\n===================================================== */\n\n.devstyle-layout-children-flex {\n    display: block;\n}\n\n/* =====================================================\n   GRID CHILDREN\n===================================================== */\n\n.devstyle-layout-children-grid {\n    display: block;\n}\n\n/* =====================================================\n   NORMAL / BLOCK CHILDREN\n===================================================== */\n\n.devstyle-layout-children-normal {\n    display: block;\n}\n\n/* =====================================================\n   FOOTER\n===================================================== */\n\n.devstyle-layout-footer {\n    display: flex;\n\n    align-items: center;\n\n    justify-content: space-between;\n\n    gap: 8px;\n\n    width: 100%;\n\n    margin-top: 6px;\n\n    padding: 0 2px;\n\n    color: var(--ds-text-4);\n\n    font-size: 7px;\n\n    line-height: 1.3;\n\n    box-sizing: border-box;\n}\n\n.devstyle-layout-footer span {\n    min-width: 0;\n}\n\n/* =====================================================\n   LAYOUT PAGE OVERLAY\n   Actual webpage visualization\n===================================================== */\n\n#devstyle-layout-overlay {\n    position: fixed;\n\n    top: 0;\n\n    left: 0;\n\n    width: 100vw;\n\n    height: 100vh;\n\n    z-index: 2147483644;\n\n    pointer-events: none;\n\n    overflow: hidden;\n}\n\n/* =====================================================\n   LAYOUT OVERLAY ELEMENT\n===================================================== */\n\n.devstyle-layout-overlay-element {\n    position: fixed;\n\n    box-sizing: border-box;\n\n    pointer-events: none;\n\n    border: 1px solid rgba(59, 130, 246, 0.55);\n\n    background: rgba(59, 130, 246, 0.025);\n}\n\n/* =====================================================\n   ROOT OVERLAY\n===================================================== */\n\n.devstyle-layout-overlay-element[data-depth=\"0\"] {\n    border-width: 3px;\n\n    border-color: rgba(59, 130, 246, 0.9);\n\n    background: rgba(59, 130, 246, 0.035);\n}\n\n/* =====================================================\n   SECOND LEVEL\n===================================================== */\n\n.devstyle-layout-overlay-element[data-depth=\"1\"] {\n    border-width: 2px;\n\n    border-color: rgba(59, 130, 246, 0.72);\n}\n\n/* =====================================================\n   THIRD LEVEL\n===================================================== */\n\n.devstyle-layout-overlay-element[data-depth=\"2\"] {\n    border-width: 1px;\n\n    border-color: rgba(59, 130, 246, 0.55);\n}\n\n/* =====================================================\n   DEEP ELEMENTS\n===================================================== */\n\n.devstyle-layout-overlay-element[data-depth=\"3\"],\n.devstyle-layout-overlay-element[data-depth=\"4\"],\n.devstyle-layout-overlay-element[data-depth=\"5\"],\n.devstyle-layout-overlay-element[data-depth=\"6\"] {\n    border-width: 1px;\n\n    border-color: rgba(59, 130, 246, 0.3);\n\n    background: transparent;\n}\n\n/* =====================================================\n   LAYOUT OVERLAY LABEL\n===================================================== */\n\n.devstyle-layout-overlay-label {\n    position: absolute;\n\n    top: -1px;\n\n    left: -1px;\n\n    display: flex;\n\n    align-items: center;\n\n    gap: 4px;\n\n    max-width: 100%;\n\n    height: 18px;\n\n    padding: 0 5px;\n\n    overflow: hidden;\n\n    border-radius: 3px 3px 3px 0;\n\n    background: rgba(24, 24, 27, 0.92);\n\n    color: var(--ds-text);\n\n    font-family: monospace;\n\n    font-size: 8px;\n\n    line-height: 18px;\n\n    white-space: nowrap;\n\n    text-overflow: ellipsis;\n}\n\n/* =====================================================\n   HIDE LABELS FOR DEEP ELEMENTS\n===================================================== */\n\n.devstyle-layout-overlay-element[data-depth=\"3\"] .devstyle-layout-overlay-label,\n.devstyle-layout-overlay-element[data-depth=\"4\"] .devstyle-layout-overlay-label,\n.devstyle-layout-overlay-element[data-depth=\"5\"] .devstyle-layout-overlay-label,\n.devstyle-layout-overlay-element[data-depth=\"6\"] .devstyle-layout-overlay-label {\n    display: none;\n}\n\n/* =====================================================\n   DIMENSION LABEL\n===================================================== */\n\n.devstyle-layout-overlay-size {\n    color: var(--ds-text-3);\n\n    font-size: 7px;\n}\n\n/* =====================================================\n   HOVERED LAYOUT ELEMENT\n===================================================== */\n\n.devstyle-layout-overlay-element.is-layout-hovered {\n    border: 2px solid var(--ds-primary);\n\n    background: rgba(var(--ds-contrast-rgb), 0.04);\n}\n\n/* =====================================================\n   SMALL ELEMENTS\n===================================================== */\n\n.devstyle-layout-overlay-element.is-layout-small {\n    background: transparent;\n}\n\n.devstyle-layout-overlay-element.is-layout-small .devstyle-layout-overlay-label {\n    display: none;\n}\n\n/* =====================================================\n   LAYOUT HIGHLIGHT\n===================================================== */\n\n#devstyle-layout-highlight {\n    position: fixed;\n\n    z-index: 2147483646;\n\n    pointer-events: none;\n\n    box-sizing: border-box;\n\n    border: 2px solid var(--ds-primary);\n\n    background: rgba(var(--ds-contrast-rgb), 0.06);\n}\n\n/* =====================================================\n   RESPONSIVE LAYOUT INSPECTOR\n===================================================== */\n\n@container (max-width: 339px) {\n    #devstyle-panel .devstyle-layout-tree {\n        max-height: 280px;\n\n        padding: 4px;\n    }\n\n    #devstyle-panel .devstyle-layout-tree-row {\n        min-height: 24px;\n\n        padding: 3px 5px;\n\n        gap: 4px;\n    }\n\n    #devstyle-panel .devstyle-layout-tree-tag,\n    #devstyle-panel .devstyle-layout-tree-name {\n        font-size: 7px;\n    }\n\n    #devstyle-panel .devstyle-layout-tree-type {\n        font-size: 6px;\n    }\n\n    #devstyle-panel .devstyle-layout-tree-size {\n        min-width: 40px;\n\n        font-size: 6px;\n    }\n\n    #devstyle-panel .devstyle-layout-title {\n        font-size: 9px;\n    }\n\n    #devstyle-panel .devstyle-layout-subtitle {\n        font-size: 7px;\n    }\n\n    #devstyle-panel .devstyle-layout-show-button {\n        width: 50px;\n\n        height: 25px;\n\n        font-size: 8px;\n    }\n\n    #devstyle-panel .devstyle-layout-footer {\n        font-size: 6px;\n    }\n}\n\n/* =====================================================\n   VERY SMALL PANEL\n===================================================== */\n\n@container (max-width: 289px) {\n    #devstyle-panel .devstyle-layout-tree {\n        max-height: 240px;\n    }\n\n    #devstyle-panel .devstyle-layout-tree-type,\n    #devstyle-panel .devstyle-layout-tree-size {\n        display: none;\n    }\n\n    #devstyle-panel .devstyle-layout-show-button {\n        width: 46px;\n\n        height: 23px;\n    }\n}\n\n/* =====================================================\n   HISTORY BAR (undo / redo / reset)\n===================================================== */\n\n.devstyle-history-bar {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    margin-bottom: 8px;\n}\n\n.devstyle-icon-button,\n.devstyle-text-button,\n.devstyle-copy-secondary {\n    height: 28px;\n    border: 1px solid var(--ds-border);\n    border-radius: 7px;\n    background: var(--ds-surface);\n    color: var(--ds-text);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n    line-height: 1;\n}\n\n.devstyle-icon-button {\n    width: 30px;\n    flex-shrink: 0;\n    font-size: 15px;\n}\n\n.devstyle-text-button {\n    flex-shrink: 0;\n    padding: 0 9px;\n}\n\n.devstyle-icon-button:hover:not(:disabled),\n.devstyle-text-button:hover:not(:disabled),\n.devstyle-copy-secondary:hover:not(:disabled) {\n    background: var(--ds-surface-3);\n}\n\n.devstyle-icon-button:disabled,\n.devstyle-text-button:disabled,\n.devstyle-copy-secondary:disabled {\n    opacity: 0.4;\n    cursor: default;\n}\n\n.devstyle-change-count {\n    flex: 1;\n    min-width: 0;\n    overflow: hidden;\n    color: var(--ds-text-3);\n    font-size: 10px;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n/* =====================================================\n   COPY ROW\n===================================================== */\n\n.devstyle-copy-row {\n    display: flex;\n    gap: 6px;\n}\n\n.devstyle-copy-row .devstyle-copy {\n    flex: 1;\n}\n\n.devstyle-copy-secondary {\n    height: 38px;\n    padding: 0 12px;\n    font-weight: 600;\n}\n\n/* =====================================================\n   CHANGES SECTION\n===================================================== */\n\n.devstyle-changes-badge:not(:empty) {\n    min-width: 16px;\n    padding: 1px 5px;\n    border-radius: 999px;\n    background: var(--ds-accent);\n    color: var(--ds-text);\n    font-size: 9px;\n    font-weight: 700;\n    text-align: center;\n}\n\n.devstyle-changes-list {\n    display: flex;\n    flex-direction: column;\n    gap: 4px;\n}\n\n.devstyle-change-row {\n    display: grid;\n    grid-template-columns: auto 1fr auto;\n    align-items: center;\n    gap: 8px;\n    padding: 6px 8px;\n    border-radius: 7px;\n    background: var(--ds-surface);\n    font-size: 11px;\n}\n\n.devstyle-change-prop {\n    color: var(--ds-info-text);\n    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n    font-size: 10px;\n}\n\n.devstyle-change-values {\n    min-width: 0;\n    overflow: hidden;\n    color: var(--ds-text-4);\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n.devstyle-change-old {\n    text-decoration: line-through;\n}\n\n.devstyle-change-new {\n    color: var(--ds-text);\n}\n\n.devstyle-change-reset {\n    width: 24px;\n    height: 24px;\n    border: none;\n    border-radius: 6px;\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n    font-size: 13px;\n}\n\n.devstyle-change-reset:hover {\n    background: var(--ds-surface-3);\n    color: var(--ds-text);\n}\n\n.devstyle-changes-empty {\n    padding: 8px;\n    color: var(--ds-text-4);\n    font-size: 11px;\n}\n\n.devstyle-changes-subtitle {\n    margin-top: 8px;\n    padding: 0 2px;\n    color: var(--ds-text-4);\n    font-size: 9px;\n    font-weight: 600;\n    letter-spacing: 0.06em;\n    text-transform: uppercase;\n}\n\n.devstyle-changed-element {\n    display: flex;\n    justify-content: space-between;\n    gap: 8px;\n    padding: 6px 8px;\n    border: 1px solid var(--ds-border-subtle);\n    border-radius: 7px;\n    background: transparent;\n    color: var(--ds-text-2);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n    text-align: left;\n}\n\n.devstyle-changed-element:hover {\n    border-color: var(--ds-border);\n    background: var(--ds-surface);\n}\n\n.devstyle-reset-all {\n    margin-top: 8px;\n    height: 30px;\n    border: 1px solid var(--ds-danger-border);\n    border-radius: 7px;\n    background: transparent;\n    color: var(--ds-danger-text);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n}\n\n.devstyle-reset-all:hover {\n    background: var(--ds-danger-bg);\n}\n\n/* =====================================================\n   LAYOUT TREE INDENT\n   (set here instead of inline style=\"\" so a strict\n   Content-Security-Policy can't block it)\n===================================================== */\n\n.devstyle-layout-tree-node[data-layout-depth=\"1\"] {\n    margin-left: 8px;\n}\n.devstyle-layout-tree-node[data-layout-depth=\"2\"] {\n    margin-left: 16px;\n}\n.devstyle-layout-tree-node[data-layout-depth=\"3\"] {\n    margin-left: 24px;\n}\n.devstyle-layout-tree-node[data-layout-depth=\"4\"] {\n    margin-left: 32px;\n}\n.devstyle-layout-tree-node[data-layout-depth=\"5\"] {\n    margin-left: 40px;\n}\n.devstyle-layout-tree-node[data-layout-depth=\"6\"] {\n    margin-left: 48px;\n}\n\n/* =====================================================\n   EXPORT FORMAT SWITCH\n===================================================== */\n\n.devstyle-export-formats {\n    display: flex;\n    gap: 2px;\n    margin-bottom: 6px;\n    padding: 2px;\n    border-radius: 8px;\n    background: var(--ds-surface);\n}\n\n.devstyle-export-formats button {\n    flex: 1;\n    height: 24px;\n    border: none;\n    border-radius: 6px;\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n    font-weight: 600;\n}\n\n.devstyle-export-formats button:hover {\n    color: var(--ds-text);\n}\n\n.devstyle-export-formats button.is-active {\n    background: var(--ds-surface-3);\n    color: var(--ds-text);\n}\n\n/* =====================================================\n   COLOR FIELD: EYEDROPPER, SWATCHES, INVALID\n===================================================== */\n\n.devstyle-eyedropper {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    width: 36px;\n    height: 36px;\n    flex-shrink: 0;\n    border: 1px solid var(--ds-border);\n    border-radius: 7px;\n    background: var(--ds-surface);\n    color: var(--ds-text-2);\n    cursor: pointer;\n}\n\n.devstyle-eyedropper:hover {\n    background: var(--ds-surface-3);\n    color: var(--ds-text);\n}\n\n.devstyle-field input[type=\"text\"].is-invalid {\n    border-color: var(--ds-danger);\n}\n\n.devstyle-swatches {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 5px;\n    margin-top: 7px;\n}\n\n.devstyle-swatches:empty {\n    display: none;\n}\n\n.devstyle-swatch {\n    width: 18px;\n    height: 18px;\n    padding: 0;\n    border: 1px solid rgba(var(--ds-contrast-rgb), 0.18);\n    border-radius: 50%;\n    background: var(--swatch);\n    cursor: pointer;\n}\n\n.devstyle-swatch:hover {\n    transform: scale(1.15);\n    border-color: var(--ds-primary);\n}\n\n/* =====================================================\n   CONTRAST CHECKER\n===================================================== */\n\n.devstyle-contrast {\n    margin: -2px 0 12px;\n    padding: 8px 10px;\n    border: 1px solid var(--ds-border-subtle);\n    border-radius: 8px;\n    background: var(--ds-bg-2);\n    font-size: 11px;\n}\n\n.devstyle-contrast:empty {\n    display: none;\n}\n\n.devstyle-contrast-row {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n}\n\n.devstyle-contrast-label {\n    color: var(--ds-text-3);\n}\n\n.devstyle-contrast-ratio {\n    flex: 1;\n    color: var(--ds-text);\n    font-weight: 700;\n    font-variant-numeric: tabular-nums;\n}\n\n.devstyle-contrast-badge {\n    padding: 2px 6px;\n    border-radius: 999px;\n    font-size: 10px;\n    font-weight: 700;\n}\n\n.devstyle-contrast-badge.is-pass {\n    background: var(--ds-success-bg);\n    color: var(--ds-success-text);\n}\n\n.devstyle-contrast-badge.is-fail {\n    background: var(--ds-danger-bg);\n    color: var(--ds-danger-text);\n}\n\n.devstyle-contrast-note {\n    display: flex;\n    align-items: center;\n    gap: 5px;\n    margin-top: 5px;\n    color: var(--ds-text-4);\n    font-size: 10px;\n}\n\n.devstyle-contrast-chip {\n    display: inline-block;\n    width: 10px;\n    height: 10px;\n    flex-shrink: 0;\n    border: 1px solid rgba(var(--ds-contrast-rgb), 0.2);\n    border-radius: 3px;\n    background: var(--swatch);\n}\n\n.devstyle-contrast-fix {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    width: 100%;\n    margin-top: 7px;\n    padding: 6px 8px;\n    border: 1px solid var(--ds-border);\n    border-radius: 7px;\n    background: var(--ds-surface);\n    color: var(--ds-text);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n}\n\n.devstyle-contrast-fix:hover {\n    background: var(--ds-surface-3);\n}\n\n/* =====================================================\n   SAVED CHANGES BANNER + TOAST\n===================================================== */\n\n#devstyle-saved-banner,\n#devstyle-toast {\n    position: fixed;\n    top: 16px;\n    left: 50%;\n    z-index: 2147483647;\n    transform: translateX(-50%);\n    box-sizing: border-box;\n    max-width: calc(100vw - 32px);\n    border: 1px solid var(--ds-border);\n    border-radius: 12px;\n    background: var(--ds-bg);\n    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);\n    color: var(--ds-text);\n    font-family: var(--ds-font);\n}\n\n#devstyle-saved-banner {\n    display: flex;\n    align-items: center;\n    gap: 16px;\n    padding: 12px 12px 12px 16px;\n}\n\n.devstyle-saved-text {\n    display: flex;\n    flex-direction: column;\n    gap: 2px;\n    font-size: 13px;\n}\n\n.devstyle-saved-text span {\n    color: var(--ds-text-3);\n    font-size: 11px;\n}\n\n.devstyle-saved-actions {\n    display: flex;\n    gap: 6px;\n}\n\n.devstyle-saved-actions button {\n    height: 30px;\n    padding: 0 12px;\n    border: 1px solid var(--ds-border);\n    border-radius: 7px;\n    background: var(--ds-surface);\n    color: var(--ds-text);\n    cursor: pointer;\n    font: inherit;\n    font-size: 12px;\n    font-weight: 600;\n}\n\n.devstyle-saved-actions button.is-primary {\n    border-color: var(--ds-primary);\n    background: var(--ds-primary);\n    color: var(--ds-on-primary);\n}\n\n.devstyle-saved-actions button.is-danger {\n    border-color: var(--ds-danger-border);\n    background: transparent;\n    color: var(--ds-danger-text);\n}\n\n#devstyle-toast {\n    padding: 10px 16px;\n    font-size: 12px;\n}\n\n.devstyle-changes-saved {\n    margin-top: 6px;\n    padding: 0 2px;\n    color: var(--ds-text-4);\n    font-size: 10px;\n}\n\n/* =====================================================\n   FONT PICKER\n===================================================== */\n\n.devstyle-font-picker {\n    position: relative;\n}\n\n.devstyle-font-picker input {\n    width: 100%;\n}\n\n.devstyle-font-list {\n    position: absolute;\n    top: calc(100% + 4px);\n    left: 0;\n    right: 0;\n    z-index: 10;\n    max-height: 260px;\n    overflow-y: auto;\n    padding: 4px;\n    border: 1px solid var(--ds-border);\n    border-radius: 8px;\n    background: var(--ds-bg);\n    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);\n    scrollbar-color: var(--ds-border) transparent;\n    scrollbar-width: thin;\n}\n\n.devstyle-font-list[hidden] {\n    display: none;\n}\n\n.devstyle-font-group {\n    padding: 8px 8px 4px;\n    color: var(--ds-text-4);\n    font-size: 9px;\n    font-weight: 700;\n    letter-spacing: 0.06em;\n    text-transform: uppercase;\n}\n\n.devstyle-font-option {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 8px;\n    padding: 7px 8px;\n    border-radius: 6px;\n    color: var(--ds-text);\n    cursor: pointer;\n}\n\n.devstyle-font-option:hover,\n.devstyle-font-option.is-active {\n    background: var(--ds-surface);\n}\n\n.devstyle-font-name {\n    overflow: hidden;\n    font-size: 15px;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n.devstyle-font-tag {\n    flex-shrink: 0;\n    padding: 1px 6px;\n    border-radius: 999px;\n    background: var(--ds-surface);\n    color: var(--ds-text-3);\n    font-size: 9px;\n}\n\n.devstyle-font-empty {\n    padding: 10px 8px;\n    color: var(--ds-text-4);\n    font-size: 11px;\n}\n\n.devstyle-font-actions {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    margin-top: 7px;\n    color: var(--ds-text-4);\n    font-size: 10px;\n}\n\n.devstyle-font-actions:empty {\n    display: none;\n}\n\n.devstyle-font-actions span {\n    flex: 1;\n}\n\n.devstyle-font-actions button {\n    height: 24px;\n    padding: 0 8px;\n    border: 1px solid var(--ds-border);\n    border-radius: 6px;\n    background: var(--ds-surface);\n    color: var(--ds-text);\n    cursor: pointer;\n    font: inherit;\n    font-size: 10px;\n}\n\n.devstyle-font-actions button:hover {\n    background: var(--ds-surface-3);\n}\n\n.devstyle-font-warning {\n    margin-top: 7px;\n    padding: 6px 8px;\n    border-radius: 6px;\n    background: var(--ds-warning-bg);\n    color: var(--ds-warning-text);\n    font-size: 10px;\n    line-height: 1.4;\n}\n\n.devstyle-font-warning[hidden] {\n    display: none;\n}\n\n.devstyle-font-more {\n    padding: 8px;\n    color: var(--ds-text-4);\n    font-size: 10px;\n    text-align: center;\n}\n\n/* =====================================================\n   STATE BAR (Normal / :hover / :focus / :active)\n===================================================== */\n\n.devstyle-state-bar {\n    display: flex;\n    gap: 2px;\n    margin: 10px 10px 0;\n    padding: 2px;\n    border-radius: 8px;\n    background: var(--ds-surface);\n}\n\n.devstyle-state-bar button {\n    position: relative;\n    flex: 1;\n    height: 26px;\n    border: none;\n    border-radius: 6px;\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n    font-weight: 600;\n}\n\n.devstyle-state-bar button:hover {\n    color: var(--ds-text);\n}\n\n.devstyle-state-bar button.is-active {\n    background: var(--ds-surface-3);\n    color: var(--ds-text);\n}\n\n/* A dot marks states that have changes on this element. */\n.devstyle-state-dot {\n    display: none;\n    position: absolute;\n    top: 4px;\n    right: 6px;\n    width: 5px;\n    height: 5px;\n    border-radius: 50%;\n    background: var(--ds-accent);\n}\n\n.devstyle-state-bar button.has-changes .devstyle-state-dot {\n    display: block;\n}\n\n.devstyle-state-note {\n    margin: 6px 10px 0;\n    padding: 6px 8px;\n    border-radius: 6px;\n    background: var(--ds-info-bg);\n    color: var(--ds-info-text);\n    font-size: 10px;\n    line-height: 1.4;\n}\n\n.devstyle-state-note[hidden] {\n    display: none;\n}\n\n/* Blue outline while editing a state, so it's clear edits\n   don't go to the normal look. */\n#devstyle-panel.devstyle-editing-state {\n    border-color: var(--ds-accent);\n}\n\n.devstyle-change-state {\n    margin-left: 3px;\n    padding: 0 4px;\n    border-radius: 4px;\n    background: var(--ds-info-bg);\n    color: var(--ds-info-text);\n}\n\n/* =====================================================\n   SHADOW BUILDER\n===================================================== */\n\n.devstyle-shadow-presets {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 6px;\n}\n\n.devstyle-shadow-preset {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 8px;\n    padding: 12px 4px 7px;\n    border: 1px solid var(--ds-border);\n    border-radius: 8px;\n    /* Light tile, like a page, so the sample shadows are visible. */\n    background: linear-gradient(var(--ds-surface) 0 62%, var(--ds-surface) 62% 100%);\n    color: var(--ds-text-2);\n    cursor: pointer;\n    font: inherit;\n    font-size: 10px;\n}\n\n.devstyle-shadow-preset:hover {\n    border-color: var(--ds-border-strong);\n}\n\n/* Light tile so dark shadows are visible on the dark panel. */\n.devstyle-shadow-sample {\n    width: 34px;\n    height: 18px;\n    margin-bottom: 4px;\n    border-radius: 5px;\n    background: var(--ds-primary);\n}\n\n.devstyle-shadow-layers {\n    display: flex;\n    flex-direction: column;\n    gap: 8px;\n    margin-top: 10px;\n}\n\n.devstyle-shadow-empty {\n    padding: 8px;\n    color: var(--ds-text-4);\n    font-size: 11px;\n}\n\n.devstyle-shadow-layer {\n    padding: 8px 10px 10px;\n    border: 1px solid var(--ds-border-subtle);\n    border-radius: 8px;\n    background: var(--ds-bg-2);\n}\n\n.devstyle-shadow-layer-head {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    margin-bottom: 6px;\n    color: var(--ds-text-3);\n    font-size: 10px;\n    font-weight: 700;\n    letter-spacing: 0.04em;\n    text-transform: uppercase;\n}\n\n.devstyle-shadow-layer-head > span {\n    flex: 1;\n}\n\n#devstyle-panel .devstyle-shadow-inset {\n    display: flex;\n    align-items: center;\n    gap: 4px;\n    margin: 0;\n    color: var(--ds-text-2);\n    font-weight: 500;\n    letter-spacing: 0;\n    text-transform: none;\n    cursor: pointer;\n}\n\n.devstyle-shadow-layer-head button {\n    width: 22px;\n    height: 22px;\n    border: none;\n    border-radius: 6px;\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n    font-size: 15px;\n}\n\n.devstyle-shadow-layer-head button:hover {\n    background: var(--ds-surface-3);\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-shadow-slider {\n    display: grid;\n    grid-template-columns: 42px 1fr 52px;\n    align-items: center;\n    gap: 8px;\n    margin: 0;\n    color: var(--ds-text-3);\n    font-size: 10px;\n}\n\n#devstyle-panel .devstyle-shadow-slider input[type=\"number\"] {\n    width: 52px;\n    height: 26px;\n    padding: 0 6px;\n    font-size: 11px;\n}\n\n.devstyle-shadow-slider input[type=\"range\"],\n.devstyle-shadow-color-row input[type=\"range\"] {\n    width: 100%;\n    accent-color: var(--ds-accent);\n}\n\n.devstyle-shadow-color-row {\n    display: grid;\n    grid-template-columns: 36px 1fr 36px;\n    align-items: center;\n    gap: 8px;\n    margin-top: 6px;\n    color: var(--ds-text-3);\n    font-size: 10px;\n    text-align: right;\n}\n\n#devstyle-panel .devstyle-shadow-color-row input[type=\"color\"] {\n    width: 36px;\n    height: 26px;\n}\n\n.devstyle-shadow-add {\n    width: 100%;\n    height: 30px;\n    margin-top: 8px;\n    border: 1px dashed var(--ds-border);\n    border-radius: 8px;\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n}\n\n.devstyle-shadow-add:hover:not(:disabled) {\n    border-color: var(--ds-border-strong);\n    color: var(--ds-text);\n}\n\n.devstyle-shadow-add:disabled {\n    opacity: 0.4;\n    cursor: default;\n}\n\n/* =====================================================\n   MEASURE TOOL\n===================================================== */\n\n#devstyle-measure {\n    position: fixed;\n    inset: 0;\n    z-index: 2147483646;\n    pointer-events: none;\n    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;\n}\n\n#devstyle-measure > * {\n    position: absolute;\n    box-sizing: border-box;\n}\n\n.devstyle-measure-selected {\n    outline: 1px solid var(--ds-accent);\n}\n\n.devstyle-measure-target {\n    outline: 1px dashed #f43f5e;\n}\n\n.devstyle-measure-line {\n    background: #f43f5e;\n}\n\n.devstyle-measure-line.is-horizontal {\n    height: 1px;\n}\n\n.devstyle-measure-line.is-vertical {\n    width: 1px;\n}\n\n/* End caps */\n.devstyle-measure-line::before,\n.devstyle-measure-line::after {\n    content: \"\";\n    position: absolute;\n    background: #f43f5e;\n}\n\n.devstyle-measure-line.is-horizontal::before,\n.devstyle-measure-line.is-horizontal::after {\n    top: -3px;\n    width: 1px;\n    height: 7px;\n}\n\n.devstyle-measure-line.is-horizontal::before {\n    left: 0;\n}\n.devstyle-measure-line.is-horizontal::after {\n    right: 0;\n}\n\n.devstyle-measure-line.is-vertical::before,\n.devstyle-measure-line.is-vertical::after {\n    left: -3px;\n    width: 7px;\n    height: 1px;\n}\n\n.devstyle-measure-line.is-vertical::before {\n    top: 0;\n}\n.devstyle-measure-line.is-vertical::after {\n    bottom: 0;\n}\n\n.devstyle-measure-label {\n    transform: translate(-50%, -50%);\n    padding: 2px 5px;\n    border-radius: 4px;\n    background: #f43f5e;\n    color: var(--ds-text);\n    font-size: 10px;\n    font-weight: 600;\n    line-height: 1.3;\n    white-space: nowrap;\n}\n\n.devstyle-measure-label.is-margin {\n    background: #c2410c;\n}\n\n.devstyle-measure-label.is-padding {\n    background: #15803d;\n}\n\n.devstyle-measure-label.is-size {\n    background: var(--ds-accent);\n}\n\n/* Padding / margin areas drawn as thick translucent borders. */\n.devstyle-measure-margin {\n    border-style: solid;\n    border-color: rgba(249, 115, 22, 0.25);\n}\n\n.devstyle-measure-padding {\n    border-style: solid;\n    border-color: rgba(34, 197, 94, 0.25);\n}\n\n#devstyle-measure.is-pinned .devstyle-measure-target {\n    outline-style: solid;\n}\n\n/* Dashed guides extend the selected element's edges in diagonal measurements. */\n.devstyle-measure-line.is-guide {\n    background: transparent;\n}\n\n.devstyle-measure-line.is-guide.is-horizontal {\n    border-top: 1px dashed rgba(244, 63, 94, 0.7);\n}\n\n.devstyle-measure-line.is-guide.is-vertical {\n    border-left: 1px dashed rgba(244, 63, 94, 0.7);\n}\n\n.devstyle-measure-line.is-guide::before,\n.devstyle-measure-line.is-guide::after {\n    display: none;\n}\n\n/* =====================================================\n   DEVSTYLE DESIGN SYSTEM\n   Loaded after content.css. Defines the theme tokens and\n   the panel's look: calm, dense and precise, like pro\n   design tools. Flat sections with hairline dividers,\n   28px controls, borders that appear on hover, one accent.\n===================================================== */\n\n/* ---------- Tokens: dark (default) ---------- */\n\n:host {\n    /* Segoe UI on Windows, SF on Mac. \"Inter\" is left out on purpose:\n       some Windows installs render it as italic. */\n    --ds-font: \"Segoe UI\", system-ui, -apple-system, Roboto, \"Helvetica Neue\", Arial, sans-serif;\n    --ds-mono: ui-monospace, \"SF Mono\", \"JetBrains Mono\", Menlo, Consolas, monospace;\n\n    --ds-bg: #1e1e21;\n    --ds-bg-2: #18181b;\n    --ds-surface: #2a2a2e;\n    --ds-surface-2: #313136;\n    --ds-surface-3: #3a3a40;\n    --ds-border-subtle: #2a2a2e;\n    --ds-border: #38383e;\n    --ds-border-strong: #4b4b52;\n\n    --ds-text: #f1f1f3;\n    --ds-text-2: #d2d2d7;\n    --ds-text-3: #a2a2ab;\n    --ds-text-4: #75757e;\n\n    --ds-primary: #f1f1f3;\n    --ds-primary-hover: #ffffff;\n    --ds-on-primary: #111114;\n\n    --ds-accent: #7c80ff;\n    --ds-accent-text: #a5a8ff;\n    --ds-accent-soft: rgba(124, 128, 255, 0.16);\n    --ds-accent-gradient: linear-gradient(135deg, #7dd3fc 0%, #818cf8 50%, #c084fc 100%);\n\n    --ds-info-bg: #1c2346;\n    --ds-info-text: #aab6ff;\n    --ds-danger: #ef4444;\n    --ds-danger-bg: #36161a;\n    --ds-danger-text: #ff9e9e;\n    --ds-danger-border: #6a2429;\n    --ds-success-bg: #11301f;\n    --ds-success-text: #7fe0a8;\n    --ds-warning-bg: #36280c;\n    --ds-warning-text: #f5c86a;\n\n    --ds-contrast-rgb: 255, 255, 255;\n\n    --ds-radius-sm: 5px;\n    --ds-radius: 7px;\n    --ds-radius-lg: 12px;\n\n    --ds-shadow:\n        0 0 0 1px rgba(0, 0, 0, 0.45), 0 24px 64px rgba(0, 0, 0, 0.5), 0 6px 16px rgba(0, 0, 0, 0.3);\n    --ds-shadow-pop: 0 10px 30px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(0, 0, 0, 0.35);\n\n    --ds-ease: cubic-bezier(0.2, 0, 0, 1);\n\n    color-scheme: dark;\n}\n\n/* ---------- Tokens: light ---------- */\n\n:host([data-theme=\"light\"]) {\n    --ds-bg: #ffffff;\n    --ds-bg-2: #f7f7f8;\n    --ds-surface: #f1f1f3;\n    --ds-surface-2: #e9e9ec;\n    --ds-surface-3: #e0e0e4;\n    --ds-border-subtle: #ececef;\n    --ds-border: #e0e0e5;\n    --ds-border-strong: #c7c7ce;\n\n    --ds-text: #141417;\n    --ds-text-2: #393940;\n    --ds-text-3: #66666f;\n    --ds-text-4: #92929b;\n\n    --ds-primary: #141417;\n    --ds-primary-hover: #2b2b30;\n    --ds-on-primary: #ffffff;\n\n    --ds-accent: #5558f2;\n    --ds-accent-text: #4447d9;\n    --ds-accent-soft: rgba(85, 88, 242, 0.12);\n\n    --ds-info-bg: #eef0ff;\n    --ds-info-text: #3b42c2;\n    --ds-danger-bg: #fff1f1;\n    --ds-danger-text: #c0262d;\n    --ds-danger-border: #f4c4c6;\n    --ds-success-bg: #ebfaf1;\n    --ds-success-text: #13784a;\n    --ds-warning-bg: #fff6e3;\n    --ds-warning-text: #956000;\n\n    --ds-contrast-rgb: 0, 0, 0;\n\n    --ds-shadow:\n        0 0 0 1px rgba(16, 16, 24, 0.08), 0 24px 60px rgba(16, 16, 24, 0.16),\n        0 6px 16px rgba(16, 16, 24, 0.08);\n    --ds-shadow-pop: 0 10px 30px rgba(16, 16, 24, 0.14), 0 0 0 1px rgba(16, 16, 24, 0.08);\n\n    color-scheme: light;\n}\n\n/* =====================================================\n   PANEL\n===================================================== */\n\n#devstyle-panel {\n    border: none;\n    border-radius: var(--ds-radius-lg);\n    background: var(--ds-bg);\n    box-shadow: var(--ds-shadow);\n    color: var(--ds-text);\n    font-family: var(--ds-font);\n    font-size: 12px;\n    font-style: normal;\n    -webkit-font-smoothing: antialiased;\n    letter-spacing: -0.003em;\n    animation: ds-panel-in 0.22s var(--ds-ease);\n}\n\n#devstyle-panel.devstyle-editing-state {\n    box-shadow:\n        0 0 0 1.5px var(--ds-accent),\n        var(--ds-shadow);\n}\n\n#devstyle-panel button,\n#devstyle-panel input,\n#devstyle-panel select {\n    font-family: inherit;\n}\n\n#devstyle-panel :focus-visible {\n    outline: 2px solid var(--ds-accent);\n    outline-offset: 1px;\n}\n\n/* =====================================================\n   HEADER\n===================================================== */\n\n#devstyle-panel .devstyle-header {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    min-height: 46px;\n    padding: 0 8px 0 12px;\n    border-bottom: 1px solid var(--ds-border-subtle);\n    background: var(--ds-bg);\n    cursor: grab;\n}\n\n#devstyle-panel .devstyle-header:active {\n    cursor: grabbing;\n}\n\n#devstyle-panel .devstyle-brand {\n    display: flex;\n    flex-shrink: 0;\n    align-items: center;\n    gap: 7px;\n    margin: 0;\n    font-size: 13px;\n    font-weight: 650;\n    letter-spacing: -0.01em;\n}\n\n#devstyle-panel .devstyle-logo {\n    display: block;\n    flex-shrink: 0;\n    border-radius: 6px;\n}\n\n#devstyle-panel .devstyle-selected-element {\n    flex: 1;\n    min-width: 0;\n    margin: 0;\n}\n\n.devstyle-chip {\n    /* Inline text (not flex) so it reads as one name: \"h1#title\". */\n    display: inline-block;\n    max-width: 100%;\n    overflow: hidden;\n    box-sizing: border-box;\n    text-overflow: ellipsis;\n    vertical-align: middle;\n    padding: 3px 7px;\n    border-radius: var(--ds-radius-sm);\n    background: var(--ds-surface);\n    font-family: var(--ds-mono);\n    font-size: 11px;\n    line-height: 1.3;\n    white-space: nowrap;\n}\n\n.devstyle-chip-tag {\n    color: var(--ds-accent-text);\n    font-weight: 600;\n}\n\n.devstyle-chip-meta {\n    color: var(--ds-text-3);\n}\n\n#devstyle-panel .devstyle-header-actions {\n    display: flex;\n    flex-shrink: 0;\n    gap: 2px;\n}\n\n#devstyle-panel .devstyle-header-button {\n    display: grid;\n    place-items: center;\n    width: 28px;\n    min-width: 28px;\n    height: 28px;\n    padding: 0;\n    border: none;\n    border-radius: var(--ds-radius);\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n    transition:\n        background 0.12s,\n        color 0.12s;\n}\n\n#devstyle-panel .devstyle-header-button:hover {\n    background: var(--ds-surface);\n    color: var(--ds-text);\n}\n\n/* =====================================================\n   SEGMENTED CONTROLS (state bar, export format)\n===================================================== */\n\n#devstyle-panel .devstyle-state-bar,\n#devstyle-panel .devstyle-export-formats {\n    display: flex;\n    gap: 2px;\n    padding: 2px;\n    border-radius: var(--ds-radius);\n    background: var(--ds-surface);\n}\n\n#devstyle-panel .devstyle-state-bar {\n    margin: 10px 12px 0;\n}\n\n#devstyle-panel .devstyle-state-bar button,\n#devstyle-panel .devstyle-export-formats button {\n    height: 24px;\n    border: none;\n    border-radius: var(--ds-radius-sm);\n    background: transparent;\n    color: var(--ds-text-3);\n    font-size: 11px;\n    font-weight: 550;\n    transition:\n        background 0.14s var(--ds-ease),\n        color 0.14s;\n}\n\n#devstyle-panel .devstyle-state-bar button:hover,\n#devstyle-panel .devstyle-export-formats button:hover {\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-state-bar button.is-active,\n#devstyle-panel .devstyle-export-formats button.is-active {\n    background: var(--ds-bg);\n    box-shadow:\n        0 1px 2px rgba(0, 0, 0, 0.18),\n        0 0 0 1px rgba(var(--ds-contrast-rgb), 0.06);\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-state-dot {\n    top: 5px;\n    right: 6px;\n    background: var(--ds-accent);\n}\n\n#devstyle-panel .devstyle-state-note {\n    margin: 8px 12px 0;\n    border-radius: var(--ds-radius);\n    background: var(--ds-accent-soft);\n    color: var(--ds-accent-text);\n    font-size: 11px;\n}\n\n/* =====================================================\n   SEARCH\n===================================================== */\n\n#devstyle-panel .devstyle-search-wrap {\n    position: relative;\n    margin: 10px 12px 6px;\n    padding: 0;\n    border: none;\n    background: none;\n}\n\n#devstyle-panel .devstyle-search-icon {\n    position: absolute;\n    top: 50%;\n    left: 9px;\n    display: flex;\n    transform: translateY(-50%);\n    color: var(--ds-text-4);\n    pointer-events: none;\n}\n\n#devstyle-panel #devstyle-search-input {\n    width: 100%;\n    height: 30px;\n    padding: 0 10px 0 30px;\n    border: 1px solid transparent;\n    border-radius: var(--ds-radius);\n    background: var(--ds-surface);\n    color: var(--ds-text);\n    font-size: 12px;\n    box-sizing: border-box;\n    transition:\n        border-color 0.12s,\n        background 0.12s;\n}\n\n#devstyle-panel #devstyle-search-input::placeholder {\n    color: var(--ds-text-4);\n}\n\n#devstyle-panel #devstyle-search-input:hover {\n    border-color: var(--ds-border);\n}\n\n#devstyle-panel #devstyle-search-input:focus {\n    border-color: var(--ds-accent);\n    background: var(--ds-bg);\n    outline: none;\n    box-shadow: 0 0 0 3px var(--ds-accent-soft);\n}\n\n/* =====================================================\n   SECTIONS (flat, hairline dividers)\n===================================================== */\n\n#devstyle-panel .devstyle-content {\n    padding: 0 0 8px;\n    background: var(--ds-bg);\n    scrollbar-color: var(--ds-border) transparent;\n    scrollbar-width: thin;\n}\n\n#devstyle-panel .devstyle-category {\n    margin: 0;\n    border: none;\n    border-bottom: 1px solid var(--ds-border-subtle);\n    border-radius: 0;\n    background: transparent;\n    box-shadow: none;\n    overflow: visible;\n}\n\n#devstyle-panel .devstyle-category-header {\n    position: sticky;\n    top: 0;\n    z-index: 2;\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    width: 100%;\n    height: 38px;\n    min-height: 38px;\n    margin: 0;\n    padding: 0 12px;\n    border: none;\n    border-radius: 0;\n    background: var(--ds-bg);\n    color: var(--ds-text);\n    cursor: pointer;\n    font-size: 12px;\n    font-weight: 600;\n    text-align: left;\n}\n\n#devstyle-panel .devstyle-category-header:hover {\n    background: var(--ds-bg);\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-category-header:hover .devstyle-arrow {\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-category-left {\n    gap: 9px;\n    font-size: 12px;\n    font-weight: 600;\n}\n\n#devstyle-panel .devstyle-category-icon {\n    display: grid;\n    place-items: center;\n    width: 16px;\n    min-width: 16px;\n    height: 16px;\n    margin: 0;\n    padding: 0;\n    border: none;\n    border-radius: 0;\n    background: none;\n    color: var(--ds-text-3);\n    font-size: 0;\n}\n\n#devstyle-panel .devstyle-category.is-open .devstyle-category-icon {\n    color: var(--ds-accent-text);\n}\n\n#devstyle-panel .devstyle-arrow {\n    display: grid;\n    place-items: center;\n    width: 20px;\n    height: 20px;\n    color: var(--ds-text-4);\n    font-size: 0;\n    transition:\n        transform 0.18s var(--ds-ease),\n        color 0.12s;\n}\n\n#devstyle-panel .devstyle-category.is-open .devstyle-arrow {\n    transform: rotate(180deg);\n}\n\n/* Section body: a 2-column grid. Number fields sit side by\n   side (Width | Height); everything else spans the row. */\n#devstyle-panel .devstyle-category-content {\n    grid-template-columns: 1fr 1fr;\n    column-gap: 8px;\n    row-gap: 10px;\n    padding: 2px 12px 14px;\n    border: none;\n    background: transparent;\n    animation: ds-reveal 0.18s var(--ds-ease);\n}\n\n#devstyle-panel .devstyle-category-content > * {\n    grid-column: 1 / -1;\n    min-width: 0;\n}\n\n#devstyle-panel\n    .devstyle-category-content\n    > .devstyle-field:has(> .devstyle-input-row > .devstyle-unit) {\n    grid-column: span 1;\n}\n\n#devstyle-panel.devstyle-compact .devstyle-category.is-open .devstyle-category-content {\n    display: grid;\n}\n\n/* Sticky \"current section\" highlight from the scroll tracker */\n#devstyle-panel .devstyle-category.active-sticky .devstyle-category-header {\n    box-shadow: 0 1px 0 var(--ds-border-subtle);\n}\n\n/* =====================================================\n   FIELDS\n===================================================== */\n\n#devstyle-panel .devstyle-field {\n    margin: 0;\n}\n\n#devstyle-panel .devstyle-field label {\n    display: block;\n    margin: 0 0 5px;\n    color: var(--ds-text-3);\n    font-size: 11px;\n    font-weight: 500;\n    letter-spacing: 0;\n}\n\n#devstyle-panel .devstyle-field input[type=\"text\"],\n#devstyle-panel .devstyle-field input[type=\"number\"],\n#devstyle-panel .devstyle-field select,\n#devstyle-panel .devstyle-font-picker input {\n    height: 28px;\n    min-height: 28px;\n    padding: 0 8px;\n    border: 1px solid transparent;\n    border-radius: var(--ds-radius);\n    background: var(--ds-surface);\n    color: var(--ds-text);\n    font-size: 12px;\n    font-variant-numeric: tabular-nums;\n    box-shadow: none;\n    box-sizing: border-box;\n    transition:\n        border-color 0.12s,\n        background 0.12s,\n        box-shadow 0.12s;\n}\n\n#devstyle-panel .devstyle-field input[type=\"text\"]:hover,\n#devstyle-panel .devstyle-field input[type=\"number\"]:hover,\n#devstyle-panel .devstyle-field select:hover,\n#devstyle-panel .devstyle-font-picker input:hover {\n    border-color: var(--ds-border);\n}\n\n#devstyle-panel .devstyle-field input[type=\"text\"]:focus,\n#devstyle-panel .devstyle-field input[type=\"number\"]:focus,\n#devstyle-panel .devstyle-field select:focus,\n#devstyle-panel .devstyle-font-picker input:focus {\n    border-color: var(--ds-accent);\n    background: var(--ds-bg);\n    outline: none;\n    box-shadow: 0 0 0 3px var(--ds-accent-soft);\n}\n\n#devstyle-panel .devstyle-field select {\n    padding-right: 26px;\n    appearance: none;\n    cursor: pointer;\n    /* Chevron drawn with gradients: a data: image would be\n       blocked by a strict Content-Security-Policy (img-src). */\n    background-image:\n        linear-gradient(45deg, transparent 50%, var(--ds-text-4) 50%),\n        linear-gradient(135deg, var(--ds-text-4) 50%, transparent 50%);\n    background-position:\n        calc(100% - 13px) 55%,\n        calc(100% - 9px) 55%;\n    background-size: 4px 4px;\n    background-repeat: no-repeat;\n}\n\n#devstyle-panel .devstyle-field select option {\n    background: var(--ds-bg);\n    color: var(--ds-text);\n}\n\n/* Unit inside the field (240 px), not a separate box */\n#devstyle-panel .devstyle-input-row {\n    position: relative;\n    gap: 6px;\n}\n\n#devstyle-panel .devstyle-input-row:has(> .devstyle-unit) input[type=\"number\"] {\n    width: 100%;\n    padding-right: 26px;\n}\n\n#devstyle-panel .devstyle-unit {\n    position: absolute;\n    top: 50%;\n    right: 8px;\n    width: auto;\n    min-width: 0;\n    height: auto;\n    padding: 0;\n    border: none;\n    background: none;\n    color: var(--ds-text-4);\n    font-size: 10.5px;\n    transform: translateY(-50%);\n    pointer-events: none;\n}\n\n/* Drag a number field's label to change its value */\n#devstyle-panel .devstyle-field.is-scrubbable > label {\n    cursor: ew-resize;\n    user-select: none;\n}\n\n#devstyle-panel .devstyle-field.is-scrubbable > label:hover {\n    color: var(--ds-text);\n}\n\n#devstyle-panel.is-scrubbing,\n#devstyle-panel.is-scrubbing * {\n    cursor: ew-resize !important;\n}\n\n/* Color field */\n#devstyle-panel .devstyle-field input[type=\"color\"] {\n    width: 28px;\n    min-width: 28px;\n    height: 28px;\n    padding: 3px;\n    border: 1px solid var(--ds-border);\n    border-radius: var(--ds-radius);\n    background: var(--ds-surface);\n}\n\n#devstyle-panel .devstyle-eyedropper {\n    width: 28px;\n    height: 28px;\n    border: none;\n    border-radius: var(--ds-radius);\n    background: transparent;\n    color: var(--ds-text-3);\n}\n\n#devstyle-panel .devstyle-eyedropper:hover {\n    background: var(--ds-surface);\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-swatch {\n    width: 16px;\n    height: 16px;\n    border: 1px solid rgba(var(--ds-contrast-rgb), 0.16);\n    transition: transform 0.12s var(--ds-ease);\n}\n\n/* Option buttons inside flex/grid/box sections */\n#devstyle-panel .devstyle-category-content button:not(.devstyle-header-button) {\n    transition:\n        background 0.12s,\n        border-color 0.12s,\n        color 0.12s,\n        transform 0.08s;\n}\n\n#devstyle-panel button:active:not(:disabled) {\n    transform: scale(0.97);\n}\n\n/* =====================================================\n   FOOTER\n===================================================== */\n\n#devstyle-panel .devstyle-footer {\n    padding: 10px 12px 10px;\n    border-top: 1px solid var(--ds-border-subtle);\n    background: var(--ds-bg);\n}\n\n#devstyle-panel .devstyle-history-bar {\n    gap: 2px;\n    margin-bottom: 8px;\n}\n\n#devstyle-panel .devstyle-icon-button {\n    display: grid;\n    place-items: center;\n    width: 28px;\n    height: 28px;\n    border: none;\n    border-radius: var(--ds-radius);\n    background: transparent;\n    color: var(--ds-text-2);\n}\n\n#devstyle-panel .devstyle-icon-button:hover:not(:disabled) {\n    background: var(--ds-surface);\n}\n\n#devstyle-panel .devstyle-change-count {\n    padding-left: 6px;\n    color: var(--ds-text-3);\n    font-size: 11px;\n}\n\n#devstyle-panel .devstyle-text-button {\n    display: inline-flex;\n    align-items: center;\n    gap: 5px;\n    height: 28px;\n    padding: 0 9px;\n    border: none;\n    border-radius: var(--ds-radius);\n    background: transparent;\n    color: var(--ds-text-2);\n    font-size: 11px;\n    font-weight: 550;\n}\n\n#devstyle-panel .devstyle-text-button:hover:not(:disabled) {\n    background: var(--ds-surface);\n}\n\n#devstyle-panel .devstyle-export-formats {\n    margin-bottom: 8px;\n}\n\n#devstyle-panel .devstyle-copy-row {\n    gap: 6px;\n}\n\n#devstyle-panel .devstyle-copy {\n    height: 32px;\n    border-radius: var(--ds-radius);\n    background: var(--ds-primary);\n    color: var(--ds-on-primary);\n    font-size: 12px;\n    font-weight: 600;\n    letter-spacing: -0.005em;\n    transition:\n        background 0.12s,\n        transform 0.08s;\n}\n\n#devstyle-panel .devstyle-copy:hover {\n    background: var(--ds-primary-hover);\n}\n\n#devstyle-panel .devstyle-copy-secondary {\n    height: 32px;\n    padding: 0 12px;\n    border: 1px solid var(--ds-border);\n    border-radius: var(--ds-radius);\n    background: transparent;\n    color: var(--ds-text);\n    font-size: 12px;\n    font-weight: 550;\n}\n\n/* Copy confirmation */\n#devstyle-panel .devstyle-copy.is-done,\n#devstyle-panel .devstyle-copy-secondary.is-done {\n    background: #16a34a;\n    border-color: #16a34a;\n    color: #ffffff;\n}\n\n#devstyle-panel .devstyle-status {\n    margin-top: 7px;\n    color: var(--ds-text-4);\n    font-size: 10.5px;\n}\n\n/* =====================================================\n   CHANGES / CONTRAST / SHADOW details on the new tokens\n===================================================== */\n\n#devstyle-panel .devstyle-change-row {\n    border-radius: var(--ds-radius);\n    background: var(--ds-surface);\n}\n\n#devstyle-panel .devstyle-change-prop {\n    color: var(--ds-accent-text);\n    font-family: var(--ds-mono);\n}\n\n#devstyle-panel .devstyle-changes-badge:not(:empty) {\n    background: var(--ds-accent);\n}\n\n#devstyle-panel .devstyle-contrast,\n#devstyle-panel .devstyle-shadow-layer {\n    border: 1px solid var(--ds-border-subtle);\n    border-radius: var(--ds-radius);\n    background: var(--ds-bg-2);\n}\n\n#devstyle-panel .devstyle-shadow-slider input[type=\"range\"],\n#devstyle-panel .devstyle-shadow-color-row input[type=\"range\"] {\n    accent-color: var(--ds-accent);\n}\n\n#devstyle-panel .devstyle-font-list {\n    border: none;\n    border-radius: var(--ds-radius-lg);\n    background: var(--ds-bg);\n    box-shadow: var(--ds-shadow-pop);\n}\n\n#devstyle-panel .devstyle-font-option.is-active,\n#devstyle-panel .devstyle-font-option:hover {\n    background: var(--ds-accent-soft);\n}\n\n/* =====================================================\n   INSPECT MODE: badge + hovered element label\n===================================================== */\n\n#devstyle-highlight {\n    border: 1.5px solid var(--ds-accent);\n    border-radius: 2px;\n    background: var(--ds-accent-soft);\n    transition:\n        left 0.06s linear,\n        top 0.06s linear,\n        width 0.06s linear,\n        height 0.06s linear;\n}\n\n#devstyle-highlight-label {\n    position: absolute;\n    bottom: 100%;\n    left: -1.5px;\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    margin-bottom: 4px;\n    padding: 3px 6px 3px 3px;\n    border-radius: var(--ds-radius-sm);\n    background: var(--ds-bg);\n    box-shadow: var(--ds-shadow-pop);\n    color: var(--ds-text);\n    font-family: var(--ds-font);\n    white-space: nowrap;\n}\n\n#devstyle-highlight-label.is-below {\n    top: 100%;\n    bottom: auto;\n    margin-top: 4px;\n    margin-bottom: 0;\n}\n\n#devstyle-highlight-label .devstyle-chip {\n    padding: 2px 5px;\n}\n\n.devstyle-highlight-size {\n    color: var(--ds-text-3);\n    font-family: var(--ds-mono);\n    font-size: 10.5px;\n}\n\n#devstyle-inspect-badge {\n    position: fixed;\n    top: 14px;\n    left: 50%;\n    z-index: 2147483647;\n    display: flex;\n    align-items: center;\n    gap: 9px;\n    padding: 7px 8px 7px 7px;\n    border-radius: 999px;\n    background: var(--ds-bg);\n    box-shadow: var(--ds-shadow-pop);\n    color: var(--ds-text);\n    font-family: var(--ds-font);\n    font-size: 12px;\n    -webkit-font-smoothing: antialiased;\n    transform: translateX(-50%);\n    animation: ds-badge-in 0.24s var(--ds-ease);\n    pointer-events: none;\n}\n\n#devstyle-inspect-badge .devstyle-logo {\n    border-radius: 999px;\n}\n\n.devstyle-inspect-name {\n    font-size: 13px;\n    font-weight: 650;\n    letter-spacing: -0.01em;\n}\n\n.devstyle-inspect-divider {\n    width: 1px;\n    height: 14px;\n    background: var(--ds-border);\n}\n\n.devstyle-inspect-hint {\n    color: var(--ds-text-3);\n}\n\n#devstyle-inspect-badge kbd {\n    padding: 2px 6px;\n    border-radius: 999px;\n    background: var(--ds-surface);\n    color: var(--ds-text-2);\n    font-family: var(--ds-font);\n    font-size: 10.5px;\n    font-weight: 600;\n}\n\n/* Saved-changes banner and toast use the tokens too */\n#devstyle-saved-banner,\n#devstyle-toast {\n    border: none;\n    background: var(--ds-bg);\n    box-shadow: var(--ds-shadow);\n    color: var(--ds-text);\n    font-family: var(--ds-font);\n}\n\n/* =====================================================\n   MOTION\n===================================================== */\n\n@keyframes ds-panel-in {\n    from {\n        opacity: 0;\n        transform: translateY(6px) scale(0.985);\n    }\n}\n\n@keyframes ds-reveal {\n    from {\n        opacity: 0;\n        transform: translateY(-3px);\n    }\n}\n\n@keyframes ds-badge-in {\n    from {\n        opacity: 0;\n        transform: translate(-50%, -6px);\n    }\n}\n\n@media (prefers-reduced-motion: reduce) {\n    #devstyle-panel,\n    #devstyle-panel *,\n    #devstyle-inspect-badge,\n    #devstyle-highlight {\n        animation: none !important;\n        transition: none !important;\n    }\n}\n\n/* Box model center: size on its own line, \"content\" above it */\n#devstyle-panel .devstyle-box-content {\n    flex-direction: column;\n    gap: 1px;\n    min-height: 40px;\n    padding: 4px 2px;\n    background: var(--ds-accent-soft);\n    color: var(--ds-text-2);\n    font-size: 9px;\n    line-height: 1.2;\n}\n\n#devstyle-panel .devstyle-box-content strong {\n    color: var(--ds-text);\n    font-family: var(--ds-mono);\n    font-size: 9.5px;\n    font-weight: 600;\n    white-space: nowrap;\n}\n\n/* Flexbox / Grid dropdowns sit side by side */\n#devstyle-panel [data-category=\"flex\"] .devstyle-category-content > .devstyle-field:has(> select),\n#devstyle-panel [data-category=\"grid\"] .devstyle-category-content > .devstyle-field:has(> select) {\n    grid-column: span 1;\n}\n\n/* =====================================================\n   v2.5: element tools, code editor, hidden list, assets\n   ===================================================== */\n\n#devstyle-panel .devstyle-tools {\n    display: grid;\n    grid-template-columns: repeat(4, 1fr);\n    gap: 4px;\n    margin: 8px 12px 0;\n}\n\n#devstyle-panel .devstyle-tool {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    gap: 5px;\n    height: 28px;\n    padding: 0 6px;\n    border: 1px solid var(--ds-border);\n    border-radius: var(--ds-radius);\n    background: transparent;\n    color: var(--ds-text-2);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n    font-weight: 550;\n    transition:\n        background 0.14s var(--ds-ease),\n        color 0.14s,\n        border-color 0.14s;\n}\n\n#devstyle-panel .devstyle-tool:hover {\n    border-color: var(--ds-border-strong);\n    background: var(--ds-surface);\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-tool.is-active {\n    border-color: var(--ds-accent);\n    background: var(--ds-accent-soft);\n    color: var(--ds-accent-text);\n}\n\n#devstyle-panel .devstyle-tool:focus-visible,\n#devstyle-panel .devstyle-switch:focus-visible {\n    outline: 2px solid var(--ds-accent);\n    outline-offset: 1px;\n}\n\n/* ---------- segmented ---------- */\n\n#devstyle-panel .devstyle-segmented {\n    display: flex;\n    gap: 2px;\n    padding: 2px;\n    border-radius: var(--ds-radius);\n    background: var(--ds-surface);\n}\n\n#devstyle-panel .devstyle-segmented button {\n    flex: 1;\n    height: 24px;\n    border: none;\n    border-radius: var(--ds-radius-sm);\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11px;\n    font-weight: 550;\n}\n\n#devstyle-panel .devstyle-segmented button:hover {\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-segmented button.is-active {\n    background: var(--ds-bg);\n    box-shadow:\n        0 1px 2px rgba(0, 0, 0, 0.18),\n        0 0 0 1px rgba(var(--ds-contrast-rgb), 0.06);\n    color: var(--ds-text);\n}\n\n/* ---------- code editor ---------- */\n\n#devstyle-panel .devstyle-code-field {\n    grid-column: 1 / -1;\n}\n\n#devstyle-panel .devstyle-code {\n    position: relative;\n    min-height: 72px;\n    border: 1px solid var(--ds-border);\n    border-radius: var(--ds-radius);\n    background: var(--ds-bg-2);\n    overflow: hidden;\n}\n\n#devstyle-panel .devstyle-code:focus-within {\n    border-color: var(--ds-accent);\n    box-shadow: 0 0 0 3px var(--ds-accent-soft);\n}\n\n#devstyle-panel .devstyle-code-highlight,\n#devstyle-panel .devstyle-code-input {\n    box-sizing: border-box;\n    margin: 0;\n    padding: 9px 10px;\n    border: none;\n    font-family: var(--ds-mono);\n    font-size: 11.5px;\n    line-height: 1.6;\n    tab-size: 2;\n    white-space: pre;\n    letter-spacing: 0;\n}\n\n#devstyle-panel .devstyle-code-highlight {\n    position: absolute;\n    inset: 0;\n    overflow: hidden;\n    color: var(--ds-text-2);\n    pointer-events: none;\n}\n\n#devstyle-panel .devstyle-code-input {\n    position: relative;\n    display: block;\n    width: 100%;\n    min-height: 72px;\n    max-height: 320px;\n    overflow: auto;\n    resize: none;\n    background: transparent;\n    color: transparent;\n    caret-color: var(--ds-text);\n    outline: none;\n}\n\n#devstyle-panel .devstyle-code-input::placeholder {\n    color: var(--ds-text-4);\n}\n\n#devstyle-panel .devstyle-code-input::selection {\n    background: rgba(99, 102, 241, 0.3);\n    color: transparent;\n}\n\n#devstyle-panel .ds-tok-comment {\n    color: var(--ds-text-4);\n    font-style: italic;\n}\n#devstyle-panel .ds-tok-punct {\n    color: var(--ds-text-3);\n}\n#devstyle-panel .ds-tok-selector,\n#devstyle-panel .ds-tok-tag {\n    color: #fdba74;\n}\n#devstyle-panel .ds-tok-at,\n#devstyle-panel .ds-tok-important {\n    color: #f9a8d4;\n}\n#devstyle-panel .ds-tok-prop,\n#devstyle-panel .ds-tok-attr {\n    color: #a5b4fc;\n}\n#devstyle-panel .ds-tok-number,\n#devstyle-panel .ds-tok-color {\n    color: #6ee7b7;\n}\n#devstyle-panel .ds-tok-string {\n    color: #fcd34d;\n}\n#devstyle-panel .ds-tok-fn {\n    color: #c4b5fd;\n}\n\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-selector,\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-tag {\n    color: #c2410c;\n}\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-at,\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-important {\n    color: #be185d;\n}\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-prop,\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-attr {\n    color: #4338ca;\n}\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-number,\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-color {\n    color: #047857;\n}\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-string {\n    color: #a16207;\n}\n:host([data-theme=\"light\"]) #devstyle-panel .ds-tok-fn {\n    color: #7c3aed;\n}\n\n#devstyle-panel .devstyle-code-actions {\n    grid-column: 1 / -1;\n    display: flex;\n    align-items: center;\n    gap: 6px;\n}\n\n#devstyle-panel .devstyle-code-hint {\n    grid-column: 1 / -1;\n    flex: 1;\n    color: var(--ds-text-3);\n    font-size: 10.5px;\n    line-height: 1.4;\n}\n\n.devstyle-mini-primary {\n    display: inline-flex;\n    align-items: center;\n    gap: 6px;\n    height: 28px;\n    padding: 0 12px;\n    border: none;\n    border-radius: var(--ds-radius);\n    background: var(--ds-primary);\n    color: var(--ds-on-primary);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11.5px;\n    font-weight: 600;\n    white-space: nowrap;\n}\n\n.devstyle-mini-primary:hover:not(:disabled) {\n    background: var(--ds-primary-hover);\n}\n\n.devstyle-mini-primary:disabled {\n    opacity: 0.45;\n    cursor: default;\n}\n\n/* ---------- hidden elements ---------- */\n\n#devstyle-panel .devstyle-hidden-list {\n    grid-column: 1 / -1;\n    display: grid;\n    gap: 4px;\n}\n\n#devstyle-panel .devstyle-hidden-row {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    min-height: 30px;\n    padding: 0 4px 0 8px;\n    border-radius: var(--ds-radius);\n    background: var(--ds-surface);\n}\n\n#devstyle-panel .devstyle-hidden-kind {\n    flex: none;\n    padding: 1px 6px;\n    border-radius: 4px;\n    font-size: 9.5px;\n    font-weight: 650;\n    letter-spacing: 0.02em;\n    text-transform: uppercase;\n}\n\n#devstyle-panel .devstyle-hidden-kind.is-hidden {\n    background: var(--ds-warning-bg);\n    color: var(--ds-warning-text);\n}\n\n#devstyle-panel .devstyle-hidden-kind.is-removed {\n    background: var(--ds-danger-bg);\n    color: var(--ds-danger-text);\n}\n\n#devstyle-panel .devstyle-hidden-label {\n    flex: 1;\n    overflow: hidden;\n    color: var(--ds-text-2);\n    font-family: var(--ds-mono);\n    font-size: 11px;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n#devstyle-panel .devstyle-switch {\n    position: relative;\n    flex: none;\n    width: 30px;\n    height: 18px;\n    border: none;\n    border-radius: 9px;\n    background: var(--ds-border-strong);\n    cursor: pointer;\n    transition: background 0.16s var(--ds-ease);\n}\n\n#devstyle-panel .devstyle-switch span {\n    position: absolute;\n    top: 2px;\n    left: 2px;\n    width: 14px;\n    height: 14px;\n    border-radius: 50%;\n    background: #fff;\n    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);\n    transition: transform 0.16s var(--ds-ease);\n}\n\n#devstyle-panel .devstyle-switch:hover {\n    background: var(--ds-accent);\n}\n\n#devstyle-panel .devstyle-switch:hover span {\n    transform: translateX(12px);\n}\n\n#devstyle-panel .devstyle-changes-empty svg {\n    vertical-align: -2px;\n}\n\n/* ---------- assets dialog ---------- */\n\n#devstyle-assets {\n    position: fixed;\n    inset: 0;\n    z-index: 2147483647;\n    display: grid;\n    place-items: center;\n    padding: 24px;\n    background: rgba(10, 10, 14, 0.45);\n    font-family: var(--ds-font);\n    animation: ds-panel-in 0.18s var(--ds-ease);\n}\n\n.devstyle-assets-window {\n    display: flex;\n    flex-direction: column;\n    width: min(860px, 100%);\n    height: min(640px, 100%);\n    border-radius: var(--ds-radius-lg);\n    background: var(--ds-bg);\n    box-shadow: var(--ds-shadow-pop);\n    color: var(--ds-text);\n    font-size: 12px;\n    overflow: hidden;\n}\n\n.devstyle-assets-header {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    padding: 14px 16px 10px;\n}\n\n.devstyle-assets-header strong {\n    font-size: 14px;\n    font-weight: 650;\n}\n\n.devstyle-assets-header span {\n    margin-left: 8px;\n    color: var(--ds-text-3);\n}\n\n.devstyle-assets-filters {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 6px;\n    padding: 0 16px 12px;\n    border-bottom: 1px solid var(--ds-border-subtle);\n}\n\n.devstyle-assets-filters button {\n    display: inline-flex;\n    align-items: center;\n    gap: 6px;\n    height: 26px;\n    padding: 0 10px;\n    border: 1px solid var(--ds-border);\n    border-radius: 13px;\n    background: transparent;\n    color: var(--ds-text-2);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11.5px;\n    font-weight: 550;\n}\n\n.devstyle-assets-filters button span {\n    color: var(--ds-text-4);\n}\n\n.devstyle-assets-filters button.is-active {\n    border-color: var(--ds-text);\n    background: var(--ds-text);\n    color: var(--ds-bg);\n}\n\n.devstyle-assets-filters button.is-active span {\n    color: inherit;\n    opacity: 0.6;\n}\n\n.devstyle-assets-grid {\n    flex: 1;\n    display: grid;\n    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));\n    grid-auto-rows: max-content;\n    gap: 10px;\n    padding: 14px 16px;\n    overflow: auto;\n}\n\n.devstyle-asset {\n    position: relative;\n    border: 1px solid var(--ds-border);\n    border-radius: var(--ds-radius);\n    background: var(--ds-bg);\n    overflow: hidden;\n}\n\n.devstyle-asset.is-selected {\n    border-color: var(--ds-accent);\n    box-shadow: 0 0 0 2px var(--ds-accent-soft);\n}\n\n.devstyle-asset-preview {\n    position: relative;\n    display: grid;\n    place-items: center;\n    height: 104px;\n    background-color: var(--ds-surface);\n    background-image:\n        linear-gradient(45deg, rgba(var(--ds-contrast-rgb), 0.05) 25%, transparent 25%),\n        linear-gradient(-45deg, rgba(var(--ds-contrast-rgb), 0.05) 25%, transparent 25%),\n        linear-gradient(45deg, transparent 75%, rgba(var(--ds-contrast-rgb), 0.05) 75%),\n        linear-gradient(-45deg, transparent 75%, rgba(var(--ds-contrast-rgb), 0.05) 75%);\n    background-size: 14px 14px;\n    background-position:\n        0 0,\n        0 7px,\n        7px -7px,\n        -7px 0;\n    cursor: pointer;\n}\n\n.devstyle-asset-preview img {\n    max-width: 88%;\n    max-height: 88px;\n    object-fit: contain;\n}\n\n.devstyle-asset-preview input {\n    position: absolute;\n    top: 7px;\n    left: 7px;\n    margin: 0;\n    accent-color: var(--ds-accent);\n}\n\n.devstyle-asset-font {\n    font-family: Georgia, serif;\n    font-size: 34px;\n    color: var(--ds-text-2);\n}\n\n.devstyle-asset-video,\n.devstyle-asset-broken {\n    color: var(--ds-text-3);\n    font-size: 11px;\n}\n\n.devstyle-asset-info {\n    display: grid;\n    gap: 1px;\n    padding: 7px 34px 8px 9px;\n}\n\n.devstyle-asset-name {\n    overflow: hidden;\n    font-weight: 550;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n.devstyle-asset-meta {\n    color: var(--ds-text-3);\n    font-size: 10.5px;\n}\n\n.devstyle-asset-download {\n    position: absolute;\n    right: 6px;\n    bottom: 8px;\n    display: grid;\n    place-items: center;\n    width: 24px;\n    height: 24px;\n    border: none;\n    border-radius: var(--ds-radius-sm);\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n}\n\n.devstyle-asset-download:hover {\n    background: var(--ds-surface-2);\n    color: var(--ds-text);\n}\n\n.devstyle-assets-empty {\n    grid-column: 1 / -1;\n    padding: 40px;\n    color: var(--ds-text-3);\n    text-align: center;\n}\n\n.devstyle-assets-footer {\n    display: flex;\n    align-items: center;\n    gap: 10px;\n    padding: 12px 16px;\n    border-top: 1px solid var(--ds-border-subtle);\n}\n\n.devstyle-assets-check {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    color: var(--ds-text-2);\n    cursor: pointer;\n    white-space: nowrap;\n}\n\n.devstyle-assets-check input {\n    margin: 0;\n    accent-color: var(--ds-accent);\n}\n\n.devstyle-assets-note {\n    flex: 1;\n    overflow: hidden;\n    color: var(--ds-text-3);\n    font-size: 11px;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n#devstyle-assets .devstyle-copy-secondary {\n    height: 28px;\n    padding: 0 12px;\n    white-space: nowrap;\n}\n\n/* HTML wraps instead of scrolling sideways. */\n#devstyle-panel .devstyle-code[data-lang=\"html\"] .devstyle-code-highlight,\n#devstyle-panel .devstyle-code[data-lang=\"html\"] .devstyle-code-input {\n    white-space: pre-wrap;\n    word-break: break-all;\n    overflow-wrap: anywhere;\n}\n\n#devstyle-panel .devstyle-code[data-lang=\"html\"] .devstyle-code-input {\n    overflow-x: hidden;\n    scrollbar-gutter: stable;\n}\n\n#devstyle-panel .devstyle-code[data-lang=\"html\"] .devstyle-code-highlight {\n    scrollbar-gutter: stable;\n}\n\n/* =====================================================\n   v2.6 layout: target row, state picker, tabs, menus,\n   Code and Export tabs, slim footer\n   ===================================================== */\n\n#devstyle-panel .devstyle-header {\n    min-height: 40px;\n    border-bottom: none;\n}\n\n#devstyle-panel .devstyle-brand {\n    font-size: 12.5px;\n}\n\n#devstyle-panel .devstyle-header-actions {\n    margin-left: auto;\n}\n\n/* ---------- target row ---------- */\n\n#devstyle-panel .devstyle-target {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    margin: 0 12px;\n    padding: 4px;\n    border: 1px solid var(--ds-border);\n    border-radius: var(--ds-radius-lg);\n    background: var(--ds-bg-2);\n}\n\n#devstyle-panel .devstyle-target-pick {\n    display: grid;\n    flex: none;\n    place-items: center;\n    width: 30px;\n    height: 30px;\n    border: none;\n    border-radius: var(--ds-radius);\n    background: var(--ds-surface-2);\n    color: var(--ds-text-2);\n    cursor: pointer;\n}\n\n#devstyle-panel .devstyle-target-pick:hover {\n    background: var(--ds-accent-soft);\n    color: var(--ds-accent-text);\n}\n\n#devstyle-panel .devstyle-target .devstyle-chip {\n    padding: 0 2px;\n    background: transparent;\n    font-size: 12px;\n}\n\n/* ---------- state picker ---------- */\n\n#devstyle-panel .devstyle-state-picker {\n    position: relative;\n    flex: none;\n}\n\n#devstyle-panel .devstyle-state-pill {\n    position: relative;\n    display: inline-flex;\n    align-items: center;\n    gap: 3px;\n    height: 26px;\n    padding: 0 7px 0 9px;\n    border: 1px solid transparent;\n    border-radius: 13px;\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n    font: inherit;\n    font-family: var(--ds-mono);\n    font-size: 11px;\n    font-weight: 550;\n}\n\n#devstyle-panel .devstyle-state-pill:hover,\n#devstyle-panel .devstyle-state-pill[aria-expanded=\"true\"] {\n    border-color: var(--ds-border);\n    background: var(--ds-bg);\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-state-pill.is-state {\n    border-color: var(--ds-accent);\n    background: var(--ds-accent-soft);\n    color: var(--ds-accent-text);\n}\n\n#devstyle-panel .devstyle-state-pill.has-changes::after {\n    content: \"\";\n    position: absolute;\n    top: 2px;\n    right: 2px;\n    width: 6px;\n    height: 6px;\n    border: 1.5px solid var(--ds-bg-2);\n    border-radius: 50%;\n    background: var(--ds-accent);\n}\n\n#devstyle-panel .devstyle-state-pill svg {\n    opacity: 0.7;\n}\n\n#devstyle-panel .devstyle-state-note {\n    margin: 6px 12px 0;\n}\n\n/* ---------- menus ---------- */\n\n#devstyle-panel .devstyle-menu {\n    position: absolute;\n    top: calc(100% + 6px);\n    right: 0;\n    z-index: 10;\n    display: grid;\n    gap: 1px;\n    min-width: 200px;\n    padding: 4px;\n    border: 1px solid var(--ds-border);\n    border-radius: var(--ds-radius-lg);\n    background: var(--ds-bg);\n    box-shadow: var(--ds-shadow-pop);\n    animation: ds-panel-in 0.14s var(--ds-ease);\n}\n\n#devstyle-panel .devstyle-menu[hidden] {\n    display: none;\n}\n\n#devstyle-panel .devstyle-menu button {\n    display: flex;\n    align-items: center;\n    gap: 9px;\n    width: 100%;\n    min-height: 30px;\n    padding: 5px 8px;\n    border: none;\n    border-radius: var(--ds-radius);\n    background: transparent;\n    color: var(--ds-text);\n    cursor: pointer;\n    font: inherit;\n    font-size: 12px;\n    text-align: left;\n}\n\n#devstyle-panel .devstyle-menu button:hover,\n#devstyle-panel .devstyle-menu button:focus-visible {\n    background: var(--ds-surface);\n    outline: none;\n}\n\n#devstyle-panel .devstyle-menu button > span:not([class]) {\n    flex: 1;\n}\n\n#devstyle-panel .devstyle-menu kbd {\n    color: var(--ds-text-4);\n    font: inherit;\n    font-size: 10.5px;\n}\n\n#devstyle-panel .devstyle-menu svg {\n    color: var(--ds-text-3);\n}\n\n#devstyle-panel .devstyle-state-menu {\n    min-width: 230px;\n}\n\n#devstyle-panel .devstyle-state-menu .devstyle-state-check {\n    display: grid;\n    width: 14px;\n    visibility: hidden;\n}\n\n#devstyle-panel .devstyle-state-menu button.is-active .devstyle-state-check {\n    visibility: visible;\n}\n\n#devstyle-panel .devstyle-state-menu button.is-active .devstyle-state-check svg {\n    color: var(--ds-accent-text);\n}\n\n#devstyle-panel .devstyle-state-label {\n    display: grid;\n    flex: 1;\n    gap: 1px;\n}\n\n#devstyle-panel .devstyle-state-label b {\n    font-family: var(--ds-mono);\n    font-size: 11.5px;\n    font-weight: 600;\n}\n\n#devstyle-panel .devstyle-state-label small {\n    color: var(--ds-text-3);\n    font-size: 10.5px;\n}\n\n#devstyle-panel .devstyle-state-menu .devstyle-state-dot {\n    position: static;\n    flex: none;\n}\n\n/* ---------- tabs ---------- */\n\n#devstyle-panel .devstyle-tabs {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    margin-top: 8px;\n    padding: 0 8px 0 12px;\n    border-bottom: 1px solid var(--ds-border-subtle);\n}\n\n#devstyle-panel .devstyle-tab-list {\n    display: flex;\n    gap: 14px;\n}\n\n#devstyle-panel .devstyle-tab-list button {\n    position: relative;\n    height: 34px;\n    padding: 0 1px;\n    border: none;\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n    font: inherit;\n    font-size: 12.5px;\n    font-weight: 600;\n}\n\n#devstyle-panel .devstyle-tab-list button:hover {\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-tab-list button.is-active {\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-tab-list button.is-active::after {\n    content: \"\";\n    position: absolute;\n    right: 0;\n    bottom: -1px;\n    left: 0;\n    height: 2px;\n    border-radius: 2px;\n    background: var(--ds-accent);\n}\n\n#devstyle-panel .devstyle-tab-tools {\n    display: flex;\n    gap: 2px;\n    margin-left: auto;\n}\n\n#devstyle-panel .devstyle-tab-tools .devstyle-icon-button {\n    color: var(--ds-text-3);\n    cursor: pointer;\n}\n\n#devstyle-panel .devstyle-tab-tools .devstyle-icon-button:hover,\n#devstyle-panel .devstyle-tab-tools .devstyle-icon-button[aria-expanded=\"true\"] {\n    background: var(--ds-surface);\n    color: var(--ds-text);\n}\n\n#devstyle-panel #devstyle-hide-element.is-active {\n    background: var(--ds-warning-bg);\n    color: var(--ds-warning-text);\n}\n\n#devstyle-panel .devstyle-more {\n    position: relative;\n}\n\n#devstyle-panel .devstyle-tab-panel {\n    display: flex;\n    flex: 1;\n    flex-direction: column;\n    min-height: 0;\n}\n\n#devstyle-panel .devstyle-tab-panel[hidden] {\n    display: none;\n}\n\n#devstyle-panel .devstyle-tab-scroll {\n    overflow: auto;\n    overscroll-behavior: contain;\n}\n\n/* ---------- Code tab ---------- */\n\n#devstyle-panel .devstyle-code-tab {\n    display: grid;\n    gap: 10px;\n    padding: 12px;\n}\n\n#devstyle-panel .devstyle-code-views {\n    width: 140px;\n}\n\n#devstyle-panel .devstyle-code-top {\n    display: flex;\n    align-items: center;\n}\n\n#devstyle-panel .devstyle-format-chips {\n    display: flex;\n    flex-wrap: wrap;\n    gap: 4px;\n}\n\n#devstyle-panel .devstyle-format-chips button {\n    height: 26px;\n    padding: 0 10px;\n    border: 1px solid var(--ds-border);\n    border-radius: 13px;\n    background: transparent;\n    color: var(--ds-text-2);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11.5px;\n    font-weight: 550;\n}\n\n#devstyle-panel .devstyle-format-chips button:hover {\n    border-color: var(--ds-border-strong);\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-format-chips button.is-active {\n    border-color: var(--ds-text);\n    background: var(--ds-text);\n    color: var(--ds-bg);\n}\n\n#devstyle-panel .devstyle-code-subbar {\n    display: flex;\n    align-items: center;\n    justify-content: space-between;\n    gap: 8px;\n}\n\n#devstyle-panel .devstyle-scope {\n    display: flex;\n    gap: 12px;\n}\n\n#devstyle-panel .devstyle-scope button {\n    padding: 2px 0;\n    border: none;\n    border-bottom: 1.5px solid transparent;\n    background: transparent;\n    color: var(--ds-text-3);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11.5px;\n    font-weight: 550;\n}\n\n#devstyle-panel .devstyle-scope button.is-active {\n    border-bottom-color: var(--ds-text);\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-code-field {\n    display: grid;\n    gap: 6px;\n}\n\n#devstyle-panel .devstyle-code-output {\n    max-height: 340px;\n    margin: 0;\n    padding: 10px;\n    overflow: auto;\n    border: 1px solid var(--ds-border);\n    border-radius: var(--ds-radius);\n    background: var(--ds-bg-2);\n    color: var(--ds-text-2);\n    font-family: var(--ds-mono);\n    font-size: 11.5px;\n    line-height: 1.6;\n    white-space: pre-wrap;\n    word-break: break-word;\n}\n\n#devstyle-panel .devstyle-code-empty {\n    padding: 22px 16px;\n    border: 1px dashed var(--ds-border);\n    border-radius: var(--ds-radius);\n    color: var(--ds-text-3);\n    font-size: 11.5px;\n    line-height: 1.5;\n    text-align: center;\n}\n\n/* ---------- Export tab ---------- */\n\n#devstyle-panel .devstyle-export {\n    display: grid;\n    gap: 10px;\n    padding: 12px;\n}\n\n#devstyle-panel .devstyle-export-card {\n    display: grid;\n    gap: 10px;\n    padding: 12px;\n    border: 1px solid var(--ds-border);\n    border-radius: var(--ds-radius-lg);\n    background: var(--ds-bg);\n}\n\n#devstyle-panel .devstyle-export-card > header {\n    display: flex;\n    gap: 10px;\n}\n\n#devstyle-panel .devstyle-export-icon {\n    display: grid;\n    flex: none;\n    place-items: center;\n    width: 30px;\n    height: 30px;\n    border-radius: var(--ds-radius);\n    background: var(--ds-accent-soft);\n    color: var(--ds-accent-text);\n}\n\n#devstyle-panel .devstyle-export-card h3 {\n    display: flex;\n    align-items: center;\n    gap: 6px;\n    margin: 0;\n    color: var(--ds-text);\n    font-size: 12.5px;\n    font-weight: 650;\n}\n\n#devstyle-panel .devstyle-export-card p {\n    margin: 2px 0 0;\n    color: var(--ds-text-3);\n    font-size: 11px;\n    line-height: 1.4;\n}\n\n#devstyle-panel .devstyle-export-actions {\n    display: flex;\n    gap: 6px;\n}\n\n#devstyle-panel .devstyle-export-actions .devstyle-copy {\n    flex: 1;\n    border: none;\n    cursor: pointer;\n}\n\n#devstyle-panel .devstyle-export-actions .devstyle-copy-secondary {\n    cursor: pointer;\n}\n\n#devstyle-panel .devstyle-export-actions .devstyle-icon-button {\n    width: 32px;\n    height: 32px;\n    border: 1px solid var(--ds-border);\n    cursor: pointer;\n}\n\n#devstyle-panel .devstyle-export-row {\n    display: flex;\n    align-items: center;\n    gap: 8px;\n    padding: 7px 6px 7px 10px;\n    border-radius: var(--ds-radius);\n    background: var(--ds-surface);\n}\n\n#devstyle-panel .devstyle-export-row-text {\n    display: grid;\n    flex: 1;\n    gap: 1px;\n    min-width: 0;\n}\n\n#devstyle-panel .devstyle-export-row-text strong {\n    font-size: 11.5px;\n    font-weight: 600;\n}\n\n#devstyle-panel .devstyle-export-row-text span {\n    overflow: hidden;\n    color: var(--ds-text-3);\n    font-size: 10.5px;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n}\n\n#devstyle-panel .devstyle-export-row .devstyle-icon-button {\n    background: var(--ds-bg);\n    cursor: pointer;\n}\n\n#devstyle-panel .devstyle-export-row .devstyle-icon-button:hover:not(:disabled) {\n    background: var(--ds-text);\n    color: var(--ds-bg);\n}\n\n#devstyle-panel .devstyle-export-row .devstyle-icon-button:disabled {\n    opacity: 0.35;\n    cursor: default;\n}\n\n#devstyle-panel .devstyle-export-browse {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    gap: 4px;\n    height: 28px;\n    border: none;\n    border-radius: var(--ds-radius);\n    background: transparent;\n    color: var(--ds-accent-text);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11.5px;\n    font-weight: 600;\n}\n\n#devstyle-panel .devstyle-export-browse svg {\n    transform: rotate(-90deg);\n}\n\n#devstyle-panel .devstyle-export-browse:hover {\n    background: var(--ds-accent-soft);\n}\n\n#devstyle-panel .devstyle-export-card.is-soon {\n    border-style: dashed;\n    background: transparent;\n}\n\n#devstyle-panel .devstyle-export-card.is-soon .devstyle-export-icon {\n    background: var(--ds-surface);\n    color: var(--ds-text-3);\n}\n\n#devstyle-panel .devstyle-soon {\n    padding: 1px 6px;\n    border-radius: 4px;\n    background: var(--ds-surface-2);\n    color: var(--ds-text-3);\n    font-size: 9.5px;\n    font-weight: 650;\n    letter-spacing: 0.03em;\n    text-transform: uppercase;\n}\n\n#devstyle-panel .devstyle-export-note {\n    min-height: 14px;\n    color: var(--ds-text-3);\n    font-size: 11px;\n    text-align: center;\n}\n\n/* ---------- slim footer ---------- */\n\n#devstyle-panel .devstyle-footer {\n    padding: 6px 8px;\n}\n\n#devstyle-panel .devstyle-history-bar {\n    display: flex;\n    align-items: center;\n    margin-bottom: 0;\n}\n\n#devstyle-panel .devstyle-footer-text {\n    position: relative;\n    flex: 1;\n    min-width: 0;\n    height: 16px;\n    overflow: hidden;\n}\n\n#devstyle-panel .devstyle-footer-text > span {\n    position: absolute;\n    inset: 0;\n    margin: 0;\n    padding-left: 6px;\n    overflow: hidden;\n    font-size: 11px;\n    line-height: 16px;\n    text-overflow: ellipsis;\n    white-space: nowrap;\n    transition:\n        opacity 0.16s,\n        transform 0.16s var(--ds-ease);\n}\n\n#devstyle-panel .devstyle-footer-text .devstyle-status {\n    color: var(--ds-text);\n    opacity: 0;\n    transform: translateY(6px);\n}\n\n#devstyle-panel .devstyle-footer-text.is-status .devstyle-status {\n    opacity: 1;\n    transform: none;\n}\n\n#devstyle-panel .devstyle-footer-text.is-status .devstyle-change-count {\n    opacity: 0;\n    transform: translateY(-6px);\n}\n\n/* Compact mode keeps only the editing basics. */\n#devstyle-panel.devstyle-compact .devstyle-target,\n#devstyle-panel.devstyle-compact .devstyle-tabs {\n    display: none;\n}\n\n/* Menus open over the tabs and the search bar (z-index 25). */\n#devstyle-panel .devstyle-target,\n#devstyle-panel .devstyle-tabs {\n    position: relative;\n    z-index: 31;\n}\n\n#devstyle-panel .devstyle-tabs {\n    z-index: 30;\n}\n\n/* Edit tab: copy row under the history bar. */\n#devstyle-panel .devstyle-copy-row {\n    display: flex;\n    gap: 6px;\n    margin-top: 6px;\n}\n\n#devstyle-panel .devstyle-copy-row .devstyle-copy {\n    flex: 1;\n    border: none;\n    cursor: pointer;\n}\n\n#devstyle-panel .devstyle-copy-row .devstyle-copy-secondary {\n    cursor: pointer;\n}\n\n#devstyle-panel .devstyle-export-row .devstyle-mini-primary {\n    height: 30px;\n}\n\n#devstyle-panel .devstyle-export-quick {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 6px;\n}\n\n#devstyle-panel .devstyle-export-quick > button:not(.devstyle-export-browse) {\n    height: 26px;\n    padding: 0 10px;\n    border: 1px solid var(--ds-border);\n    border-radius: 13px;\n    background: transparent;\n    color: var(--ds-text-2);\n    cursor: pointer;\n    font: inherit;\n    font-size: 11.5px;\n    font-weight: 550;\n}\n\n#devstyle-panel .devstyle-export-quick > button:not(.devstyle-export-browse):hover:not(:disabled) {\n    border-color: var(--ds-border-strong);\n    color: var(--ds-text);\n}\n\n#devstyle-panel .devstyle-export-quick > button:disabled {\n    opacity: 0.45;\n    cursor: default;\n}\n\n#devstyle-panel .devstyle-export-quick span {\n    color: var(--ds-text-4);\n}\n\n#devstyle-panel .devstyle-export-quick .devstyle-export-browse {\n    margin-left: auto;\n    padding: 0 8px;\n}\n";
 
 // ---- state.js ----
 let inspecting = false;
@@ -175,6 +175,7 @@ const ICON_PATHS = {
     image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
     download: '<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
     play: '<path d="M7 5v14l12-7Z"/>',
+    dots: '<circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/>',
 };
 
 function icon(name, size = 16, className = "devstyle-icon") {
@@ -674,12 +675,14 @@ function setStatus(message, resetAfter = 1800) {
     }
 
     status.textContent = message;
+    status.parentElement?.classList.add("is-status");
 
     clearTimeout(setStatus.timer);
 
     setStatus.timer = setTimeout(() => {
         if (status.isConnected) {
-            status.textContent = "Changes are applied instantly";
+            status.textContent = "";
+            status.parentElement?.classList.remove("is-status");
         }
     }, resetAfter);
 }
@@ -1096,19 +1099,37 @@ function setEditingState(state) {
     setStatus(editingState ? `Editing :${editingState} styles` : "Editing normal styles");
 }
 
+const STATE_HINTS = {
+    normal: "How it looks normally",
+    hover: "Mouse over it",
+    focus: "Selected with keyboard or click",
+    active: "While pressed",
+};
+
+// A small "Normal ▾" picker next to the element name.
 function renderStateBar() {
     const buttons = [null, ...EDIT_STATES]
         .map((state) => {
+            const key = state || "normal";
             const label = state ? `:${state}` : "Normal";
-            return `<button type="button" data-edit-state="${state || "normal"}">${label}<span class="devstyle-state-dot" aria-hidden="true"></span></button>`;
+            return `<button type="button" role="menuitemradio" data-edit-state="${key}">
+                <span class="devstyle-state-check">${icon("check", 13)}</span>
+                <span class="devstyle-state-label"><b>${label}</b><small>${STATE_HINTS[key]}</small></span>
+                <span class="devstyle-state-dot" aria-hidden="true"></span>
+            </button>`;
         })
         .join("");
 
     return `
-        <div class="devstyle-state-bar" role="group" aria-label="Which state to edit" id="devstyle-state-bar">
-            ${buttons}
+        <div class="devstyle-state-picker">
+            <button type="button" class="devstyle-state-pill" id="devstyle-state-toggle"
+                aria-haspopup="menu" aria-expanded="false" title="Which state to edit">
+                <span id="devstyle-state-current">Normal</span>${icon("chevron", 12)}
+            </button>
+            <div class="devstyle-menu devstyle-state-menu" id="devstyle-state-bar" role="menu" hidden>
+                ${buttons}
+            </div>
         </div>
-        <div class="devstyle-state-note" id="devstyle-state-note" hidden></div>
     `;
 }
 
@@ -1150,6 +1171,14 @@ function updateStateBar(element) {
     });
 
     panel?.classList.toggle("devstyle-editing-state", Boolean(editingState));
+
+    const current = uiById("devstyle-state-current");
+
+    if (current) {
+        current.textContent = editingState ? `:${editingState}` : "Normal";
+        current.parentElement.classList.toggle("is-state", Boolean(editingState));
+        current.parentElement.classList.toggle("has-changes", states.size > 0);
+    }
 
     const note = uiById("devstyle-state-note");
 
@@ -4035,17 +4064,11 @@ function showEditor(element) {
 
         <header class="devstyle-header" id="devstyle-drag-handle">
             <div class="devstyle-brand" title="DevStyle">
-                ${logoSVG(22)}
+                ${logoSVG(20)}
                 <span class="devstyle-brand-name">DevStyle</span>
             </div>
 
-            <div class="devstyle-selected-element" id="devstyle-selected-element">
-                ${renderElementChip(element)}
-            </div>
-
             <div class="devstyle-header-actions">
-                <button id="devstyle-pick" class="devstyle-header-button" type="button"
-                    title="Pick another element (H)" aria-label="Pick another element">${icon("pick")}</button>
                 <button id="devstyle-theme" class="devstyle-header-button" type="button"
                     title="Theme" aria-label="Change theme">${icon(THEME_ICONS[themePreference])}</button>
                 <button id="devstyle-minimize" class="devstyle-header-button" type="button"
@@ -4055,70 +4078,56 @@ function showEditor(element) {
             </div>
         </header>
 
+        <div class="devstyle-target">
+            <button id="devstyle-pick" class="devstyle-target-pick" type="button"
+                title="Pick another element (H)" aria-label="Pick another element">${icon("pick")}</button>
+            <div class="devstyle-selected-element" id="devstyle-selected-element">
+                ${renderElementChip(element)}
+            </div>
+            ${renderStateBar()}
+        </div>
+        <div class="devstyle-state-note" id="devstyle-state-note" hidden></div>
 
-        ${renderStateBar()}
+        ${renderPanelTabs()}
 
-        ${renderElementTools()}
+        <div class="devstyle-tab-panel" data-tab-panel="edit" ${panelTab === "edit" ? "" : "hidden"}>
+            <div class="devstyle-search-wrap" id="devstyle-search-wrap">
+                <span class="devstyle-search-icon">${icon("search", 14)}</span>
+                <input id="devstyle-search-input" type="text" placeholder="Search CSS property..." autocomplete="off">
+            </div>
 
-        <div
-            class="devstyle-search-wrap"
-            id="devstyle-search-wrap"
-        >
-
-            <span class="devstyle-search-icon">${icon("search", 14)}</span>
-
-
-            <input
-                id="devstyle-search-input"
-                type="text"
-                placeholder="Search CSS property..."
-                autocomplete="off"
-            >
-
+            <main id="devstyle-content" class="devstyle-content">
+                ${renderCategories(element)}
+            </main>
         </div>
 
+        <div class="devstyle-tab-panel devstyle-tab-scroll" data-tab-panel="code" ${panelTab === "code" ? "" : "hidden"}>
+            ${panelTab === "code" ? renderCodeTab(element) : ""}
+        </div>
 
-        <main
-            id="devstyle-content"
-            class="devstyle-content"
-        >
-
-            ${renderCategories(element)}
-
-        </main>
-
+        <div class="devstyle-tab-panel devstyle-tab-scroll" data-tab-panel="export" ${panelTab === "export" ? "" : "hidden"}>
+            ${panelTab === "export" ? renderExportTab(element) : ""}
+        </div>
 
         <footer class="devstyle-footer">
-
             <div class="devstyle-history-bar">
                 <button id="devstyle-undo" class="devstyle-icon-button" title="Undo (Ctrl+Z)" aria-label="Undo" type="button">${icon("undo")}</button>
                 <button id="devstyle-redo" class="devstyle-icon-button" title="Redo (Ctrl+Shift+Z)" aria-label="Redo" type="button">${icon("redo")}</button>
-                <span id="devstyle-change-count" class="devstyle-change-count">No changes yet</span>
+                <div class="devstyle-footer-text">
+                    <span id="devstyle-change-count" class="devstyle-change-count">No changes yet</span>
+                    <span id="devstyle-status" class="devstyle-status" role="status"></span>
+                </div>
                 <button id="devstyle-reset-element" class="devstyle-text-button" title="Undo every change on this element" type="button">${icon("reset", 14)}<span>Reset</span></button>
             </div>
 
-            <div class="devstyle-export-formats" role="group" aria-label="Copy format">
-                <button type="button" data-export-format="css">CSS</button>
-                <button type="button" data-export-format="tailwind">Tailwind</button>
-                <button type="button" data-export-format="react">React</button>
-            </div>
-
-            <div class="devstyle-copy-row">
-                <button id="devstyle-copy" class="devstyle-copy" type="button" title="Copy this element's changes as a CSS rule">
-                    Copy CSS
-                </button>
-                <button id="devstyle-copy-all" class="devstyle-copy-secondary" type="button" title="Copy every edited element as one stylesheet">
-                    Copy all
-                </button>
-            </div>
-
-            <div
-                id="devstyle-status"
-                class="devstyle-status"
-            >
-                Changes are applied instantly
-            </div>
-
+            ${
+                panelTab === "edit"
+                    ? `<div class="devstyle-copy-row">
+                <button id="devstyle-copy" class="devstyle-copy" type="button" title="Copy this element's changes (format: Code tab)">Copy CSS</button>
+                <button id="devstyle-copy-all" class="devstyle-copy-secondary" type="button" title="Copy every edited element">Copy all</button>
+            </div>`
+                    : ""
+            }
         </footer>
 
     `;
@@ -4201,11 +4210,7 @@ function getElementName(element) {
 // =====================================================
 
 function renderCategories(element) {
-    let html =
-        renderChangesCategory() +
-        renderHiddenCategory() +
-        renderHTMLCategory(element) +
-        renderCodeCategory(element);
+    let html = renderChangesCategory() + renderHiddenCategory();
 
     html += categories
         .map((category) => {
@@ -5944,17 +5949,14 @@ function setupPanel(element) {
         removePanel();
     });
 
-    uiById("devstyle-copy").addEventListener("click", () => {
-        copyChangedCSS(element);
-    });
-
-    uiById("devstyle-copy-all").addEventListener("click", copyAllChangedCSS);
-
     setupStateBar(element);
 
     setupHistoryControls(element);
 
     setupExportFormat();
+
+    uiById("devstyle-copy")?.addEventListener("click", () => copyChangedCSS(element));
+    uiById("devstyle-copy-all")?.addEventListener("click", copyAllChangedCSS);
 
     setupColorTools(element);
 
@@ -5966,7 +5968,7 @@ function setupPanel(element) {
 
     setupElementTools(element);
 
-    setupCodeSection(element);
+    setupPanelTabs(element);
 
     const resizeButton = uiById("devstyle-resize-button");
 
@@ -6444,12 +6446,13 @@ function setupMinimize() {
 // just that element.
 // =====================================================
 
-// "css" | "tailwind" | "react". Remembered across pages.
+// "css" | "tailwind" | "bootstrap" | "react". Remembered across pages.
 let exportFormat = "css";
 
 const EXPORT_FORMATS = {
     css: { label: "CSS", button: "Copy CSS" },
     tailwind: { label: "Tailwind", button: "Copy Tailwind" },
+    bootstrap: { label: "Bootstrap", button: "Copy Bootstrap" },
     react: { label: "React", button: "Copy React style" },
 };
 
@@ -6495,7 +6498,12 @@ function updateExportFormatUI() {
 
 function setupExportFormat() {
     panel.querySelectorAll("[data-export-format]").forEach((button) => {
-        button.addEventListener("click", () => setExportFormat(button.dataset.exportFormat));
+        button.addEventListener("click", () => {
+            if (button.dataset.exportFormat === exportFormat) return;
+            setExportFormat(button.dataset.exportFormat);
+            // The Code tab shows a different view per format.
+            if (panelTab === "code") refreshEditor();
+        });
     });
 
     updateExportFormatUI();
@@ -6582,6 +6590,10 @@ function buildExport(element, format, withContext) {
 
     if (format === "react") {
         return buildReactExport(element, withContext);
+    }
+
+    if (format === "bootstrap") {
+        return buildBootstrapExport(element, withContext);
     }
 
     return buildCSSRule(element);
@@ -8805,34 +8817,33 @@ function parseDeclarations(text) {
     return declarations;
 }
 
+// cssText keeps shorthands (padding: 24px), so this reads the
+// way it was written instead of as a list of longhands.
 function formatInlineStyle(element) {
-    const lines = [];
-
-    for (const prop of element.style) {
-        const value = element.style.getPropertyValue(prop);
-        const priority = element.style.getPropertyPriority(prop);
-        lines.push(`${prop}: ${value}${priority ? " !important" : ""};`);
-    }
-
-    return lines.join("\n");
+    return parseDeclarations(element.style.cssText)
+        .map(({ prop, value, priority }) => `${prop}: ${value}${priority ? " !important" : ""};`)
+        .join("\n");
 }
 
 // What to write so the element's inline style becomes `text`.
+// The browser expands shorthands on a scratch element, and the
+// two are compared property by property.
 function diffInlineStyle(element, text) {
-    const wanted = new Map(parseDeclarations(text).map((d) => [d.prop, d]));
+    const scratch = document.createElement("div");
+
+    scratch.style.cssText = text.replace(/\/\*[\s\S]*?\*\//g, "");
+
     const list = [];
 
-    for (const prop of [...element.style]) {
-        if (!wanted.has(prop)) {
-            list.push({ element, prop, value: { value: "", priority: "" } });
-        }
-    }
-
-    for (const [prop, { value, priority }] of wanted) {
+    for (const prop of new Set([...element.style, ...scratch.style])) {
         const now = readInline(element, prop);
+        const wanted = {
+            value: scratch.style.getPropertyValue(prop),
+            priority: scratch.style.getPropertyPriority(prop),
+        };
 
-        if (now.value !== value || now.priority !== priority) {
-            list.push({ element, prop, value: { value, priority } });
+        if (now.value !== wanted.value || now.priority !== wanted.priority) {
+            list.push({ element, prop, value: wanted });
         }
     }
 
@@ -8893,46 +8904,141 @@ function hasPageCSS() {
     return pageCSS.trim() !== "";
 }
 
-// ---------- Code section ----------
+// ---------- Code tab ----------
 
-function renderCodeCategory(element) {
-    const value = codeScope === "page" ? pageCSS : formatInlineStyle(element);
+// "styles" | "html"
+let codeView = "styles";
+
+// What the read-only output shows: "element" | "all"
+let codeOutputScope = "element";
+
+function renderCodeTab(element) {
+    const sub = (id, label) =>
+        `<button type="button" role="tab" data-code-view="${id}" class="${codeView === id ? "is-active" : ""}">${label}</button>`;
 
     return `
-        <section class="devstyle-category" data-category="code">
-            <button class="devstyle-category-header" data-category-toggle="code" type="button">
-                <span class="devstyle-category-left">
-                    <span class="devstyle-category-icon">${icon("braces")}</span>
-                    <span>Code</span>
-                    <span class="devstyle-changes-badge" id="devstyle-code-badge">${hasPageCSS() ? "page" : ""}</span>
-                </span>
-                <span class="devstyle-arrow">${icon("chevron")}</span>
-            </button>
-
-            <div class="devstyle-category-content" data-category-content="code">
-                <div class="devstyle-segmented" role="tablist" aria-label="Code scope">
-                    <button type="button" role="tab" data-code-scope="element" class="${codeScope === "element" ? "is-active" : ""}">This element</button>
-                    <button type="button" role="tab" data-code-scope="page" class="${codeScope === "page" ? "is-active" : ""}">Whole page</button>
-                </div>
-                <div class="devstyle-code-field">
-                    ${renderCodeEditor(
-                        "devstyle-css-code",
-                        value,
-                        codeScope === "page" ? "css" : "css-inline",
-                        codeScope === "page"
-                            ? "/* Any CSS for this page */\n.header {\n  background: #111;\n}"
-                            : "color: red;\npadding: 12px;",
-                    )}
-                </div>
-                <div class="devstyle-code-hint" id="devstyle-code-hint">
-                    ${codeScope === "page" ? "Applies to this page as you type. Saved with your changes." : "Applies as you type. Same changes as the controls above."}
+        <div class="devstyle-code-tab">
+            <div class="devstyle-code-top">
+                <div class="devstyle-segmented devstyle-code-views" role="tablist" aria-label="Code view">
+                    ${sub("styles", "Styles")}
+                    ${sub("html", "HTML")}
                 </div>
             </div>
-        </section>
+            ${codeView === "html" ? renderHTMLEditor(element) : renderStylesView(element)}
+        </div>
     `;
 }
 
-function setupCodeSection(element) {
+function renderStylesView(element) {
+    const editable = exportFormat === "css";
+
+    const scopes = editable
+        ? [
+              ["element", "This element"],
+              ["page", "Whole page"],
+          ]
+        : [
+              ["element", "This element"],
+              ["all", "All changes"],
+          ];
+    const active = editable ? codeScope : codeOutputScope;
+
+    const scopeButtons = scopes
+        .map(
+            ([id, label]) =>
+                `<button type="button" data-code-scope="${id}" class="${active === id ? "is-active" : ""}">${label}</button>`,
+        )
+        .join("");
+
+    let body;
+
+    if (editable) {
+        const value = codeScope === "page" ? pageCSS : formatInlineStyle(element);
+
+        body = `
+            ${renderCodeEditor(
+                "devstyle-css-code",
+                value,
+                codeScope === "page" ? "css" : "css-inline",
+                codeScope === "page"
+                    ? "/* Any CSS for this page */\n.header {\n  background: #111;\n}"
+                    : "color: red;\npadding: 12px;",
+            )}
+            <div class="devstyle-code-hint" id="devstyle-code-hint">
+                ${codeScope === "page" ? "Your own CSS for this page, applied as you type and saved." : "Type CSS for this element. It applies as you type, like the Edit controls."}
+            </div>
+        `;
+    } else {
+        const output = getCodeOutput(element);
+
+        body = output
+            ? `<pre class="devstyle-code-output" id="devstyle-code-output"><code>${highlightOutput(output)}</code></pre>
+               <div class="devstyle-code-hint">Converted from your changes. Switch to CSS to type code.</div>`
+            : `<div class="devstyle-code-empty">No changes ${codeOutputScope === "all" ? "on this page" : "on this element"} yet. Edit styles, or switch to CSS to type them.</div>`;
+    }
+
+    return `
+        <div class="devstyle-code-bar">
+            ${renderFormatChips()}
+        </div>
+        <div class="devstyle-code-subbar">
+            <div class="devstyle-scope" role="group" aria-label="Scope">${scopeButtons}</div>
+            <button type="button" class="devstyle-text-button" id="devstyle-code-copy" title="Copy">${icon("copy", 14)}<span>Copy</span></button>
+        </div>
+        <div class="devstyle-code-field">${body}</div>
+    `;
+}
+
+function getCodeOutput(element) {
+    if (codeOutputScope === "all") {
+        return getChangedElements()
+            .map((el) => buildExport(el, exportFormat, true))
+            .filter(Boolean)
+            .join("\n\n");
+    }
+
+    return buildExport(element, exportFormat, false);
+}
+
+function highlightOutput(code) {
+    if (exportFormat === "bootstrap") return highlightHTML(code);
+    if (exportFormat === "css") return highlightCSS(code);
+
+    return escapeCode(code)
+        .replace(/(\/\/[^\n]*|\/\*[\s\S]*?\*\/)/g, '<span class="ds-tok-comment">$1</span>')
+        .replace(/("[^"\n]*")/g, '<span class="ds-tok-string">$1</span>');
+}
+
+function setupCodeTab(element) {
+    panel.querySelectorAll("[data-code-view]").forEach((button) => {
+        button.addEventListener("click", () => {
+            if (button.dataset.codeView === codeView) return;
+            codeView = button.dataset.codeView;
+            refreshEditor();
+        });
+    });
+
+    if (codeView === "html") {
+        setupHTMLEditor(element);
+        return;
+    }
+
+    panel.querySelectorAll("[data-code-scope]").forEach((button) => {
+        button.addEventListener("click", () => {
+            const scope = button.dataset.codeScope;
+            if (exportFormat === "css") {
+                if (scope === codeScope) return;
+                codeScope = scope;
+            } else {
+                if (scope === codeOutputScope) return;
+                codeOutputScope = scope;
+            }
+            refreshEditor();
+        });
+    });
+
+    uiById("devstyle-code-copy")?.addEventListener("click", () => copyCodeView(element));
+
     const textarea = uiById("devstyle-css-code");
 
     if (!textarea) return;
@@ -8959,37 +9065,61 @@ function setupCodeSection(element) {
         }, CODE_APPLY_DELAY_MS);
     });
 
-    panel.querySelectorAll("[data-code-scope]").forEach((button) => {
-        button.addEventListener("click", () => {
-            if (button.dataset.codeScope === codeScope) return;
-            codeScope = button.dataset.codeScope;
-            refreshEditor();
-            uiById("devstyle-css-code")?.focus();
-        });
-    });
-
     if (editingState && codeScope === "element") {
         uiById("devstyle-code-hint").textContent =
             `Code edits the normal state, not :${editingState}.`;
     }
 }
 
+async function copyCodeView(element) {
+    let text;
+
+    if (exportFormat !== "css") {
+        text = getCodeOutput(element);
+    } else if (codeScope === "page") {
+        text = pageCSS;
+    } else {
+        // A full rule with the selector is what you paste into a project.
+        text =
+            buildCSSRule(element) ||
+            `${getUniqueSelector(element)} {\n${formatInlineStyle(element).replace(/^/gm, "    ")}\n}`;
+    }
+
+    if (!text.trim()) {
+        setStatus("Nothing to copy yet");
+        return;
+    }
+
+    if (await copyText(text, `${EXPORT_FORMATS[exportFormat].label} copied`)) {
+        flashCopied(uiById("devstyle-code-copy")?.querySelector("span"));
+    }
+}
+
 // Keeps the editor in step with changes from the controls,
 // unless you're typing in it.
 function refreshCodeSection() {
+    if (!selectedElement || panelTab !== "code" || codeView !== "styles") return;
+
     const textarea = uiById("devstyle-css-code");
 
-    if (!textarea || !selectedElement || uiRoot?.activeElement === textarea) return;
+    if (textarea) {
+        if (uiRoot?.activeElement === textarea) return;
 
-    const value = codeScope === "page" ? pageCSS : formatInlineStyle(selectedElement);
+        const value = codeScope === "page" ? pageCSS : formatInlineStyle(selectedElement);
 
-    if (textarea.value !== value) {
-        textarea.value = value;
-        textarea.dispatchEvent(new Event("devstyle-refresh"));
+        if (textarea.value !== value) {
+            textarea.value = value;
+            textarea.dispatchEvent(new Event("devstyle-refresh"));
+        }
+
+        return;
     }
 
-    const badge = uiById("devstyle-code-badge");
-    if (badge) badge.textContent = hasPageCSS() ? "page" : "";
+    const output = uiById("devstyle-code-output");
+
+    if (output) {
+        output.querySelector("code").innerHTML = highlightOutput(getCodeOutput(selectedElement));
+    }
 }
 
 // ---- dom-edits.js ----
@@ -9418,28 +9548,16 @@ function parseSingleElement(html) {
     return elements[0];
 }
 
-function renderHTMLCategory(element) {
+function renderHTMLEditor(element) {
     return `
-        <section class="devstyle-category" data-category="html">
-            <button class="devstyle-category-header" data-category-toggle="html" type="button">
-                <span class="devstyle-category-left">
-                    <span class="devstyle-category-icon">${icon("code")}</span>
-                    <span>HTML</span>
-                </span>
-                <span class="devstyle-arrow">${icon("chevron")}</span>
-            </button>
-
-            <div class="devstyle-category-content" data-category-content="html">
-                <div class="devstyle-code-field">
-                    ${renderCodeEditor("devstyle-html-code", cleanOuterHTML(element), "html")}
-                </div>
-                <div class="devstyle-code-actions">
-                    <span class="devstyle-code-hint" id="devstyle-html-hint">Edit tags, classes, attributes or text.</span>
-                    <button type="button" class="devstyle-text-button" id="devstyle-html-copy" title="Copy this element's HTML">${icon("copy", 14)}<span>Copy</span></button>
-                    <button type="button" class="devstyle-mini-primary" id="devstyle-html-apply" disabled>Apply</button>
-                </div>
-            </div>
-        </section>
+        <div class="devstyle-code-field">
+            ${renderCodeEditor("devstyle-html-code", cleanOuterHTML(element), "html")}
+        </div>
+        <div class="devstyle-code-actions">
+            <span class="devstyle-code-hint" id="devstyle-html-hint">Edit tags, classes, attributes or text.</span>
+            <button type="button" class="devstyle-text-button" id="devstyle-html-copy" title="Copy this element's HTML">${icon("copy", 14)}<span>Copy</span></button>
+            <button type="button" class="devstyle-mini-primary" id="devstyle-html-apply" disabled>Apply</button>
+        </div>
     `;
 }
 
@@ -9687,7 +9805,7 @@ function renderHiddenList() {
     if (!list) return;
 
     if (!items.length) {
-        list.innerHTML = `<div class="devstyle-changes-empty">Nothing hidden. Use ${icon("eye", 12)} to hide an element or ${icon("trash", 12)} to remove it; it shows up here so you can turn it back on.</div>`;
+        list.innerHTML = `<div class="devstyle-changes-empty">Nothing hidden. Hide an element with ${icon("eye", 12)} or remove it from the ⋯ menu; it shows up here so you can turn it back on.</div>`;
         return;
     }
 
@@ -9723,31 +9841,14 @@ function renderHiddenList() {
 // ELEMENT TOOLBAR
 // =====================================================
 
-function renderElementTools() {
-    const tool = (id, iconName, label, title) =>
-        `<button type="button" id="${id}" class="devstyle-tool" title="${title}">${icon(iconName, 15)}<span>${label}</span></button>`;
-
-    return `
-        <div class="devstyle-tools" role="toolbar" aria-label="Element tools">
-            ${tool("devstyle-edit-text", "type", "Text", "Edit text (or double-click text on the page)")}
-            ${tool("devstyle-hide-element", "eye", "Hide", "Hide this element (it can be shown again)")}
-            ${tool("devstyle-remove-element", "trash", "Remove", "Remove this element from the page (it can be put back)")}
-            ${tool("devstyle-open-assets", "image", "Assets", "Download images, SVGs, videos and fonts from this page")}
-        </div>
-    `;
-}
-
 function setupElementTools(element) {
-    uiById("devstyle-edit-text")?.addEventListener("mousedown", (event) => event.preventDefault());
     uiById("devstyle-edit-text")?.addEventListener("click", () => {
         if (textEditing) finishTextEdit(true);
         else startTextEdit(element);
     });
     uiById("devstyle-hide-element")?.addEventListener("click", () => hideElement(element));
     uiById("devstyle-remove-element")?.addEventListener("click", () => removeElement(element));
-    uiById("devstyle-open-assets")?.addEventListener("click", openAssetsDialog);
 
-    setupHTMLEditor(element);
     updateElementTools();
 }
 
@@ -9757,10 +9858,12 @@ function updateElementTools() {
     if (hideButton && selectedElement) {
         const hidden = isHiddenByDevStyle(selectedElement);
         hideButton.classList.toggle("is-active", hidden);
-        hideButton.querySelector("span").textContent = hidden ? "Show" : "Hide";
+        hideButton.setAttribute("aria-pressed", String(hidden));
+        hideButton.innerHTML = icon(hidden ? "eyeOff" : "eye");
         hideButton.title = hidden
             ? "Show this element again"
             : "Hide this element (it can be shown again)";
+        hideButton.setAttribute("aria-label", hidden ? "Show element" : "Hide element");
     }
 
     renderHiddenList();
@@ -9916,8 +10019,14 @@ function urlsFromCSSValue(value, base) {
     );
 }
 
-function collectAssets() {
+// root: the whole page, or one element and what's inside it.
+function collectAssets(root = document) {
     const found = new Map();
+    const whole = root === document;
+    const within = (selector) => [
+        ...(!whole && root.matches(selector) ? [root] : []),
+        ...root.querySelectorAll(selector),
+    ];
 
     const add = (url, kind, extra = {}) => {
         if (!url || url.startsWith("blob:") || /^about:|^javascript:/i.test(url)) return;
@@ -9935,7 +10044,7 @@ function collectAssets() {
         found.set(url, { url, kind: finalKind, ...extra });
     };
 
-    for (const img of document.images) {
+    for (const img of within("img")) {
         add(img.currentSrc || img.src, "image", {
             width: img.naturalWidth || undefined,
             height: img.naturalHeight || undefined,
@@ -9946,17 +10055,15 @@ function collectAssets() {
         );
     }
 
-    document
-        .querySelectorAll("picture source[srcset], img[data-src], img[data-srcset]")
-        .forEach((node) => {
-            urlsFromSrcset(
-                node.getAttribute("srcset") || node.dataset.srcset,
-                document.baseURI,
-            ).forEach((url) => add(url, "image"));
-            if (node.dataset.src) add(absoluteURL(node.dataset.src), "image");
-        });
+    within("picture source[srcset], img[data-src], img[data-srcset]").forEach((node) => {
+        urlsFromSrcset(
+            node.getAttribute("srcset") || node.dataset.srcset,
+            document.baseURI,
+        ).forEach((url) => add(url, "image"));
+        if (node.dataset.src) add(absoluteURL(node.dataset.src), "image");
+    });
 
-    document.querySelectorAll("video").forEach((video) => {
+    within("video").forEach((video) => {
         add(absoluteURL(video.currentSrc || video.getAttribute("src") || ""), "video", {
             width: video.videoWidth || undefined,
             height: video.videoHeight || undefined,
@@ -9967,21 +10074,23 @@ function collectAssets() {
             .forEach((source) => add(absoluteURL(source.getAttribute("src")), "video"));
     });
 
-    document
-        .querySelectorAll('link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="mask-icon"]')
-        .forEach((link) => {
-            add(absoluteURL(link.getAttribute("href")), "icon");
-        });
+    if (whole) {
+        document
+            .querySelectorAll(
+                'link[rel~="icon"], link[rel="apple-touch-icon"], link[rel="mask-icon"]',
+            )
+            .forEach((link) => add(absoluteURL(link.getAttribute("href")), "icon"));
 
-    document
-        .querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]')
-        .forEach((meta) => {
-            add(absoluteURL(meta.getAttribute("content")), "image", { note: "Share image" });
-        });
+        document
+            .querySelectorAll('meta[property="og:image"], meta[name="twitter:image"]')
+            .forEach((meta) =>
+                add(absoluteURL(meta.getAttribute("content")), "image", { note: "Share image" }),
+            );
+    }
 
-    // Inline <svg> drawings (skip tiny <use> references to sprites).
+    // Inline <svg> drawings.
     let svgIndex = 0;
-    document.querySelectorAll("svg").forEach((svg) => {
+    within("svg").forEach((svg) => {
         if (isDevStyleUI(svg) || svg.parentElement?.closest("svg")) return;
         if (svg.querySelectorAll("*").length < 1) return;
 
@@ -9990,10 +10099,19 @@ function collectAssets() {
         const markup = copy.outerHTML;
         const box = svg.getBoundingClientRect();
         const url = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(markup)}`;
+        const base =
+            (
+                svg.getAttribute("aria-label") ||
+                svg.id ||
+                svg.getAttribute("class")?.split(" ")[0] ||
+                "icon"
+            )
+                .replace(/[^\w-]+/g, "-")
+                .slice(0, 40) || "icon";
 
         if (markup.length > 80) {
             add(url, "svg", {
-                name: `${(svg.getAttribute("aria-label") || svg.id || svg.getAttribute("class")?.split(" ")[0] || "icon").replace(/[^\w-]+/g, "-").slice(0, 40) || "icon"}-${++svgIndex}.svg`,
+                name: `${base}-${++svgIndex}.svg`,
                 width: Math.round(box.width) || undefined,
                 height: Math.round(box.height) || undefined,
                 inline: true,
@@ -10002,7 +10120,11 @@ function collectAssets() {
     });
 
     // CSS backgrounds (computed, so classes and stylesheets count).
-    const elements = document.body ? document.body.getElementsByTagName("*") : [];
+    const elements = whole
+        ? document.body
+            ? document.body.getElementsByTagName("*")
+            : []
+        : [root, ...root.getElementsByTagName("*")];
     const limit = Math.min(elements.length, MAX_ELEMENTS_SCANNED);
 
     for (let i = 0; i < limit; i++) {
@@ -10024,6 +10146,14 @@ function collectAssets() {
                 urlsFromCSSValue(mask).forEach((url) => add(url, "auto"));
             }
         }
+    }
+
+    if (!whole) {
+        return [...found.values()].map((asset, index) => ({
+            ...asset,
+            id: index,
+            name: asset.name || fileNameFor(asset),
+        }));
     }
 
     // Fonts from stylesheets we can read...
@@ -10205,7 +10335,7 @@ function saveBlob(blob, name) {
     setTimeout(() => URL.revokeObjectURL(url), 30000);
 }
 
-async function downloadAssets(assets) {
+async function downloadAssets(assets, label = "assets") {
     if (!assets.length) return;
 
     const host = location.hostname.replace(/^www\./, "") || "page";
@@ -10266,12 +10396,12 @@ async function downloadAssets(assets) {
     await Promise.all([worker(), worker(), worker(), worker()]);
 
     if (files.length) {
-        saveBlob(new Blob([makeZip(files)], { type: "application/zip" }), `${host}-assets.zip`);
+        saveBlob(new Blob([makeZip(files)], { type: "application/zip" }), `${host}-${label}.zip`);
     }
 
     setAssetsNote(
         files.length
-            ? `Saved ${host}-assets.zip · ${files.length} file${files.length === 1 ? "" : "s"}, ${formatBytes(total)}${failed ? ` · ${failed} couldn't be downloaded` : ""}`
+            ? `Saved ${host}-${label}.zip · ${files.length} file${files.length === 1 ? "" : "s"}, ${formatBytes(total)}${failed ? ` · ${failed} couldn't be downloaded` : ""}`
             : "None of these files could be downloaded",
     );
 
@@ -10364,9 +10494,18 @@ function makeZip(files) {
 
 // ---------- dialog ----------
 
+// Progress goes to the assets dialog when it's open, otherwise
+// to the Export tab and the panel's status line.
 function setAssetsNote(text) {
     const note = uiById("devstyle-assets-note");
-    if (note) note.textContent = text;
+
+    if (note) {
+        note.textContent = text;
+        return;
+    }
+
+    setExportNote(text);
+    if (text) setStatus(text, 4000);
 }
 
 function visibleAssets() {
@@ -10378,7 +10517,8 @@ function visibleAssets() {
 function openAssetsDialog() {
     closeAssetsDialog();
 
-    assetList = collectAssets();
+    pageAssetsCache = null;
+    assetList = getPageAssets();
     assetSelection.clear();
     assetFilter = "all";
 
@@ -10561,6 +10701,632 @@ function updateAssetButtons() {
     if (all) {
         all.checked = visible.length > 0 && visible.every((asset) => assetSelection.has(asset.id));
     }
+}
+
+// ---- bootstrap.js ----
+// =====================================================
+// BOOTSTRAP 5 EXPORT
+//
+// Turns changed declarations into Bootstrap utility classes where
+// Bootstrap has one (d-flex, p-3, fw-bold, rounded-pill...). Values
+// with no utility stay as an inline style, so nothing is lost.
+// =====================================================
+
+// px -> spacer number (Bootstrap's default $spacers, 1rem = 16px).
+const BS_SPACERS = new Map([
+    [0, "0"],
+    [4, "1"],
+    [8, "2"],
+    [16, "3"],
+    [24, "4"],
+    [48, "5"],
+]);
+
+const BS_FONT_SIZES = new Map([
+    [40, "1"],
+    [32, "2"],
+    [28, "3"],
+    [24, "4"],
+    [20, "5"],
+    [16, "6"],
+]);
+
+const BS_RADIUS = new Map([
+    [0, "rounded-0"],
+    [4, "rounded-1"],
+    [6, "rounded-2"],
+    [8, "rounded-3"],
+    [16, "rounded-4"],
+    [32, "rounded-5"],
+]);
+
+const BS_KEYWORDS = {
+    display: {
+        none: "d-none",
+        inline: "d-inline",
+        "inline-block": "d-inline-block",
+        block: "d-block",
+        grid: "d-grid",
+        "inline-grid": "d-inline-grid",
+        table: "d-table",
+        flex: "d-flex",
+        "inline-flex": "d-inline-flex",
+    },
+    "flex-direction": {
+        row: "flex-row",
+        "row-reverse": "flex-row-reverse",
+        column: "flex-column",
+        "column-reverse": "flex-column-reverse",
+    },
+    "flex-wrap": { wrap: "flex-wrap", nowrap: "flex-nowrap", "wrap-reverse": "flex-wrap-reverse" },
+    "justify-content": {
+        "flex-start": "justify-content-start",
+        start: "justify-content-start",
+        "flex-end": "justify-content-end",
+        end: "justify-content-end",
+        center: "justify-content-center",
+        "space-between": "justify-content-between",
+        "space-around": "justify-content-around",
+        "space-evenly": "justify-content-evenly",
+    },
+    "align-items": {
+        "flex-start": "align-items-start",
+        start: "align-items-start",
+        "flex-end": "align-items-end",
+        end: "align-items-end",
+        center: "align-items-center",
+        baseline: "align-items-baseline",
+        stretch: "align-items-stretch",
+    },
+    "align-self": {
+        "flex-start": "align-self-start",
+        start: "align-self-start",
+        "flex-end": "align-self-end",
+        end: "align-self-end",
+        center: "align-self-center",
+        baseline: "align-self-baseline",
+        stretch: "align-self-stretch",
+        auto: "align-self-auto",
+    },
+    "align-content": {
+        "flex-start": "align-content-start",
+        "flex-end": "align-content-end",
+        center: "align-content-center",
+        "space-between": "align-content-between",
+        "space-around": "align-content-around",
+        stretch: "align-content-stretch",
+    },
+    "flex-grow": { 0: "flex-grow-0", 1: "flex-grow-1" },
+    "flex-shrink": { 0: "flex-shrink-0", 1: "flex-shrink-1" },
+    order: { 0: "order-0", 1: "order-1", 2: "order-2", 3: "order-3", 4: "order-4", 5: "order-5" },
+    "font-weight": {
+        700: "fw-bold",
+        bold: "fw-bold",
+        600: "fw-semibold",
+        500: "fw-medium",
+        400: "fw-normal",
+        normal: "fw-normal",
+        300: "fw-light",
+        200: "fw-lighter",
+    },
+    "font-style": { italic: "fst-italic", normal: "fst-normal" },
+    "text-align": {
+        left: "text-start",
+        start: "text-start",
+        center: "text-center",
+        right: "text-end",
+        end: "text-end",
+    },
+    "text-transform": {
+        lowercase: "text-lowercase",
+        uppercase: "text-uppercase",
+        capitalize: "text-capitalize",
+    },
+    "text-decoration": {
+        underline: "text-decoration-underline",
+        "line-through": "text-decoration-line-through",
+        none: "text-decoration-none",
+    },
+    "text-decoration-line": {
+        underline: "text-decoration-underline",
+        "line-through": "text-decoration-line-through",
+        none: "text-decoration-none",
+    },
+    "white-space": { nowrap: "text-nowrap", normal: "text-wrap" },
+    "line-height": { 1: "lh-1", 1.25: "lh-sm", 1.5: "lh-base", 2: "lh-lg" },
+    position: {
+        static: "position-static",
+        relative: "position-relative",
+        absolute: "position-absolute",
+        fixed: "position-fixed",
+        sticky: "position-sticky",
+    },
+    overflow: {
+        auto: "overflow-auto",
+        hidden: "overflow-hidden",
+        visible: "overflow-visible",
+        scroll: "overflow-scroll",
+    },
+    opacity: {
+        0: "opacity-0",
+        0.25: "opacity-25",
+        0.5: "opacity-50",
+        0.75: "opacity-75",
+        1: "opacity-100",
+    },
+    "z-index": { "-1": "z-n1", 0: "z-0", 1: "z-1", 2: "z-2", 3: "z-3" },
+    visibility: { hidden: "invisible", visible: "visible" },
+    "user-select": { all: "user-select-all", auto: "user-select-auto", none: "user-select-none" },
+    "pointer-events": { none: "pe-none", auto: "pe-auto" },
+    float: { left: "float-start", right: "float-end", none: "float-none" },
+    "vertical-align": {
+        baseline: "align-baseline",
+        top: "align-top",
+        middle: "align-middle",
+        bottom: "align-bottom",
+        "text-top": "align-text-top",
+        "text-bottom": "align-text-bottom",
+    },
+    "object-fit": {
+        contain: "object-fit-contain",
+        cover: "object-fit-cover",
+        fill: "object-fit-fill",
+        "scale-down": "object-fit-scale",
+        none: "object-fit-none",
+    },
+    "box-shadow": { none: "shadow-none" },
+    border: { none: "border-0", 0: "border-0", "0px": "border-0" },
+};
+
+const BS_SIDES = { top: "t", right: "e", bottom: "b", left: "s" };
+
+function bsPx(value) {
+    const match = String(value)
+        .trim()
+        .match(/^(-?\d*\.?\d+)(px|rem)?$/);
+
+    if (!match) return null;
+
+    const number = parseFloat(match[1]);
+
+    return match[2] === "rem" ? number * 16 : number;
+}
+
+function bsSpacer(value) {
+    if (String(value).trim() === "auto") return "auto";
+
+    const px = bsPx(value);
+
+    return px === null ? null : (BS_SPACERS.get(px) ?? null);
+}
+
+// margin / padding: shorthand with 1-4 values or a single side.
+function bsSpacingClasses(prop, value) {
+    const letter = prop.startsWith("margin") ? "m" : "p";
+    const side = prop.split("-")[1];
+
+    if (side) {
+        const size = bsSpacer(value);
+        return size && !(letter === "p" && size === "auto")
+            ? [`${letter}${BS_SIDES[side]}-${size}`]
+            : null;
+    }
+
+    const parts = value.trim().split(/\s+/);
+    const [top, right = top, bottom = top, left = right] = parts.map(bsSpacer);
+
+    if ([top, right, bottom, left].some((size) => !size || (letter === "p" && size === "auto"))) {
+        return null;
+    }
+
+    if (top === right && right === bottom && bottom === left) return [`${letter}-${top}`];
+    if (top === bottom && left === right) return [`${letter}y-${top}`, `${letter}x-${left}`];
+
+    return [
+        `${letter}t-${top}`,
+        `${letter}e-${right}`,
+        `${letter}b-${bottom}`,
+        `${letter}s-${left}`,
+    ];
+}
+
+function bsSizeClass(prop, value) {
+    const v = String(value).trim();
+    const prefix = { width: "w", height: "h", "max-width": "mw", "max-height": "mh" }[prop];
+
+    if (!prefix) return null;
+    if (/^(25|50|75|100)%$/.test(v) && (prefix === "w" || prefix === "h"))
+        return `${prefix}-${parseInt(v)}`;
+    if (v === "auto" && (prefix === "w" || prefix === "h")) return `${prefix}-auto`;
+    if (v === "100%" && (prefix === "mw" || prefix === "mh")) return `${prefix}-100`;
+    if (v === "100vw" && prop === "width") return "vw-100";
+    if (v === "100vh" && prop === "height") return "vh-100";
+    if (v === "100vh" && prop === "min-height") return "min-vh-100";
+
+    return null;
+}
+
+function bsColorClass(prop, value) {
+    const parsed = parseColor(value);
+    const hex = parsed ? colorToHex(parsed) : "";
+    const v = String(value).trim().toLowerCase();
+
+    if (prop === "color") {
+        if (hex === "#ffffff" || v === "white") return "text-white";
+        if (hex === "#000000" || v === "black") return "text-black";
+    }
+
+    if (prop === "background-color" || prop === "background") {
+        if (hex === "#ffffff" || v === "white") return "bg-white";
+        if (hex === "#000000" || v === "black") return "bg-black";
+        if (v === "transparent") return "bg-transparent";
+    }
+
+    return null;
+}
+
+function bsClassesFor(prop, value) {
+    const v = String(value).trim();
+    const keyword = BS_KEYWORDS[prop];
+
+    if (keyword) {
+        const key = /^-?\d*\.?\d+$/.test(v) ? String(parseFloat(v)) : v.toLowerCase();
+        if (keyword[key]) return [keyword[key]];
+    }
+
+    if (/^(margin|padding)(-(top|right|bottom|left))?$/.test(prop))
+        return bsSpacingClasses(prop, v);
+
+    if (prop === "gap" || prop === "row-gap" || prop === "column-gap") {
+        const size = bsSpacer(v);
+        const name = { gap: "gap", "row-gap": "row-gap", "column-gap": "column-gap" }[prop];
+        return size && size !== "auto" ? [`${name}-${size}`] : null;
+    }
+
+    if (prop === "font-size") {
+        const size = BS_FONT_SIZES.get(bsPx(v));
+        return size ? [`fs-${size}`] : null;
+    }
+
+    if (prop === "border-radius") {
+        if (v === "50%") return ["rounded-circle"];
+        const px = bsPx(v);
+        if (px !== null && px >= 999) return ["rounded-pill"];
+        return BS_RADIUS.has(px) ? [BS_RADIUS.get(px)] : null;
+    }
+
+    if (["top", "right", "bottom", "left"].includes(prop) && /^(0|0px|50%|100%)$/.test(v)) {
+        const name = { top: "top", bottom: "bottom", left: "start", right: "end" }[prop];
+        return [`${name}-${v === "0px" ? "0" : parseInt(v)}`];
+    }
+
+    const size = bsSizeClass(prop, v);
+    if (size) return [size];
+
+    const color = bsColorClass(prop, v);
+    if (color) return [color];
+
+    return null;
+}
+
+// declarations: [{ prop, value, priority }] ->
+// { classes: [...], rest: [{ prop, value }] }
+// Joins longhands back into shorthands Bootstrap has utilities
+// for: four padding sides -> padding, four corners -> border-radius,
+// row-gap + column-gap -> gap.
+function collapseLonghands(declarations) {
+    const map = new Map(declarations.filter((d) => d.value).map((d) => [d.prop, d.value]));
+    const groups = [
+        ["padding", ["padding-top", "padding-right", "padding-bottom", "padding-left"]],
+        ["margin", ["margin-top", "margin-right", "margin-bottom", "margin-left"]],
+        [
+            "border-radius",
+            [
+                "border-top-left-radius",
+                "border-top-right-radius",
+                "border-bottom-right-radius",
+                "border-bottom-left-radius",
+            ],
+        ],
+        ["gap", ["row-gap", "column-gap"]],
+    ];
+
+    for (const [shorthand, longhands] of groups) {
+        if (!longhands.every((prop) => map.has(prop))) continue;
+
+        const values = longhands.map((prop) => map.get(prop));
+
+        if (shorthand === "border-radius" || shorthand === "gap") {
+            if (new Set(values).size !== 1) continue;
+            map.set(shorthand, values[0]);
+        } else {
+            map.set(shorthand, values.join(" "));
+        }
+
+        longhands.forEach((prop) => map.delete(prop));
+    }
+
+    return [...map].map(([prop, value]) => ({ prop, value }));
+}
+
+function toBootstrapClasses(declarations) {
+    const classes = [];
+    const rest = [];
+
+    for (const { prop, value } of collapseLonghands(declarations)) {
+        if (!value) continue;
+
+        const found = bsClassesFor(prop, value);
+
+        if (found) classes.push(...found);
+        else rest.push({ prop, value: prettyValue(value) });
+    }
+
+    return { classes: [...new Set(classes)], rest };
+}
+
+function buildBootstrapExport(element, withContext) {
+    const changed = getChangedProperties(element).filter(({ value }) => value);
+    const states = groupStateChanges(element);
+
+    if (!changed.length && !Object.keys(states).length) {
+        return "";
+    }
+
+    const { classes, rest } = toBootstrapClasses(changed);
+    const lines = [];
+
+    if (classes.length) lines.push(`class="${classes.join(" ")}"`);
+    if (rest.length)
+        lines.push(`style="${rest.map(({ prop, value }) => `${prop}: ${value}`).join("; ")}"`);
+
+    // Bootstrap has no hover/focus utilities.
+    for (const [state, declarations] of Object.entries(states)) {
+        const css = declarations
+            .map(({ prop, value }) => `${prop}: ${prettyValue(value)};`)
+            .join(" ");
+        lines.push(
+            `<!-- :${state} has no Bootstrap utilities. Add to your CSS: ${getUniqueSelector(element)}:${state} { ${css} } -->`,
+        );
+    }
+
+    const body = lines.join("\n");
+
+    return withContext ? `<!-- ${getUniqueSelector(element)} -->\n${body}` : body;
+}
+
+// ---- panel-ui.js ----
+// =====================================================
+// PANEL TABS, MENUS AND EXPORT
+//
+// Edit   - the visual controls
+// Code   - the code in CSS / Tailwind / Bootstrap / React,
+//          CSS you can type, and the HTML editor
+// Export - download assets (selected element or the whole
+//          page), design system (coming)
+// =====================================================
+
+// "edit" | "code" | "export", kept while the panel re-renders.
+let panelTab = "edit";
+
+function renderPanelTabs() {
+    const tab = (id, label) =>
+        `<button type="button" role="tab" data-panel-tab="${id}" aria-selected="${panelTab === id}" class="${panelTab === id ? "is-active" : ""}">${label}</button>`;
+
+    return `
+        <nav class="devstyle-tabs">
+            <div class="devstyle-tab-list" role="tablist" aria-label="DevStyle">
+                ${tab("edit", "Edit")}
+                ${tab("code", "Code")}
+                ${tab("export", "Export")}
+            </div>
+            <div class="devstyle-tab-tools">
+                <button type="button" id="devstyle-hide-element" class="devstyle-icon-button" aria-pressed="false"
+                    title="Hide this element (it can be shown again)" aria-label="Hide element">${icon("eye")}</button>
+                <div class="devstyle-more">
+                    <button type="button" id="devstyle-more" class="devstyle-icon-button" aria-haspopup="menu"
+                        aria-expanded="false" title="More" aria-label="More actions">${icon("dots")}</button>
+                    <div class="devstyle-menu devstyle-more-menu" id="devstyle-more-menu" role="menu" hidden>
+                        <button type="button" role="menuitem" id="devstyle-edit-text">${icon("type", 14)}<span>Edit text</span><kbd>Double-click</kbd></button>
+                        <button type="button" role="menuitem" id="devstyle-remove-element">${icon("trash", 14)}<span>Remove element</span></button>
+                        <button type="button" role="menuitem" id="devstyle-menu-assets">${icon("image", 14)}<span>Page assets…</span></button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    `;
+}
+
+function setupPanelTabs(element) {
+    panel.querySelectorAll("[data-panel-tab]").forEach((button) => {
+        button.addEventListener("click", () => switchPanelTab(button.dataset.panelTab));
+    });
+
+    setupMenu("devstyle-state-toggle", "devstyle-state-bar");
+    setupMenu("devstyle-more", "devstyle-more-menu");
+
+    uiById("devstyle-menu-assets")?.addEventListener("click", openAssetsDialog);
+
+    if (panelTab === "code") setupCodeTab(element);
+    if (panelTab === "export") setupExportTab(element);
+}
+
+function switchPanelTab(tab) {
+    if (tab === panelTab) return;
+
+    panelTab = tab;
+
+    // Code and Export are built when shown, so they're current.
+    refreshEditor();
+}
+
+// ---------- menus ----------
+
+function setupMenu(buttonId, menuId) {
+    const button = uiById(buttonId);
+    const menu = uiById(menuId);
+
+    if (!button || !menu) return;
+
+    const close = () => {
+        menu.hidden = true;
+        button.setAttribute("aria-expanded", "false");
+        uiRoot.removeEventListener("pointerdown", onOutside, true);
+    };
+
+    const onOutside = (event) => {
+        if (!menu.contains(event.target) && !button.contains(event.target)) close();
+    };
+
+    button.addEventListener("click", () => {
+        if (!menu.hidden) {
+            close();
+            return;
+        }
+
+        menu.hidden = false;
+        button.setAttribute("aria-expanded", "true");
+        uiRoot.addEventListener("pointerdown", onOutside, true);
+        menu.querySelector("button:not(:disabled)")?.focus();
+    });
+
+    menu.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+            event.stopPropagation();
+            close();
+            button.focus();
+        }
+
+        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+            event.preventDefault();
+            const items = [...menu.querySelectorAll("button:not(:disabled)")];
+            const index = items.indexOf(uiRoot.activeElement);
+            items[
+                (index + (event.key === "ArrowDown" ? 1 : -1) + items.length) % items.length
+            ]?.focus();
+        }
+    });
+
+    // Choosing an item closes the menu.
+    menu.addEventListener("click", (event) => {
+        if (event.target.closest("button")) close();
+    });
+}
+
+// ---------- export tab ----------
+
+function renderFormatChips() {
+    return `
+        <div class="devstyle-format-chips" role="group" aria-label="Code format">
+            ${Object.entries(EXPORT_FORMATS)
+                .map(
+                    ([id, { label }]) =>
+                        `<button type="button" data-export-format="${id}">${label}</button>`,
+                )
+                .join("")}
+        </div>
+    `;
+}
+
+function renderExportTab(element) {
+    const tag = escapeHTML(element.tagName.toLowerCase());
+
+    return `
+        <div class="devstyle-export">
+            <section class="devstyle-export-card">
+                <header><span class="devstyle-export-icon">${icon("pick")}</span><div><h3>Selected element</h3><p>Images and SVGs in &lt;${tag}&gt; and what's inside it.</p></div></header>
+                <div class="devstyle-export-row">
+                    <div class="devstyle-export-row-text">
+                        <strong>&lt;${tag}&gt;</strong>
+                        <span id="devstyle-export-selection-count">Counting…</span>
+                    </div>
+                    <button type="button" class="devstyle-mini-primary" id="devstyle-export-selection" disabled>${icon("download", 14)}<span>Download</span></button>
+                </div>
+            </section>
+
+            <section class="devstyle-export-card">
+                <header><span class="devstyle-export-icon">${icon("image")}</span><div><h3>All assets</h3><p>Every image, SVG, icon, video and font on this page.</p></div></header>
+                <div class="devstyle-export-row">
+                    <div class="devstyle-export-row-text">
+                        <strong>Whole page</strong>
+                        <span id="devstyle-export-all-count">Counting…</span>
+                    </div>
+                    <button type="button" class="devstyle-mini-primary" id="devstyle-export-all" disabled>${icon("download", 14)}<span>Download ZIP</span></button>
+                </div>
+                <div class="devstyle-export-quick">
+                    <button type="button" id="devstyle-export-svgs" disabled>Only SVGs<span id="devstyle-export-svgs-count"></span></button>
+                    <button type="button" id="devstyle-export-images" disabled>Only images<span id="devstyle-export-images-count"></span></button>
+                    <button type="button" class="devstyle-export-browse" id="devstyle-open-assets">Browse${icon("chevron", 12)}</button>
+                </div>
+            </section>
+
+            <section class="devstyle-export-card is-soon">
+                <header><span class="devstyle-export-icon">${icon("palette")}</span><div><h3>Design system <span class="devstyle-soon">Soon</span></h3><p>Colors, type, spacing and components as tokens and an AI-ready DESIGN.md.</p></div></header>
+            </section>
+
+            <div class="devstyle-export-note" id="devstyle-export-note" role="status"></div>
+        </div>
+    `;
+}
+
+function setupExportTab(element) {
+    uiById("devstyle-open-assets")?.addEventListener("click", openAssetsDialog);
+
+    // Counting walks the page, so it runs after the tab is drawn.
+    requestAnimationFrame(() => fillExportAssetCounts(element));
+}
+
+function fillExportAssetCounts(element) {
+    if (!panel || panelTab !== "export") return;
+
+    const page = getPageAssets();
+    const inside = element.isConnected ? collectAssets(element) : [];
+    const files = (n) => `${n} file${n === 1 ? "" : "s"}`;
+
+    const groups = [
+        [
+            "devstyle-export-selection",
+            inside,
+            "element",
+            (n) => (n ? files(n) : "No images or SVGs inside"),
+        ],
+        ["devstyle-export-all", page, "assets", (n) => `${files(n)}${n > 1 ? " · one ZIP" : ""}`],
+        ["devstyle-export-svgs", page.filter((a) => a.kind === "svg"), "svgs", (n) => ` · ${n}`],
+        [
+            "devstyle-export-images",
+            page.filter((a) => a.kind === "image" || a.kind === "icon"),
+            "images",
+            (n) => ` · ${n}`,
+        ],
+    ];
+
+    for (const [id, assets, label, describe] of groups) {
+        const button = uiById(id);
+
+        if (!button) continue;
+
+        button.disabled = assets.length === 0;
+        uiById(`${id}-count`).textContent = describe(assets.length);
+        button.onclick = () => downloadAssets(assets, label);
+    }
+}
+
+// Page assets are cached for a few seconds: the Export tab and
+// the dialog both use them.
+let pageAssetsCache = null;
+
+function getPageAssets() {
+    if (!pageAssetsCache || Date.now() - pageAssetsCache.time > 5000) {
+        pageAssetsCache = { time: Date.now(), assets: collectAssets() };
+    }
+
+    return pageAssetsCache.assets;
+}
+
+function setExportNote(text) {
+    const note = uiById("devstyle-export-note");
+
+    if (note) note.textContent = text;
 }
 
 })();
