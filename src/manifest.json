@@ -1,7 +1,7 @@
 {
     "manifest_version": 3,
     "name": "DevStyle",
-    "version": "2.7.1",
+    "version": "2.7.2",
     "description": "Edit any website visually: CSS, text and HTML, hide elements, write your own CSS and download page assets.",
     "permissions": ["activeTab", "scripting", "storage"],
     "icons": {

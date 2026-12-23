@@ -1230,7 +1230,7 @@ function openDesignPreview() {
             <header class="devstyle-assets-header">
                 <div><strong>Design system</strong><span>${escapeHTML(meta.host)} · ${meta.theme} theme</span></div>
                 <div class="devstyle-design-actions">
-                    <button type="button" class="devstyle-copy-secondary" id="devstyle-design-copy">Copy DESIGN.md</button>
+                    <button type="button" class="devstyle-copy-secondary" id="devstyle-design-copy" title="Copy DESIGN.md to paste into any AI">Copy for AI</button>
                     <button type="button" class="devstyle-mini-primary" id="devstyle-design-zip">${icon("download", 14)}<span>Download</span></button>
                     <button type="button" class="devstyle-header-button" id="devstyle-design-close" title="Close (Esc)" aria-label="Close">${icon("close")}</button>
                 </div>

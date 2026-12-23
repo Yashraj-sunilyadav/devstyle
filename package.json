@@ -1,6 +1,6 @@
 {
     "name": "devstyle",
-    "version": "2.7.1",
+    "version": "2.7.2",
     "private": true,
     "description": "Visually edit CSS properties of webpage elements in real time.",
     "type": "module",

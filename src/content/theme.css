@@ -2283,81 +2283,32 @@
 }
 
 /* =====================================================
-   v2.7: label-left rows (Typography, Appearance, Border,
-   Effects), segmented buttons, slider, More properties
+   v2.7: Typography, Appearance and Border use the same
+   layout as Layout: the name on top, the control below.
+   Number fields sit side by side; the rest span the row.
    ===================================================== */
 
-#devstyle-panel .devstyle-field-inline,
-#devstyle-panel
-    :is(
-        [data-category-content="typography"],
-        [data-category-content="appearance"],
-        [data-category-content="border"]
-    )
-    > .devstyle-field {
+#devstyle-panel .devstyle-field-inline {
     grid-column: 1 / -1;
-    display: grid;
-    grid-template-columns: 78px minmax(0, 1fr);
-    align-items: center;
-    column-gap: 12px;
 }
 
-#devstyle-panel .devstyle-field-inline > label,
-#devstyle-panel
-    :is(
-        [data-category-content="typography"],
-        [data-category-content="appearance"],
-        [data-category-content="border"]
-    )
-    > .devstyle-field
-    > label {
-    grid-column: 1;
-    margin: 0;
-    overflow: hidden;
+#devstyle-panel .devstyle-field-inline > label {
+    display: block;
+    margin: 0 0 5px;
     color: var(--ds-text-3);
     font-size: 11px;
     font-weight: 500;
-    text-align: left;
-    text-overflow: ellipsis;
-    white-space: nowrap;
 }
 
-#devstyle-panel .devstyle-field-inline > :not(label),
-#devstyle-panel
-    :is(
-        [data-category-content="typography"],
-        [data-category-content="appearance"],
-        [data-category-content="border"]
-    )
-    > .devstyle-field
-    > :not(label) {
-    grid-column: 2;
-    min-width: 0;
+/* Weight + italic: the select and the button on one line. */
+#devstyle-panel .devstyle-field:has(> .devstyle-italic) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 6px;
 }
 
-/* Short boxes for single numbers, like a design tool. */
-#devstyle-panel
-    :is([data-category-content="typography"], [data-category-content="border"])
-    > .devstyle-field
-    > .devstyle-input-row:has(> .devstyle-unit),
-#devstyle-panel .devstyle-input-short {
-    max-width: 128px;
-}
-
-#devstyle-panel
-    :is([data-category-content="typography"])
-    > .devstyle-field:has(> input[data-property="lineHeight"])
-    > input {
-    max-width: 128px;
-}
-
-/* Weight + italic */
-#devstyle-panel [data-category-content="typography"] > .devstyle-field:has(> .devstyle-italic) {
-    grid-template-columns: 78px minmax(0, 1fr) auto;
-}
-
-#devstyle-panel [data-category-content="typography"] > .devstyle-field > .devstyle-italic {
-    grid-column: 3;
+#devstyle-panel .devstyle-field:has(> .devstyle-italic) > label {
+    grid-column: 1 / -1;
 }
 
 #devstyle-panel .devstyle-italic {

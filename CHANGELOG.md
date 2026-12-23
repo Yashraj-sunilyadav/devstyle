@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.7.2
+
+### Changed
+- Typography, Appearance and Border use the same layout as Layout: the name above, the control below; Size and Letter Spacing side by side.
+- Export → Design system is just **Preview** and **Download**; **Copy for AI** is in the preview.
+
 ## 2.7.1
 
 ### Fixed

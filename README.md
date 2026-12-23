@@ -3,7 +3,7 @@
 **A visual CSS editor for Chrome.** Select an element, adjust its styles on the page, and copy the result into your project.
 
 ![Chrome extension](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)
-![Version](https://img.shields.io/badge/version-2.7.1-blue)
+![Version](https://img.shields.io/badge/version-2.7.2-blue)
 
 ## What DevStyle does
 
@@ -58,7 +58,7 @@ The panel has three tabs: **Edit** for the visual controls (with **Copy CSS** at
 - **Selected element:** download the images and SVGs inside the element you selected.
 - **All assets:** download every image, SVG, icon, video and font on the page as one ZIP, only the SVGs or only the images, or browse them all with previews and filters. Files on other sites need one-time permission to read files from any site (optional; Chrome asks the first time).
 - **Full page image:** a PNG from the top to the last scroll, including apps that scroll a box inside the page instead of the page itself, and pages that load more while you scroll. Sticky headers appear once.
-- **Design system:** everything an AI needs to build pages in the same style, as **Copy for AI** (a `DESIGN.md`), a **Preview**, or a ZIP with `DESIGN.md`, `tokens.json`, `variables.css` and `tailwind.config.js`. It covers:
+- **Design system:** everything an AI needs to build pages in the same style, as a **Preview** (with **Copy for AI**, which copies a `DESIGN.md`) or a ZIP with `DESIGN.md`, `tokens.json`, `variables.css` and `tailwind.config.js`. It covers:
   - colors by role, with the action colors of buttons and links and their hover colors
   - fonts and the type scale (H1–H4, body, button, link)
   - spacing scale and base unit, corner radius, borders and shadows

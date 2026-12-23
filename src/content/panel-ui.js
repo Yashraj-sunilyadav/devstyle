@@ -167,9 +167,8 @@ function renderExportTab(element) {
             <section class="dx-group">
                 <h3 class="dx-label">Design system</h3>
                 <div class="dx-list">
-                    ${exportRow({ iconName: "sparkle", title: "DESIGN.md for AI", detail: "Colors, fonts, layout, components", buttonId: "devstyle-design-copy-md", buttonLabel: "Copy", title2: "Copy it, then paste it into any AI" })}
-                    ${exportRow({ iconName: "palette", title: "Style guide", detail: "Everything on one page", buttonId: "devstyle-design-preview", buttonLabel: "Preview" })}
-                    ${exportRow({ iconName: "braces", title: "Token files", detail: "Tokens, CSS variables, Tailwind", buttonId: "devstyle-design-download", buttonLabel: "Download", title2: "Download all as a ZIP" })}
+                    ${exportRow({ iconName: "palette", title: "Preview", detail: "Colors, fonts, layout and components", buttonId: "devstyle-design-preview", buttonLabel: "Open", title2: "See it, and copy DESIGN.md for an AI" })}
+                    ${exportRow({ iconName: "download", title: "Download", detail: "DESIGN.md, tokens, CSS variables, Tailwind", buttonId: "devstyle-design-download", buttonLabel: "ZIP", title2: "Download all as a ZIP" })}
                 </div>
             </section>
 
@@ -181,7 +180,6 @@ function renderExportTab(element) {
 function setupExportTab(element) {
     uiById("devstyle-open-assets")?.addEventListener("click", openAssetsDialog);
     uiById("devstyle-export-screenshot")?.addEventListener("click", downloadFullPageImage);
-    uiById("devstyle-design-copy-md")?.addEventListener("click", copyDesignMarkdown);
     uiById("devstyle-design-preview")?.addEventListener("click", openDesignPreview);
     uiById("devstyle-design-download")?.addEventListener("click", downloadDesignSystem);
 

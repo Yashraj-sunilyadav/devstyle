@@ -86,6 +86,14 @@ const categories = [
             },
 
             {
+                label: "Letter Spacing",
+                keywords: "tracking",
+                property: "letterSpacing",
+                type: "number",
+                unit: "px",
+            },
+
+            {
                 label: "Weight",
                 keywords: "font weight bold",
                 property: "fontWeight",
@@ -118,14 +126,6 @@ const categories = [
                 label: "Line Height",
                 property: "lineHeight",
                 type: "text",
-            },
-
-            {
-                label: "Spacing",
-                keywords: "letter spacing tracking",
-                property: "letterSpacing",
-                type: "number",
-                unit: "px",
             },
 
             {

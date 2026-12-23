@@ -1326,10 +1326,7 @@ test("Export tab downloads the selected element's assets or all page assets", as
         await page.locator("#devstyle-export-selection-count").innerText(),
         "3 files inside",
     );
-    assert.match(
-        await page.locator("#devstyle-export-all-count").innerText(),
-        /^3 files · ZIP$/,
-    );
+    assert.match(await page.locator("#devstyle-export-all-count").innerText(), /^3 files · ZIP$/);
     assert.match(await page.locator("#devstyle-export-svgs").innerText(), /SVGs\s*3/);
 
     const [zip] = await Promise.all([
@@ -1383,7 +1380,7 @@ test("text controls: decoration, case, align and italic buttons", async () => {
 
     // Search finds them by their old names too.
     await page.locator("#devstyle-search-input").fill("letter spacing");
-    assert.ok(await page.locator('[data-property-name^="spacing"]').isVisible());
+    assert.ok(await page.locator('[data-property-name^="letter spacing"]').isVisible());
     await page.locator("#devstyle-search-input").fill("");
 });
 
@@ -1506,7 +1503,8 @@ test("Export: design system as DESIGN.md, ZIP and preview", async () => {
     await freshPage();
     await select("#title");
     await openTab("export");
-    await page.locator("#devstyle-design-copy-md").click();
+    await page.locator("#devstyle-design-preview").click();
+    await page.locator("#devstyle-design-copy").click();
     const md = await clipboard();
     for (const heading of [
         "## Colors",
@@ -1524,6 +1522,11 @@ test("Export: design system as DESIGN.md, ZIP and preview", async () => {
     }
     assert.match(md, /\| Display \/ H1 \| .* \| "Hello DevStyle" \|/);
 
+    assert.ok(await page.locator("#devstyle-design .ds-swatch").first().isVisible());
+    assert.ok(await page.locator("#devstyle-design .ds-block").first().isVisible());
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator("#devstyle-design").count(), 0);
+
     const [zip] = await Promise.all([
         page.waitForEvent("download"),
         page.locator("#devstyle-design-download").click(),
@@ -1533,12 +1536,6 @@ test("Export: design system as DESIGN.md, ZIP and preview", async () => {
     for (const name of ["DESIGN.md", "tokens.json", "variables.css", "tailwind.config.js"]) {
         assert.ok(listing.includes(name), `zip is missing ${name}`);
     }
-
-    await page.locator("#devstyle-design-preview").click();
-    assert.ok(await page.locator("#devstyle-design .ds-swatch").first().isVisible());
-    assert.ok(await page.locator("#devstyle-design .ds-block").first().isVisible());
-    await page.keyboard.press("Escape");
-    assert.equal(await page.locator("#devstyle-design").count(), 0);
 });
 
 test("no errors were thrown by the page or DevStyle", async () => {
