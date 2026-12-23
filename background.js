@@ -199,6 +199,20 @@ chrome.runtime.onMessage.addListener((message, sender, sendResponse) => {
         return true;
     }
 
+    if (message?.type === "DEVSTYLE_CAPTURE") {
+        // activeTab (granted when DevStyle was started on this tab)
+        // allows capturing what's visible.
+        chrome.tabs.captureVisibleTab(sender.tab.windowId, { format: "png" }, (dataUrl) => {
+            sendResponse(
+                chrome.runtime.lastError
+                    ? { ok: false, error: chrome.runtime.lastError.message }
+                    : { ok: true, dataUrl },
+            );
+        });
+
+        return true;
+    }
+
     if (message?.type === "DEVSTYLE_ASSET_PERMISSION") {
         askForAllSites().then((granted) => sendResponse({ granted }));
 
