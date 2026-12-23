@@ -22,6 +22,10 @@
   <a href="https://github.com/Yashraj-sunilyadav/devstyle/releases/latest"><b>Download</b></a>
 </p>
 
+> **Just want to use it?** Get the ready-to-install extension from **[devstyle-extension](https://github.com/Yashraj-sunilyadav/devstyle-extension)**: download the ZIP, load it in Chrome, done. Every version is there too.
+>
+> **This repo** is the open-source code: read it, build it, and contribute.
+
 <p align="center">
   <img src="docs/screenshots/panel-light.png" width="250" alt="Edit tab">
   <img src="docs/screenshots/code-tab.png" width="250" alt="Code tab">
@@ -60,6 +64,8 @@ Nothing is sent anywhere. Your edits stay in your browser.
 ## Install in 6 steps
 
 > Takes about a minute. Works in **Chrome**, **Edge**, **Brave** and other Chromium browsers.
+>
+> Prefer a plain download? The **[devstyle-extension](https://github.com/Yashraj-sunilyadav/devstyle-extension)** repo has the same extension with a one-click **Code → Download ZIP**, plus every older version.
 
 ### 1. Download the extension
 
@@ -236,6 +242,8 @@ To publish a release, run `npm run build`, zip the **contents** of `dist/` as `d
 Bug reports, ideas and pull requests are welcome. For bugs, include the browser version, the page, and steps to reproduce. Please don't share private page data in screenshots.
 
 If DevStyle helps you, a ⭐ on the repo helps others find it.
+
+**Related:** [devstyle-extension](https://github.com/Yashraj-sunilyadav/devstyle-extension), the ready-to-install builds of every version, for people who just want to use DevStyle.
 
 ---
 
