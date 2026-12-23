@@ -55,6 +55,9 @@ const ICON_PATHS = {
     sideLeft:
         '<path d="M5 5v14" stroke-width="2.6"/><path d="M9 5h10v14H9" stroke-dasharray="2 2.4" opacity=".55"/>',
     plus: '<path d="M12 5v14M5 12h14"/>',
+    fullPage: '<rect x="6" y="3" width="12" height="18" rx="1.5"/><path d="M9 7h6M9 11h6M9 15h4"/>',
+    sparkle:
+        '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7Z"/>',
     dots: '<circle cx="5" cy="12" r="1.2" fill="currentColor"/><circle cx="12" cy="12" r="1.2" fill="currentColor"/><circle cx="19" cy="12" r="1.2" fill="currentColor"/>',
 };
 

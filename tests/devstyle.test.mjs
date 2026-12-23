@@ -1322,12 +1322,15 @@ test("Export tab downloads the selected element's assets or all page assets", as
     await select("#media");
     await openTab("export");
     await page.locator("#devstyle-export-selection:not([disabled])").waitFor();
-    assert.equal(await page.locator("#devstyle-export-selection-count").innerText(), "3 files");
+    assert.equal(
+        await page.locator("#devstyle-export-selection-count").innerText(),
+        "3 files inside",
+    );
     assert.match(
         await page.locator("#devstyle-export-all-count").innerText(),
-        /^3 files · one ZIP$/,
+        /^3 files · ZIP$/,
     );
-    assert.match(await page.locator("#devstyle-export-svgs").innerText(), /Only SVGs · 3/);
+    assert.match(await page.locator("#devstyle-export-svgs").innerText(), /SVGs\s*3/);
 
     const [zip] = await Promise.all([
         page.waitForEvent("download"),
@@ -1461,6 +1464,42 @@ test("Export: full page image downloads one tall PNG", async () => {
     // DevStyle is back after the capture.
     assert.ok(await page.locator("#devstyle-panel").isVisible());
     assert.match(await page.locator("#devstyle-export-note").innerText(), /Saved .*full-page\.png/);
+});
+
+test("Export: full page image of an app that scrolls a box, not the page", async () => {
+    await freshPage();
+    await select("#title");
+    // Body fixed to the window, a top bar, and a scroll box with
+    // 30 rows of 100px.
+    await page.evaluate(() => {
+        document.documentElement.style.cssText = "height:100%;overflow:hidden";
+        document.body.style.cssText = "margin:0;height:100%;overflow:hidden";
+        const bar = Object.assign(document.createElement("div"), { textContent: "Top bar" });
+        bar.style.cssText =
+            "position:fixed;top:0;left:0;right:0;height:50px;background:#111;color:#fff";
+        const box = document.createElement("div");
+        box.style.cssText = "position:fixed;top:50px;bottom:0;left:0;right:0;overflow-y:auto";
+        for (let i = 0; i < 30; i++) {
+            const row = document.createElement("div");
+            row.style.cssText = `height:100px;background:${i % 2 ? "#fee2e2" : "#dbeafe"}`;
+            box.appendChild(row);
+        }
+        document.body.append(bar, box);
+    });
+    await openTab("export");
+    const [download] = await Promise.all([
+        page.waitForEvent("download", { timeout: 90000 }),
+        page.locator("#devstyle-export-screenshot").click(),
+    ]);
+    const png = fs.readFileSync(await download.path());
+    const ratio = await page.evaluate(() => devicePixelRatio);
+    const height = png.readUInt32BE(20) / ratio;
+    // The top bar, then everything in the box, not one screen of it.
+    const content = await page.evaluate(() => document.body.lastElementChild.scrollHeight);
+    assert.ok(
+        height >= 50 + content - 2 && height <= 50 + content + 4,
+        `height ${height}, content ${content}`,
+    );
 });
 
 test("Export: design system as DESIGN.md, ZIP and preview", async () => {

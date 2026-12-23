@@ -2162,10 +2162,53 @@
     transform: translateY(-6px);
 }
 
-/* Compact mode keeps only the editing basics. */
-#devstyle-panel.devstyle-compact .devstyle-target,
+/* Compact mode: the same tools, just tighter. */
+#devstyle-panel.devstyle-compact {
+    width: 300px;
+}
+
+#devstyle-panel.devstyle-compact .devstyle-target {
+    margin: 0 8px;
+    padding: 3px;
+}
+
+#devstyle-panel.devstyle-compact .devstyle-target-pick {
+    width: 26px;
+    height: 26px;
+}
+
+#devstyle-panel.devstyle-compact .devstyle-state-pill {
+    height: 24px;
+    padding: 0 5px 0 7px;
+}
+
 #devstyle-panel.devstyle-compact .devstyle-tabs {
-    display: none;
+    margin-top: 4px;
+    padding: 0 6px 0 10px;
+}
+
+#devstyle-panel.devstyle-compact .devstyle-tab-list {
+    gap: 12px;
+}
+
+#devstyle-panel.devstyle-compact .devstyle-tab-list button {
+    height: 30px;
+    font-size: 12px;
+}
+
+#devstyle-panel.devstyle-compact .devstyle-tab-tools .devstyle-icon-button {
+    width: 26px;
+    height: 26px;
+}
+
+#devstyle-panel.devstyle-compact .devstyle-ide,
+#devstyle-panel.devstyle-compact .devstyle-export {
+    margin: 8px;
+}
+
+#devstyle-panel.devstyle-compact .devstyle-copy-row .devstyle-copy,
+#devstyle-panel.devstyle-compact .devstyle-copy-row .devstyle-copy-secondary {
+    height: 30px;
 }
 
 /* Menus open over the tabs and the search bar (z-index 25). */
@@ -2271,9 +2314,10 @@
     grid-column: 1;
     margin: 0;
     overflow: hidden;
-    color: var(--ds-text-2);
-    font-size: 11.5px;
-    text-align: right;
+    color: var(--ds-text-3);
+    font-size: 11px;
+    font-weight: 500;
+    text-align: left;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
@@ -3146,4 +3190,176 @@
     color: var(--ds-text-4);
     font-family: var(--ds-mono);
     font-size: 10px;
+}
+
+/* A panel rebuilt after an edit appears in place, without the
+   opening animation (it felt like a pop-up on every change). */
+#devstyle-panel.is-refresh,
+#devstyle-panel.is-refresh .devstyle-category.was-open > .devstyle-category-content {
+    animation: none;
+}
+
+/* =====================================================
+   Export tab: grouped list
+   ===================================================== */
+
+#devstyle-panel .devstyle-export {
+    gap: 18px;
+    padding: 14px 12px;
+}
+
+#devstyle-panel .dx-group {
+    display: grid;
+    gap: 6px;
+}
+
+#devstyle-panel .dx-label {
+    margin: 0 0 0 4px;
+    color: var(--ds-text-3);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+#devstyle-panel .dx-list {
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius-lg);
+    background: var(--ds-bg);
+    overflow: hidden;
+}
+
+#devstyle-panel .dx-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 8px 10px;
+}
+
+#devstyle-panel .dx-row + .dx-row {
+    border-top: 1px solid var(--ds-border-subtle);
+}
+
+#devstyle-panel .dx-icon {
+    display: grid;
+    flex: none;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border-radius: var(--ds-radius);
+    background: var(--ds-surface);
+    color: var(--ds-text-2);
+}
+
+#devstyle-panel .dx-text {
+    display: grid;
+    flex: 1;
+    gap: 1px;
+    min-width: 0;
+}
+
+#devstyle-panel .dx-text strong {
+    overflow: hidden;
+    color: var(--ds-text);
+    font-size: 12px;
+    font-weight: 600;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#devstyle-panel .dx-text span {
+    overflow: hidden;
+    color: var(--ds-text-3);
+    font-size: 11px;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+#devstyle-panel .dx-button {
+    flex: none;
+    height: 26px;
+    padding: 0 10px;
+    border: 1px solid var(--ds-border);
+    border-radius: var(--ds-radius);
+    background: var(--ds-bg);
+    color: var(--ds-text);
+    cursor: pointer;
+    font: inherit;
+    font-size: 11.5px;
+    font-weight: 600;
+    transition:
+        background 0.12s,
+        border-color 0.12s;
+}
+
+#devstyle-panel .dx-button:hover:not(:disabled) {
+    border-color: var(--ds-border-strong);
+    background: var(--ds-surface);
+}
+
+#devstyle-panel .dx-button:disabled,
+#devstyle-panel .dx-chip:disabled {
+    opacity: 0.45;
+    cursor: default;
+}
+
+#devstyle-panel .dx-sub {
+    gap: 6px;
+    min-height: 34px;
+    padding: 0 10px 10px 48px;
+    border-top: none !important;
+}
+
+#devstyle-panel .dx-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding: 0 9px;
+    border: 1px solid var(--ds-border);
+    border-radius: 12px;
+    background: transparent;
+    color: var(--ds-text-2);
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 550;
+}
+
+#devstyle-panel .dx-chip:hover:not(:disabled) {
+    color: var(--ds-text);
+    border-color: var(--ds-border-strong);
+}
+
+#devstyle-panel .dx-chip span {
+    color: var(--ds-text-4);
+}
+
+#devstyle-panel .dx-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-left: auto;
+    padding: 0;
+    border: none;
+    background: none;
+    color: var(--ds-text-2);
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+#devstyle-panel .dx-link:hover {
+    color: var(--ds-text);
+}
+
+#devstyle-panel .dx-link svg {
+    transform: rotate(-90deg);
+}
+
+#devstyle-panel .devstyle-export-note {
+    min-height: 16px;
+    margin-top: -6px;
 }

@@ -607,7 +607,19 @@ function refreshEditor() {
     const search = uiById("devstyle-search-input");
     const searchValue = search ? search.value : "";
 
+    // Code and Export scroll on their own.
+    const tabScroll = panel.querySelector(".devstyle-tab-panel:not([hidden]).devstyle-tab-scroll");
+    const tabScrollTop = tabScroll ? tabScroll.scrollTop : 0;
+
     showEditor(selectedElement);
+
+    // The panel is rebuilt, not opened: no entrance animation.
+    panel.classList.add("is-refresh");
+
+    const newTabScroll = panel.querySelector(
+        ".devstyle-tab-panel:not([hidden]).devstyle-tab-scroll",
+    );
+    if (newTabScroll) newTabScroll.scrollTop = tabScrollTop;
 
     for (const id of openCategories) {
         const category = panel.querySelector(`[data-category="${id}"]`);
@@ -616,7 +628,7 @@ function refreshEditor() {
             continue;
         }
 
-        category.classList.add("is-open");
+        category.classList.add("is-open", "was-open");
 
         const categoryContent = category.querySelector("[data-category-content]");
         if (categoryContent) categoryContent.style.display = "grid";

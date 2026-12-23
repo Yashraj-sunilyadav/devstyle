@@ -117,49 +117,59 @@ function setupMenu(buttonId, menuId) {
 
 // ---------- export tab ----------
 
+function exportRow({
+    iconName,
+    title,
+    detail,
+    detailId,
+    buttonId,
+    buttonLabel,
+    disabled = false,
+    title2 = "",
+}) {
+    return `
+        <div class="dx-row">
+            <span class="dx-icon">${icon(iconName, 15)}</span>
+            <div class="dx-text">
+                <strong>${title}</strong>
+                <span ${detailId ? `id="${detailId}"` : ""}>${detail}</span>
+            </div>
+            <button type="button" class="dx-button" id="${buttonId}" ${disabled ? "disabled" : ""} ${title2 ? `title="${title2}"` : ""}>${buttonLabel}</button>
+        </div>
+    `;
+}
+
 function renderExportTab(element) {
     const tag = escapeHTML(element.tagName.toLowerCase());
 
     return `
         <div class="devstyle-export">
-            <section class="devstyle-export-card">
-                <header><span class="devstyle-export-icon">${icon("pick")}</span><div><h3>Selected element</h3><p>Images and SVGs in &lt;${tag}&gt; and what's inside it.</p></div></header>
-                <div class="devstyle-export-row">
-                    <div class="devstyle-export-row-text">
-                        <strong>&lt;${tag}&gt;</strong>
-                        <span id="devstyle-export-selection-count">Counting…</span>
+            <section class="dx-group">
+                <h3 class="dx-label">Assets</h3>
+                <div class="dx-list">
+                    ${exportRow({ iconName: "pick", title: `Selected &lt;${tag}&gt;`, detail: "Counting…", detailId: "devstyle-export-selection-count", buttonId: "devstyle-export-selection", buttonLabel: "Download", disabled: true, title2: "Images and SVGs inside the selected element" })}
+                    ${exportRow({ iconName: "image", title: "Whole page", detail: "Counting…", detailId: "devstyle-export-all-count", buttonId: "devstyle-export-all", buttonLabel: "Download", disabled: true, title2: "Every image, SVG, icon, video and font, as one ZIP" })}
+                    <div class="dx-row dx-sub">
+                        <button type="button" class="dx-chip" id="devstyle-export-svgs" disabled>SVGs<span id="devstyle-export-svgs-count"></span></button>
+                        <button type="button" class="dx-chip" id="devstyle-export-images" disabled>Images<span id="devstyle-export-images-count"></span></button>
+                        <button type="button" class="dx-link" id="devstyle-open-assets">Browse all${icon("chevron", 11)}</button>
                     </div>
-                    <button type="button" class="devstyle-mini-primary" id="devstyle-export-selection" disabled>${icon("download", 14)}<span>Download</span></button>
                 </div>
             </section>
 
-            <section class="devstyle-export-card">
-                <header><span class="devstyle-export-icon">${icon("image")}</span><div><h3>All assets</h3><p>Every image, SVG, icon, video and font on this page.</p></div></header>
-                <div class="devstyle-export-row">
-                    <div class="devstyle-export-row-text">
-                        <strong>Whole page</strong>
-                        <span id="devstyle-export-all-count">Counting…</span>
-                    </div>
-                    <button type="button" class="devstyle-mini-primary" id="devstyle-export-all" disabled>${icon("download", 14)}<span>Download ZIP</span></button>
-                </div>
-                <div class="devstyle-export-quick">
-                    <button type="button" id="devstyle-export-svgs" disabled>Only SVGs<span id="devstyle-export-svgs-count"></span></button>
-                    <button type="button" id="devstyle-export-images" disabled>Only images<span id="devstyle-export-images-count"></span></button>
-                    <button type="button" class="devstyle-export-browse" id="devstyle-open-assets">Browse${icon("chevron", 12)}</button>
+            <section class="dx-group">
+                <h3 class="dx-label">Screenshot</h3>
+                <div class="dx-list">
+                    ${exportRow({ iconName: "fullPage", title: "Full page", detail: "PNG, top to bottom", buttonId: "devstyle-export-screenshot", buttonLabel: "Download" })}
                 </div>
             </section>
 
-            <section class="devstyle-export-card">
-                <header><span class="devstyle-export-icon">${icon("image")}</span><div><h3>Full page image</h3><p>A PNG of the whole page, top to bottom.</p></div></header>
-                <button type="button" class="devstyle-mini-primary devstyle-export-wide" id="devstyle-export-screenshot">${icon("download", 14)}<span>Download PNG</span></button>
-            </section>
-
-            <section class="devstyle-export-card">
-                <header><span class="devstyle-export-icon">${icon("palette")}</span><div><h3>Design system</h3><p>Fonts, colors and action colors, icons, spacing, shapes, the page skeleton and components, written for AI.</p></div></header>
-                <div class="devstyle-export-actions">
-                    <button type="button" class="devstyle-copy" id="devstyle-design-copy-md" title="Copy DESIGN.md to paste into an AI">Copy for AI</button>
-                    <button type="button" class="devstyle-copy-secondary" id="devstyle-design-preview">Preview</button>
-                    <button type="button" class="devstyle-icon-button" id="devstyle-design-download" title="Download DESIGN.md, tokens, CSS variables and Tailwind config" aria-label="Download design system">${icon("download")}</button>
+            <section class="dx-group">
+                <h3 class="dx-label">Design system</h3>
+                <div class="dx-list">
+                    ${exportRow({ iconName: "sparkle", title: "DESIGN.md for AI", detail: "Colors, fonts, layout, components", buttonId: "devstyle-design-copy-md", buttonLabel: "Copy", title2: "Copy it, then paste it into any AI" })}
+                    ${exportRow({ iconName: "palette", title: "Style guide", detail: "Everything on one page", buttonId: "devstyle-design-preview", buttonLabel: "Preview" })}
+                    ${exportRow({ iconName: "braces", title: "Token files", detail: "Tokens, CSS variables, Tailwind", buttonId: "devstyle-design-download", buttonLabel: "Download", title2: "Download all as a ZIP" })}
                 </div>
             </section>
 
@@ -191,15 +201,15 @@ function fillExportAssetCounts(element) {
             "devstyle-export-selection",
             inside,
             "element",
-            (n) => (n ? files(n) : "No images or SVGs inside"),
+            (n) => (n ? `${files(n)} inside` : "No images or SVGs inside"),
         ],
-        ["devstyle-export-all", page, "assets", (n) => `${files(n)}${n > 1 ? " · one ZIP" : ""}`],
-        ["devstyle-export-svgs", page.filter((a) => a.kind === "svg"), "svgs", (n) => ` · ${n}`],
+        ["devstyle-export-all", page, "assets", (n) => `${files(n)}${n > 1 ? " · ZIP" : ""}`],
+        ["devstyle-export-svgs", page.filter((a) => a.kind === "svg"), "svgs", (n) => ` ${n}`],
         [
             "devstyle-export-images",
             page.filter((a) => a.kind === "image" || a.kind === "icon"),
             "images",
-            (n) => ` · ${n}`,
+            (n) => ` ${n}`,
         ],
     ];
 

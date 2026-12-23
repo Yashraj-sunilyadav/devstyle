@@ -79,6 +79,9 @@ function setupCategoryToggles() {
 
             const isOpen = category.classList.contains("is-open");
 
+            // Opened by hand: it animates again.
+            category.classList.remove("was-open");
+
             if (isOpen) {
                 category.classList.remove("is-open");
 

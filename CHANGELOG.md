@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.7.1
+
+### Fixed
+- **Full page image** now captures to the last scroll on apps that scroll a box inside the page (the window itself doesn't scroll), keeps going while a page loads more content, and hides the scroll box's scrollbar.
+- Edits no longer replay the panel's opening animation, so the panel stays still instead of popping up on every change; scroll position in the Code and Export tabs is kept.
+- Compact mode keeps the element row, state menu and Edit / Code / Export tabs.
+
+### Changed
+- Export tab is a minimal grouped list: Assets, Screenshot, Design system, one small button per row.
+- Labels in Typography, Appearance and Border start from the left, like Layout.
+
 ## 2.7.0
 
 ### Added
