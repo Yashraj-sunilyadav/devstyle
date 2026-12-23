@@ -67,6 +67,8 @@ DevStyle injects into the current tab after you invoke it. Browser-internal page
 
 DevStyle uses Chrome Manifest V3 and requests `activeTab`, `scripting`, and `storage`. Page inspection begins when you invoke the extension; it does not inject its content script on every page load. The extension uses storage for its saved editing state. Google Fonts features require access to Google Fonts hosts.
 
+Read the full [DevStyle Privacy Policy](PRIVACY.md).
+
 ## Demo
 
 [▶ Watch the DevStyle promo video](docs/videos/devstyle-promo.mp4) (MP4, 1:1)
