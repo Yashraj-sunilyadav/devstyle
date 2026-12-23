@@ -5,8 +5,6 @@
 ![Chrome extension](https://img.shields.io/badge/Chrome-Manifest%20V3-4285F4?logo=googlechrome&logoColor=white)
 ![Version](https://img.shields.io/badge/version-2.4.2-blue)
 
-<!-- Add an optimized animated preview at docs/demo.gif when one is available. -->
-
 ## What DevStyle does
 
 DevStyle puts a compact inspector on top of the active webpage. It helps frontend developers explore layout and styling by changing CSS in place, seeing the result immediately, and exporting the changes in a format they can use in their codebase.
@@ -71,7 +69,9 @@ DevStyle uses Chrome Manifest V3 and requests `activeTab`, `scripting`, and `sto
 
 ## Demo
 
-A short demo GIF or video preview can go here. For an inline preview, add an optimized GIF to `docs/demo.gif` and uncomment this line:
+[▶ Watch the DevStyle promo video](docs/videos/devstyle-promo.mp4) (MP4, 1:1)
+
+For an inline preview, an optimized GIF can be added as `docs/demo.gif`:
 
 ```markdown
 ![DevStyle demo](docs/demo.gif)
